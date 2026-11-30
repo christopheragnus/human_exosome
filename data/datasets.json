@@ -1,0 +1,51 @@
+[
+  {
+    "path": "data/2nn6/subunits.json",
+    "version": "v1",
+    "sha256": "c98f5d61405faf7b599b4c1bf0fabb32ae579f99889f4257440b11b21b87f56c",
+    "entries": 9,
+    "kind": "2NN6 experimental construct"
+  },
+  {
+    "path": "data/exo11/subunits.json",
+    "version": "v1",
+    "sha256": "51ea136574ed369565996c036b98054acdee9517dec2eb6b3741ac1359f0209a",
+    "entries": 11,
+    "kind": "reviewed human UniProt canonical"
+  },
+  {
+    "path": "data/exo9/subunits.json",
+    "version": "v1",
+    "sha256": "1c8523ef7188439dad3c11026b1281eb8041b4aec0b4cf95eba3a81202a589f3",
+    "entries": 9,
+    "kind": "reviewed human UniProt canonical"
+  },
+  {
+    "path": "legacy/notebooks/reference-subunits.json",
+    "version": "v1",
+    "sha256": "be468c7a03c31092e2da2195ed5c8c4bb461102e3fc8e6cf846674033e75b82a",
+    "entries": 11,
+    "kind": "historical notebook input"
+  },
+  {
+    "path": "legacy/notebooks/subunits-2.json",
+    "version": "v1",
+    "sha256": "bd1dce2bf5a63fcde2834506a93b9582743b6774c2cac54a6f15a0b2a72a26e2",
+    "entries": 1,
+    "kind": "historical notebook input"
+  },
+  {
+    "path": "legacy/notebooks/subunits-3.json",
+    "version": "v1",
+    "sha256": "76f7a18d4d48aa1c0e5105561f5af1fe3c1f61c39bfa347090d4cae2108875de",
+    "entries": 9,
+    "kind": "historical notebook input"
+  },
+  {
+    "path": "legacy/notebooks/subunits.json",
+    "version": "v1",
+    "sha256": "63c2cfc3ba8f4dd144770aaf47cdbe7cf48ca5977990c7d44b87fac725856f86",
+    "entries": 9,
+    "kind": "historical notebook input"
+  }
+]

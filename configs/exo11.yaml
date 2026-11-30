@@ -1,0 +1,13 @@
+experiment: {name: human_exosome_extended, reference_pdb: notebooks/2nn6.pdb, subunits: data/exo11/subunits.json}
+hardware: configs/intel-b70.yaml
+msa:
+  backend: mmseqs2_remote
+  host: https://api.colabfold.com
+  mode: mmseqs2_uniref_env
+  pair_mode: unpaired_paired
+  strategy: greedy
+  database_version: uniref30_2302+colabfold_envdb_202108-remote-20261201
+  cache_dir: data/msa
+assembly: {backend: combfold, max_af_size: 1900, predict_groups: true}
+output: {directory: runs/exo11}
+retries: 1

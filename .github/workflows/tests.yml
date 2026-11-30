@@ -1,0 +1,14 @@
+name: EXO9 CPU tests
+on: [push, pull_request]
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: 0.12.12
+      - run: sudo apt-get update && sudo apt-get install -y libboost-program-options-dev
+      - run: scripts/setup_combfold.sh
+      - run: uv sync --locked --python 3.12
+      - run: uv run --locked pytest -q

@@ -1,19 +1,7 @@
-#!/bin/bash
-
-# Set paths
-OUTPUT_DIR=""
-
-# Arguments
-FASTA_FILE=$1
-ALPHAFOLD_LOG_FILE=$2
-
-# Redirect stdout and stderr to the specified log file (overwrite existing file)
-exec >> "$ALPHAFOLD_LOG_FILE" 2>&1
-
-# Run AF
-python3 /mnt/scratch/alphafold/docker/run_docker.py \
-    --fasta_paths="$FASTA_FILE" \
-    --max_template_date=2022-01-01 \
-    --model_preset=multimer \
-    --data_dir=/mnt/scratch/alphafold_ref \
-    --output_dir="$OUTPUT_DIR"
+#!/usr/bin/env bash
+set -eu
+if [[ $# -ne 2 ]]; then
+    echo "Usage: $0 FASTA LOG_FILE" >&2
+    exit 2
+fi
+exec python3 "$(dirname "$0")/run_colabfold.py" "$1" "${OUTPUT_DIR:-predictions}" --gpus 0 >>"$2" 2>&1

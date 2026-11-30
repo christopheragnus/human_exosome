@@ -1,0 +1,15 @@
+backend: colabfold
+accelerator: oneapi
+devices: [0, 1]
+workers_per_device: 1
+model: alphafold2_multimer_v3
+num_models: 5
+num_recycles: 3
+num_seeds: 1
+seed: 42
+precision: float32
+templates: false
+num_relax: 0
+use_fast_kernels: false
+max_seq: 64
+max_extra_seq: 128
