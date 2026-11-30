@@ -132,8 +132,7 @@ uv run --locked exosome-study domain --method pae --units RRP45 --output runs/ph
 uv run --locked exosome-study restraints --library runs/phase3/exo9-ablation/library.json --links data/references/exo9-xl.tsv --output runs/phase3/exo9-xl-by-interface
 uv run --locked exosome-study graph --library runs/phase3/exo9-ablation/library.json --output runs/phase3/exo9-graph
 uv run --locked exosome-study direct --config configs/exo9.yaml --output runs/phase3/exo9-direct
-uv run --locked python scripts/extend_exosome.py exo10
-uv run --locked python scripts/extend_exosome.py exo11
+uv run --locked exosome-extend exo9 exo10 exo11
 ```
 
 The ablation library preserves each transformation's prediction filename, model

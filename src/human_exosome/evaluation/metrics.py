@@ -246,6 +246,8 @@ def report(config, units, results, jobs):
         provenance["predictions"][folder.name] = {
             key: record[key]
             for key in (
+                "source_model_count",
+                "selected_model",
                 "signature",
                 "backend",
                 "gpu",

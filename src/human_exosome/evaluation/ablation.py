@@ -121,6 +121,27 @@ def evaluate_arm(
         != REVISION
     ):
         raise ValueError("Unexpected CombFold revision")
+    representatives = source / "assembly/_unified_representation/assembly_output"
+    digest = hashlib.sha256(
+        json.dumps(
+            [rows, score, alignment, pairs_only, REVISION], sort_keys=True
+        ).encode()
+    )
+    files = [
+        config.experiment.subunits,
+        config.experiment.reference_pdb,
+        source / "subunits.json",
+        *sorted(representatives.glob("*.pdb")),
+    ]
+    if restraints is not None:
+        files.append(restraints)
+    for file in files:
+        digest.update(hashlib.sha256(file.read_bytes()).digest())
+    signature = digest.hexdigest()
+    if output.exists():
+        if (output / "input.sha256").read_text().strip() != signature:
+            raise ValueError(f"Inputs for {output} changed")
+        return json.loads((output / "metrics.json").read_text())
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         dest = Path(tmp) / "arm"
@@ -176,6 +197,7 @@ def evaluate_arm(
         (dest / "metrics.json").write_text(
             json.dumps(scores, indent=2, allow_nan=False)
         )
+        (dest / "input.sha256").write_text(signature + "\n")
         dest.rename(output)
     return scores
 

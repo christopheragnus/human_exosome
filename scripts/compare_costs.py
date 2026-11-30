@@ -7,7 +7,7 @@ from pathlib import Path
 from human_exosome.config import Config
 
 
-def cost(config, direct=False):
+def cost(config):
     root = config.output.directory
     db = sqlite3.connect(f"file:{root}/jobs.sqlite3?mode=ro", uri=True)
     try:
@@ -22,7 +22,15 @@ def cost(config, direct=False):
     rec = [json.loads((Path(r[4]) / "run.json").read_text()) for r in rows]
     return dict(
         completed_jobs=len(rows),
-        gpu_hours=sum(r[2] for r in rows) / 3600,
+        fresh_gpu_hours=sum(
+            row[2] for row, record in zip(rows, rec) if "source_job" not in record
+        )
+        / 3600,
+        imported_jobs=sum("source_job" in record for record in rec),
+        reported_source_job_hours=sum(
+            row[2] for row, record in zip(rows, rec) if "source_job" in record
+        )
+        / 3600,
         sampled_peak_vram_bytes=max(
             (r[3] for r in rows if r[3] is not None), default=None
         ),
@@ -36,10 +44,13 @@ def cost(config, direct=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True)
+    parser.add_argument("--assembly-run", type=Path)
     parser.add_argument("--direct-run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     c = Config.load(args.config)
+    if args.assembly_run:
+        c.output.directory = args.assembly_run
     result = json.loads((args.direct_run / "result.json").read_text())
     paired = json.loads((c.output.directory / "evaluation.json").read_text())
     summary = dict(assembly=cost(c))

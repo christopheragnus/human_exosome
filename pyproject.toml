@@ -16,6 +16,7 @@ dependencies = [
 [project.scripts]
 exosome = "human_exosome.cli:main"
 exosome-ablation = "human_exosome.evaluation.ablation:main"
+exosome-extend = "human_exosome.evaluation.extended:main"
 exosome-study = "human_exosome.evaluation.study:main"
 
 [build-system]

@@ -40,7 +40,9 @@ summaries include candidate poses for nonnative contacts. [Pair-level results](.
 Splitting RRP45 into three contiguous PAE-defined segments gave a top TM-score
 of 0.887 and mean DockQ of 0.437. Whole-chain assembly scored 0.888 and 0.443.
 The segmentation retains all residues and uses the pinned assembler's same-chain
-connectivity constraints. [Segmentation results](../ablation/exo9-rrp45-domain.json)
+connectivity constraints. Restricting the cut to the annotated disordered region
+placed it after residue 354 and recovered the whole-chain metrics to three
+decimal places. [Disorder-aware results](../ablation/exo9-rrp45-disorder.json) · [Segmentation results](../ablation/exo9-rrp45-domain.json)
 
 Three unambiguous interprotein crosslinks mapped to the canonical EXO9 chains
 in Bartolec et al. Dataset S1. Both DSSO restraints on the G–I interface were
@@ -54,3 +56,12 @@ power to distinguish candidate methods. [Study](https://doi.org/10.1073/pnas.221
 The authors' deposited 6F0K top model scored 0.916 on our fixed-chain,
 native-normalized TM-score across 2,504 mapped positions. This provides an
 independent check on the evaluation software. [Published-model evaluation](6f0k-published-control.json)
+
+## Matched extension series
+
+For the incremental EXO9 → EXO10 → EXO11 comparison, each pair and retained
+EXO9 group contributes model 1 at seed 42, with three recycles and the same
+MSA-depth limits. Selecting the same model from archived EXO9 jobs prevents
+rank selection across five candidates from changing the extension baseline.
+The matched EXO9 top model scored TM 0.915 and mean DockQ 0.466.
+[Matched EXO9 metrics](exo9-model1.json) · [Top coordinates](exo9-model1-top.pdb.gz)
