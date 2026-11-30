@@ -122,3 +122,22 @@ GPU-hours in total versus 0.157 GPU-hours for direct inference.
 Across PNPase seeds 42, 43 and 44, the pLDDT baseline produced complete assemblies
 at two seeds. Conditional on assembly, top TM-scores ranged from 0.950 to
 0.963 and mean DockQ from 0.717 to 0.758. [Seed-level distributions](../ablation/pnpase-seeds.json)
+
+## EXO9 higher-order group selection
+
+The graph selector shared four of eleven groups with the upstream selector.
+Both used the same 36 dimers, five AFM models per subcomplex and seed 42.
+Each selection produced five complete EXO9 assemblies.
+
+| Group selection | Transformation score | Top TM-score | Top mean DockQ |
+| --- | --- | ---: | ---: |
+| Upstream | Interface pLDDT | 0.888 | 0.443 |
+| Graph | Interface pLDDT | 0.880 | 0.426 |
+| Upstream | Authors’ PAE | 0.921 | 0.521 |
+| Graph | Authors’ PAE | 0.881 | 0.424 |
+
+The PAE gain depended on the group library. With graph-selected groups,
+changing the transformation score barely changed either top-ranked metric.
+One lower-ranked model from the graph/pLDDT arm achieved TM 0.921.
+[Group selection and per-rank metrics](../ablation/exo9-graph.json) ·
+[Combined graph and PAE results](../ablation/exo9-graph-pae.json)
