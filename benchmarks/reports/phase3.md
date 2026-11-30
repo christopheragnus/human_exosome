@@ -1,5 +1,11 @@
 # Human exosome assembly experiments
 
+The authors’ PAE transformation score improved top-ranked mean DockQ on the
+human EXO9 development target from 0.443 to 0.521. On the held-out yeast
+and 6F0K libraries, interface pLDDT ranked more accurate assemblies first.
+All comparisons below score observed experimental interfaces. Each method
+uses the same prediction inputs as its comparator within a target.
+
 ## Controlled EXO9 comparisons
 
 Each row uses seed 42 and the same model weights. The first nine rows reuse the
@@ -191,3 +197,25 @@ of change on the yeast dimer library. [Yeast baseline](../ablation/yeast-pairs-o
 [Yeast PAE](../ablation/yeast-pairs-pae.json) ·
 [6F0K baseline](../ablation/combfold6f0k-pairs-only.json) ·
 [6F0K PAE](../ablation/combfold6f0k-pairs-pae.json)
+
+
+Adding the twelve upstream-selected yeast groups increased baseline top mean
+DockQ from 0.303 to 0.518 and TM-score from 0.817 to 0.928. Adding ten
+groups to 6F0K increased baseline top mean DockQ from 0.329 to 0.358 and
+TM-score from 0.911 to 0.916. Both full libraries yielded five complete
+baseline structures. [Yeast metrics](yeast.json) · [Yeast coordinates](yeast-top.pdb.gz) ·
+[6F0K metrics](combfold6f0k.json) · [6F0K coordinates](combfold6f0k-top.pdb.gz)
+
+| Full-library score, upstream alignment | Yeast top mean DockQ | 6F0K top mean DockQ |
+| --- | ---: | ---: |
+| Interface pLDDT | 0.518 | 0.358 |
+| Authors’ PAE | 0.444 | 0.328 |
+| Inter-chain PAE | 0.431 | 0.363 |
+| Interface-only PAE | 0.506 | 0.373 |
+| Combined PAE and pLDDT | 0.506 | 0.364 |
+| pDockQ2-inspired | 0.506 | 0.368 |
+
+The original interface pLDDT score led the six scoring arms on yeast.
+Interface-only PAE led on 6F0K. These are single-seed estimates on those two
+targets. [Yeast ranked comparisons](../ablation/yeast-fixed-inputs.json) ·
+[6F0K ranked comparisons](../ablation/combfold6f0k-fixed-inputs.json)
