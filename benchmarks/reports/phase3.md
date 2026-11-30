@@ -174,3 +174,20 @@ changing the transformation score barely changed either top-ranked metric.
 One lower-ranked model from the graph/pLDDT arm achieved TM 0.921.
 [Group selection and per-rank metrics](../ablation/exo9-graph.json) ·
 [Combined graph and PAE results](../ablation/exo9-graph-pae.json)
+
+## Held-out yeast and published benchmark reconstructions
+
+The dimer-only protocols used one prediction per pair (model 1, seed 42).
+Both baseline runs produced five complete assemblies. The table reports the
+top-ranked model in each arm.
+
+| Target | Unique dimers | Interface pLDDT TM / DockQ | Authors’ PAE TM / DockQ |
+| --- | ---: | ---: | ---: |
+| Yeast exosome core (4IFD) | 36 | 0.817 / 0.303 | 0.390 / 0.160 |
+| Alternative complex III (6F0K) | 21 | 0.911 / 0.329 | 0.916 / 0.330 |
+
+A scoring gain on the human development target did not predict the direction
+of change on the yeast dimer library. [Yeast baseline](../ablation/yeast-pairs-only.json) ·
+[Yeast PAE](../ablation/yeast-pairs-pae.json) ·
+[6F0K baseline](../ablation/combfold6f0k-pairs-only.json) ·
+[6F0K PAE](../ablation/combfold6f0k-pairs-pae.json)

@@ -140,3 +140,25 @@ and score-file hashes, seed, source chain IDs and half-open PAE indices. The
 extension runs reuse completed pairs plus the original EXO9 groups. Control
 configs run through the same `exosome pipeline` entry point. Run the matched
 archaeal replicates with `scripts/replicate_study.py --config configs/archaeal.yaml --output runs/phase3/archaeal-seeds` using the project's Python.
+
+To repeat the matched human domain and PAE comparisons after `exosome-extend`:
+
+```sh
+uv run --locked python scripts/extension_domains.py exo10
+uv run --locked python scripts/extension_domains.py exo11
+uv run --locked python scripts/combined_assembly.py --config configs/exo11.yaml --input-run runs/phase3/exo11-model1 --output runs/phase3/exo11-model1-combined
+```
+
+For each nonhuman control, run its pipeline before the fixed-input comparison.
+For example, the yeast core uses:
+
+```sh
+uv run --locked exosome pipeline --config configs/yeast.yaml
+uv run --locked exosome-ablation --config configs/yeast.yaml --output runs/phase3/yeast-ablation
+```
+
+For a dimer-only control, copy the target config, set
+`assembly.predict_groups: false` and choose a fresh `output.directory`.
+The three-seed archaeal trimer comparison reuses the dimer replicates described
+above via `uv run --locked python scripts/augment_control.py`. Summarize it
+with `uv run --locked python scripts/collect_replicates.py runs/phase3/archaeal-trimer-seeds benchmarks/ablation/archaeal-trimer-seeds.json`.
