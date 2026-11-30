@@ -1,4 +1,4 @@
-experiment: {name: human_exosome_extended, reference_pdb: notebooks/2nn6.pdb, subunits: data/exo11/subunits.json}
+experiment: {name: human_exosome_extended, reference_pdb: data/references/6D6Q.pdb, subunits: data/exo11/subunits.json}
 hardware: configs/intel-b70.yaml
 msa:
   backend: mmseqs2_remote

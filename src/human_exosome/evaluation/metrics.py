@@ -79,6 +79,22 @@ def score_structure(candidate, reference, units):
         x, model_map, atoms, atom_chains = canonical_coordinates(
             candidate, units, model_file
         )
+        from .chain_mapping import equivalent_assignment
+
+        assignment = equivalent_assignment(units, x, y)
+        if any(a != b for a, b in assignment.items()):
+            x = {(assignment[c], i): coord for (c, i), coord in x.items()}
+            model_map = {assignment[c]: rows for c, rows in model_map.items()}
+            atom_chains = np.array([assignment[c] for c in atom_chains])
+            model_file.write_text(
+                "\n".join(
+                    line[:21] + assignment[line[21]] + line[22:]
+                    if line.startswith("ATOM")
+                    else line
+                    for line in model_file.read_text().splitlines()
+                )
+                + "\n"
+            )
         keys = sorted(y)
         native = np.asarray([y[k] for k in keys])
         model = np.asarray([x.get(k, [np.nan] * 3) for k in keys])
@@ -90,6 +106,14 @@ def score_structure(candidate, reference, units):
         u, _, v = np.linalg.svd(a.T @ b)
         u[:, -1] *= np.linalg.det(u @ v)
         rmsd = np.sqrt(np.mean(np.sum((a @ u @ v - b) ** 2, axis=1)))
+        fitted_errors = np.sum((a @ u @ v - b) ** 2, axis=1)
+        matched_chains = np.array(
+            [k[0] for k, included in zip(keys, known) if included]
+        )
+        chain_rmsd = {
+            chain: float(np.sqrt(fitted_errors[matched_chains == chain].mean()))
+            for chain in sorted(set(matched_chains))
+        }
         sequences = {c: u for u in units.values() for c in u.chain_names}
         aln = [
             "".join(
@@ -153,6 +177,8 @@ def score_structure(candidate, reference, units):
             for c, u in sequences.items()
         }
         return dict(
+            model_to_reference_chains=assignment,
+            global_fit_chain_rmsd=chain_rmsd,
             tm_score_native=float(fit.tm_norm_chain2),
             ca_rmsd_angstrom=float(rmsd),
             ca_lddt=lddt,
@@ -244,7 +270,7 @@ def report(config, units, results, jobs):
                 iptm=raw.get("iptm"),
             )
     result = dict(
-        benchmark="2NN6 reconstruction; reference predates AlphaFold training cutoff",
+        benchmark=config.experiment.name,
         reference_sha256=hashlib.sha256(
             config.experiment.reference_pdb.read_bytes()
         ).hexdigest(),

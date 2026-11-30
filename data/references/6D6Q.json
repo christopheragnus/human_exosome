@@ -1,0 +1,51 @@
+{
+  "source": "https://files.rcsb.org/download/6D6Q.cif",
+  "cif_sha256": "0d2789cba4105ed42e5d3fbd235b952421a39000b8d66093cf44064600b331f7",
+  "chains": {
+    "A": {
+      "accession": "Q06265",
+      "author_chain": "A"
+    },
+    "B": {
+      "accession": "Q9NPD3",
+      "author_chain": "B"
+    },
+    "C": {
+      "accession": "Q96B26",
+      "author_chain": "C"
+    },
+    "D": {
+      "accession": "Q9NQT4",
+      "author_chain": "D"
+    },
+    "E": {
+      "accession": "Q15024",
+      "author_chain": "E"
+    },
+    "F": {
+      "accession": "Q5RKV6",
+      "author_chain": "F"
+    },
+    "G": {
+      "accession": "Q9NQT5",
+      "author_chain": "G"
+    },
+    "H": {
+      "accession": "Q13868",
+      "author_chain": "H"
+    },
+    "I": {
+      "accession": "Q9Y3B2",
+      "author_chain": "I"
+    },
+    "J": {
+      "accession": "Q9Y2L1",
+      "author_chain": "K"
+    },
+    "K": {
+      "accession": "Q01780",
+      "author_chain": "J"
+    }
+  },
+  "pdb_sha256": "5e5f546248d943b33010172b9357a0ce0031c5389d78e398d8f8701a4b6af817"
+}

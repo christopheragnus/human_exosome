@@ -59,6 +59,7 @@ source = { editable = "." }
 dependencies = [
     { name = "biopython" },
     { name = "dockq" },
+    { name = "networkx" },
     { name = "numpy" },
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -75,6 +76,7 @@ dev = [
 requires-dist = [
     { name = "biopython", specifier = ">=1.85,<1.87" },
     { name = "dockq", specifier = "==2.1.3" },
+    { name = "networkx", specifier = ">=3.4,<4" },
     { name = "numpy", specifier = ">=1.26,<2" },
     { name = "pydantic", specifier = ">=2.10,<3" },
     { name = "pyyaml", specifier = ">=6,<7" },

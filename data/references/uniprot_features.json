@@ -1,0 +1,148 @@
+{
+  "Q5RKV6": {
+    "sequence_version": "1",
+    "source": "https://rest.uniprot.org/uniprotkb/Q5RKV6.json",
+    "features": [
+      {
+        "type": "Region",
+        "description": "Disordered",
+        "start": 1,
+        "end": 36
+      }
+    ]
+  },
+  "Q9NPD3": {
+    "sequence_version": "3",
+    "source": "https://rest.uniprot.org/uniprotkb/Q9NPD3.json",
+    "features": []
+  },
+  "Q9NQT4": {
+    "sequence_version": "1",
+    "source": "https://rest.uniprot.org/uniprotkb/Q9NQT4.json",
+    "features": [
+      {
+        "type": "Region",
+        "description": "Disordered",
+        "start": 1,
+        "end": 24
+      }
+    ]
+  },
+  "Q9NQT5": {
+    "sequence_version": "3",
+    "source": "https://rest.uniprot.org/uniprotkb/Q9NQT5.json",
+    "features": []
+  },
+  "Q15024": {
+    "sequence_version": "3",
+    "source": "https://rest.uniprot.org/uniprotkb/Q15024.json",
+    "features": []
+  },
+  "Q06265": {
+    "sequence_version": "3",
+    "source": "https://rest.uniprot.org/uniprotkb/Q06265.json",
+    "features": [
+      {
+        "type": "Region",
+        "description": "Disordered",
+        "start": 335,
+        "end": 363
+      },
+      {
+        "type": "Region",
+        "description": "Disordered",
+        "start": 391,
+        "end": 439
+      }
+    ]
+  },
+  "Q13868": {
+    "sequence_version": "2",
+    "source": "https://rest.uniprot.org/uniprotkb/Q13868.json",
+    "features": [
+      {
+        "type": "Domain",
+        "description": "S1 motif",
+        "start": 79,
+        "end": 159
+      }
+    ]
+  },
+  "Q96B26": {
+    "sequence_version": "1",
+    "source": "https://rest.uniprot.org/uniprotkb/Q96B26.json",
+    "features": []
+  },
+  "Q01780": {
+    "sequence_version": "2",
+    "source": "https://rest.uniprot.org/uniprotkb/Q01780.json",
+    "features": [
+      {
+        "type": "Domain",
+        "description": "3'-5' exonuclease",
+        "start": 289,
+        "end": 455
+      },
+      {
+        "type": "Domain",
+        "description": "HRDC",
+        "start": 503,
+        "end": 583
+      },
+      {
+        "type": "Region",
+        "description": "Disordered",
+        "start": 776,
+        "end": 885
+      }
+    ]
+  },
+  "Q9Y3B2": {
+    "sequence_version": "1",
+    "source": "https://rest.uniprot.org/uniprotkb/Q9Y3B2.json",
+    "features": [
+      {
+        "type": "Domain",
+        "description": "S1 motif",
+        "start": 66,
+        "end": 147
+      }
+    ]
+  },
+  "Q9Y2L1": {
+    "sequence_version": "2",
+    "source": "https://rest.uniprot.org/uniprotkb/Q9Y2L1.json",
+    "features": [
+      {
+        "type": "Domain",
+        "description": "PINc",
+        "start": 64,
+        "end": 182
+      },
+      {
+        "type": "Domain",
+        "description": "CSD1",
+        "start": 227,
+        "end": 319
+      },
+      {
+        "type": "Domain",
+        "description": "CSD2",
+        "start": 372,
+        "end": 438
+      },
+      {
+        "type": "Domain",
+        "description": "RNB",
+        "start": 467,
+        "end": 792
+      },
+      {
+        "type": "Region",
+        "description": "Disordered",
+        "start": 938,
+        "end": 958
+      }
+    ]
+  }
+}

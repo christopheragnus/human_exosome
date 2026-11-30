@@ -2,10 +2,21 @@
 name = "human-exosome"
 version = "0.2.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["pydantic>=2.10,<3", "PyYAML>=6,<7", "biopython>=1.85,<1.87", "numpy>=1.26,<2", "scipy>=1.13", "tmtools==0.3.0", "DockQ==2.1.3"]
+dependencies = [
+    "pydantic>=2.10,<3",
+    "PyYAML>=6,<7",
+    "biopython>=1.85,<1.87",
+    "numpy>=1.26,<2",
+    "scipy>=1.13",
+    "tmtools==0.3.0",
+    "DockQ==2.1.3",
+    "networkx>=3.4,<4",
+]
 
 [project.scripts]
 exosome = "human_exosome.cli:main"
+exosome-ablation = "human_exosome.evaluation.ablation:main"
+exosome-study = "human_exosome.evaluation.study:main"
 
 [build-system]
 requires = ["uv_build>=0.11,<0.13"]

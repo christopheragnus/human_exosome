@@ -116,3 +116,28 @@ research scripts, notebook inputs and outputs are retained under `legacy/`.
 The [EXO9 workstation benchmark](benchmarks/exo9.md) includes the five ranked
 nine-subunit structures, accuracy against 2NN6, and the measured effect of
 the two prediction profiles on the CSL4–MTR3 interface.
+
+## Phase 3 scientific comparisons
+
+The [study report](benchmarks/reports/phase3.md) compares transformation scoring,
+representative alignment, domain splitting, and held-out experimental crosslinks.
+The [dataset register](benchmarks/datasets/phase3.md) documents constructs,
+cofactors, chain remapping and target splits.
+
+From a completed Phase 2 run, reproduce the EXO9 comparisons with:
+
+```sh
+uv run --locked exosome-ablation --config configs/exo9.yaml --output runs/phase3/exo9-ablation
+uv run --locked exosome-study domain --method pae --units RRP45 --output runs/phase3/exo9-domain-pae
+uv run --locked exosome-study restraints --library runs/phase3/exo9-ablation/library.json --links data/references/exo9-xl.tsv --output runs/phase3/exo9-xl-by-interface
+uv run --locked exosome-study graph --library runs/phase3/exo9-ablation/library.json --output runs/phase3/exo9-graph
+uv run --locked exosome-study direct --config configs/exo9.yaml --output runs/phase3/exo9-direct
+uv run --locked python scripts/extend_exosome.py exo10
+uv run --locked python scripts/extend_exosome.py exo11
+```
+
+The ablation library preserves each transformation's prediction filename, model
+and score-file hashes, seed, source chain IDs and half-open PAE indices. The
+extension runs reuse completed pairs plus the original EXO9 groups. Control
+configs run through the same `exosome pipeline` entry point. Run the matched
+archaeal replicates with `scripts/replicate_study.py --config configs/archaeal.yaml --output runs/phase3/archaeal-seeds` using the project's Python.

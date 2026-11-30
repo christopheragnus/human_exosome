@@ -1,0 +1,38 @@
+{
+  "RRP42": {
+    "name": "RRP42",
+    "accession": "2BR2_1",
+    "gene": "RRP42",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "A",
+      "B",
+      "C"
+    ],
+    "start_res": 1,
+    "sequence": "MSSTPSNQNIIPIIKKESIVSLFEKGIRQDGRKLTDYRPLSITLDYAKKADGSALVKLGTTMVLAGTKLEIDKPYEDTPNQGNLIVNVELLPLAYETFEPGPPDENAIELARVVDRSLRDSKALDLTKLVIEPGKSVWTVWLDVYVLDYGGNVLDACTLASVAALYNTKVYKVEQHSNGISVNKNEVVGKLPLNYPVVTISVAKVDKYLVVDPDLDEESIMDAKISFSYTPDLKIVGIQKSGKGSMSLQDIDQAENTARSTAVKLLEELKKHLGI",
+    "release": "2BR2",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/2BR2-assembly1.cif.gz",
+    "sha256": "3eb3c914236cc7dd3f083b8a654a73a9bd562dc7246d0fa89c36a07e77a7764f"
+  },
+  "RRP41": {
+    "name": "RRP41",
+    "accession": "2BR2_2",
+    "gene": "RRP41",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "D",
+      "E",
+      "F"
+    ],
+    "start_res": 1,
+    "sequence": "MREMLQVERPKLILDDGKRTDGRKPDELRSIKIELGVLKNADGSAIFEMGNTKAIAAVYGPKEMHPRHLSLPDRAVLRVRYHMTPFSTDERKNPAPSRREIELSKVIREALESAVLVELFPRTAIDVFTEILQADAGSRLVSLMAASLALADAGIPMRDLIAGVAVGKADGVIILDLNETEDMWGEADMPIAMMPSLNQVTLFQLNGSMTPDEFRQAFDLAVKGINIIYNLEREALKSKYVEFKEEGV",
+    "release": "2BR2",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/2BR2-assembly1.cif.gz",
+    "sha256": "749c3a51849f9eb2e5f26374a60c28c89a04080b84d541ca8a84424a04396834"
+  }
+}
