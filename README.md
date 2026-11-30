@@ -113,5 +113,6 @@ assembler. GitHub Actions builds it before testing. Run `doctor` and the
 validation profile on the B70 workstation for GPU integration. Original
 research scripts, notebook inputs and outputs are retained under `legacy/`.
 
-The [EXO9 workstation benchmark](benchmarks/exo9.md) records the measured
-effect of the two prediction profiles on the CSL4–MTR3 interface.
+The [EXO9 workstation benchmark](benchmarks/exo9.md) includes the five ranked
+nine-subunit structures, accuracy against 2NN6, and the measured effect of
+the two prediction profiles on the CSL4–MTR3 interface.
