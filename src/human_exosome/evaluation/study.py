@@ -22,10 +22,12 @@ from .prediction import read_prediction
 
 
 def reference_scores(config, units, results):
-    return [
-        dict(file=p.name, **score_structure(p, config.experiment.reference_pdb, units))
-        for p in sorted(results.glob("output_clustered_*.pdb"))
-    ]
+    ranked = []
+    for path in sorted(results.glob("output_clustered_*.pdb")):
+        metrics = score_structure(path, config.experiment.reference_pdb, units)
+        metrics.pop("mapping", None)
+        ranked.append(dict(file=path.name, **metrics))
+    return ranked
 
 
 def selected_pae(inputs, units, names):

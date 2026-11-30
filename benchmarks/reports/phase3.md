@@ -73,15 +73,6 @@ same inputs the annotation and PAE partitions each gave top TM 0.373 and
 mean DockQ 0.231. The terminal disorder annotation alone supplied no qualifying
 interior cut. [Sparse EXO10 result](exo10-two-dis3-pairs.json) · [Domain comparisons](../ablation/exo10-two-pair-domain-comparison.json)
 
-## Direct inference
-
-Direct AFM on the nine canonical chains (2,521 residues, model 1, seed 42,
-three recycles) failed on the B70. XLA reported 32.53 GiB after rematerialization
-and an unsatisfied 24.76 GiB allocation. The failed worker ran for 77 seconds and
-reached 16.66 GiB of sampled resident VRAM. The matched subcomplex pipeline
-assembled all nine chains. The cost report distinguishes inherited ensemble-job
-time from newly executed model-1 jobs. [Measured costs and allocator error](exo9-direct-cost.json)
-
 Adding the CSL4–EXOSC10 and MTR3–EXOSC10 dimers to the sparse EXO10 library
 gave no complete full-length EXO11 assembly. On those same inputs, splitting
 DIS3 and EXOSC10 at annotation-derived boundaries produced an eleven-chain
@@ -92,6 +83,43 @@ the catalytic proteins poorly relative to the experimental state.
 [Full-length attempt](exo11-four-added-pairs-no-assembly.json) ·
 [Segmented EXO11 metrics](exo11-four-added-pairs-domain-annotation.json) ·
 [Top coordinates](exo11-four-added-pairs-domain-annotation-top.pdb.gz)
+
+Using all dimers and the eleven original core groups gave the following
+top-ranked results. The pair count rises from 36 to 45 to 55 across the series.
+
+| Complex | Complete baseline models | Baseline TM-score | Baseline mean DockQ | Authors’ PAE TM-score | Authors’ PAE mean DockQ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EXO10 | 1 | 0.806 | 0.594 | 0.801 | 0.599 |
+| EXO11 | 5 | 0.803 | 0.445 | 0.803 | 0.466 |
+
+After fitting the whole assembly to the reference, baseline DIS3 Cα RMSD
+was 27.83 Å in EXO10 and 27.68 Å in EXO11. The eleven observed EXOSC10 Cα
+positions in 6D6Q had RMSD 154.61 Å. The global TM-score therefore provides
+little evidence for correct EXOSC10 placement. [EXO10 metrics](exo10-model1.json) ·
+[EXO10 coordinates](exo10-model1-top.pdb.gz) · [EXO11 metrics](exo11-model1.json) ·
+[EXO11 coordinates](exo11-model1-top.pdb.gz) ·
+[EXO10 PAE comparison](../ablation/exo10-model1-combined.json) ·
+[EXO11 PAE comparison](../ablation/exo11-model1-combined.json)
+
+With all pairs available, the annotation- and PAE-based domain splits changed
+EXO10 and EXO11 top mean DockQ by less than 0.001 relative to their matched
+full-length baselines. The disorder-aware method found no qualifying DIS3 cut
+in EXO10. In EXO11 it introduced one cut and reduced the top TM-score to 0.484
+and mean DockQ to 0.384. [EXO10 annotation](../ablation/exo10-model1-domain-annotation.json) ·
+[EXO10 PAE](../ablation/exo10-model1-domain-pae.json) ·
+[EXO10 disorder](../ablation/exo10-model1-domain-disorder.json) ·
+[EXO11 annotation](../ablation/exo11-model1-domain-annotation.json) ·
+[EXO11 PAE](../ablation/exo11-model1-domain-pae.json) ·
+[EXO11 disorder](../ablation/exo11-model1-domain-disorder.json)
+
+## Direct inference
+
+Direct AFM on the nine canonical chains (2,521 residues, model 1, seed 42,
+three recycles) failed on the B70. XLA reported 32.53 GiB after rematerialization
+and an unsatisfied 24.76 GiB allocation. The failed worker ran for 77 seconds and
+reached 16.66 GiB of sampled resident VRAM. The matched subcomplex pipeline
+assembled all nine chains. The cost report distinguishes inherited ensemble-job
+time from newly executed model-1 jobs. [Measured costs and allocator error](exo9-direct-cost.json)
 
 On the smaller 1,569-residue archaeal hexamer, the same direct protocol
 succeeded. The symmetry-matched top structure scored TM 0.972 and mean DockQ
@@ -118,6 +146,11 @@ The top hexamer scored TM 0.949 and mean DockQ 0.513, below direct AFM's
 0.972 and 0.620 on this target. The five subcomplex predictions used 0.108
 GPU-hours in total versus 0.157 GPU-hours for direct inference.
 [Matched costs and structures](archaeal-direct-cost.json)
+
+With both trimers, every archaeal seed produced a complete hexamer.
+Mean top-ranked DockQ across seeds was 0.511 (sample SD 0.005) with pLDDT
+and 0.515 (SD 0.010) with the authors’ PAE. Adding the trimers improved
+assembly yield from 0/3 to 3/3. [Matched three-seed results](../ablation/archaeal-trimer-seeds.json)
 
 Across PNPase seeds 42, 43 and 44, the pLDDT baseline produced complete assemblies
 at two seeds. Conditional on assembly, top TM-scores ranged from 0.950 to
