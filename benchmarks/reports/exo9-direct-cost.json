@@ -4,6 +4,7 @@
     "fresh_gpu_hours": 0.0,
     "imported_jobs": 47,
     "reported_source_job_hours": 4.948714433222493,
+    "matched_workload_gpu_hours": null,
     "sampled_peak_vram_bytes": 9746763776,
     "event_window_seconds": 11.155744791030884,
     "max_prediction_residues": 977,

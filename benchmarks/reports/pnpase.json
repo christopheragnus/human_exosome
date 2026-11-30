@@ -1,0 +1,77 @@
+{
+  "ranked": [
+    {
+      "file": "output_clustered_0.pdb",
+      "sha256": "82b52087bf188ce893915271b9f8227bb73facf1f8acd50099eb1708d3e41862",
+      "model_to_reference_chains": {
+        "A": "C",
+        "B": "B",
+        "C": "A"
+      },
+      "global_fit_chain_rmsd": {
+        "A": 3.4029543381363485,
+        "B": 2.4248743847996304,
+        "C": 3.3859303083714067
+      },
+      "tm_score_native": 0.9504419333865479,
+      "ca_rmsd_angstrom": 3.105083899169579,
+      "ca_lddt": 0.9323731317344456,
+      "ca_contact_precision": 0.4161073825503356,
+      "ca_contact_recall": 0.9253731343283582,
+      "interchain_heavy_atom_clashes": 299,
+      "interfaces": {
+        "CB": {
+          "DockQ": 0.7833474046403973,
+          "iRMSD": 1.136633859617932,
+          "LRMSD": 4.4602080711166865,
+          "fnat": 0.9306930693069307
+        },
+        "CA": {
+          "DockQ": 0.5849134861447328,
+          "iRMSD": 2.5979344320529085,
+          "LRMSD": 6.604709218904271,
+          "fnat": 0.8811881188118812
+        },
+        "BA": {
+          "DockQ": 0.7833431437861867,
+          "iRMSD": 1.1366600569763445,
+          "LRMSD": 4.460235758020411,
+          "fnat": 0.9306930693069307
+        }
+      },
+      "mean_dockq_observed": 0.7172013448571056,
+      "matched_ca": 1548,
+      "completeness": {
+        "A": {
+          "subunit": "PNP",
+          "canonical_length": 723,
+          "model_residues": 723,
+          "native_residues": 516,
+          "matched": 516
+        },
+        "B": {
+          "subunit": "PNP",
+          "canonical_length": 723,
+          "model_residues": 723,
+          "native_residues": 516,
+          "matched": 516
+        },
+        "C": {
+          "subunit": "PNP",
+          "canonical_length": 723,
+          "model_residues": 723,
+          "native_residues": 516,
+          "matched": 516
+        }
+      },
+      "complete": true,
+      "combfold_rank": 1,
+      "combfold_score": 82.4801
+    }
+  ],
+  "reference_sha256": "cc8315ad4bfb8466eaeb88470c22eabfa10cf533ca64b309c333d292bd037893",
+  "source_model_count": 1,
+  "seed": 42,
+  "source_jobs": 1,
+  "combfold_revision": "f16de0376075df310f20fe75ef4fb64b4422e55b"
+}

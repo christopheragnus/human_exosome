@@ -100,3 +100,25 @@ At seed 42 the dimer-only assembly generated candidate transforms for all
 three unique pair types but yielded zero complete hexamers under pLDDT,
 authors' PAE or inter-chain PAE scoring. [Direct model evaluation](archaeal-direct.json) ·
 [Dimer-only assembly outcome](archaeal-no-assembly.json)
+
+## Held-out symmetry controls
+
+Reweighting the dimer-only archaeal transformations produced no ranked hexamer
+at seeds 42, 43 or 44. The study records assembly yield separately from
+accuracy conditional on success. [Three-seed outcomes](../ablation/archaeal-dimer-seeds.json)
+
+For E. coli PNPase, a homodimer prediction sufficed to reconstruct the trimer
+with a native-normalized TM-score of 0.950 and mean DockQ of 0.717. With a
+single parent dimer pose, changing the transformation score cannot distinguish
+competing poses for the same edge. [PNPase structure](pnpase-top.pdb.gz) ·
+[PNPase fixed-input comparisons](../ablation/pnpase-fixed-inputs.json)
+
+Adding the two upstream-selected archaeal trimers rescued assembly at seed 42.
+The top hexamer scored TM 0.949 and mean DockQ 0.513, below direct AFM's
+0.972 and 0.620 on this target. The five subcomplex predictions used 0.108
+GPU-hours in total versus 0.157 GPU-hours for direct inference.
+[Matched costs and structures](archaeal-direct-cost.json)
+
+Across PNPase seeds 42, 43 and 44, the pLDDT baseline produced complete assemblies
+at two seeds. Conditional on assembly, top TM-scores ranged from 0.950 to
+0.963 and mean DockQ from 0.717 to 0.758. [Seed-level distributions](../ablation/pnpase-seeds.json)

@@ -20,17 +20,22 @@ def cost(config):
     if not rows:
         return dict(completed_jobs=0)
     rec = [json.loads((Path(r[4]) / "run.json").read_text()) for r in rows]
+    imported = [
+        Path(row[4]).is_symlink() or "source_job" in record
+        for row, record in zip(rows, rec)
+    ]
     return dict(
         completed_jobs=len(rows),
-        fresh_gpu_hours=sum(
-            row[2] for row, record in zip(rows, rec) if "source_job" not in record
-        )
+        fresh_gpu_hours=sum(row[2] for row, reused in zip(rows, imported) if not reused)
         / 3600,
-        imported_jobs=sum("source_job" in record for record in rec),
+        imported_jobs=sum(imported),
         reported_source_job_hours=sum(
-            row[2] for row, record in zip(rows, rec) if "source_job" in record
+            row[2] for row, reused in zip(rows, imported) if reused
         )
         / 3600,
+        matched_workload_gpu_hours=sum(row[2] for row in rows) / 3600
+        if all(r.get("source_model_count", r["models"]) == r["models"] for r in rec)
+        else None,
         sampled_peak_vram_bytes=max(
             (r[3] for r in rows if r[3] is not None), default=None
         ),
