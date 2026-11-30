@@ -18,7 +18,11 @@ if __name__ == "__main__":
         if seed != cfg.prediction.seed:
             cfg.output.directory = args.output.resolve() / f"predictions-{seed}"
         cfg.prediction.seed = seed
-        execute("pipeline", cfg)
+        try:
+            execute("pipeline", cfg)
+        except RuntimeError as exc:
+            if "no ranked assemblies" not in str(exc):
+                raise
         rows = extract_library(cfg)
         for strategy, method in [
             ("plddt", "upstream"),

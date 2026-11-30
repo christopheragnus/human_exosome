@@ -1,0 +1,19 @@
+{
+  "status": "no_ranked_assembly",
+  "target_chains": 6,
+  "stage": "dimer_only",
+  "input_subcomplexes": 3,
+  "transformation_files": 15,
+  "native_log_tail": [
+    "** running sub-iteration 3 3",
+    "counters 0/177",
+    "scores of saved -1:0",
+    "new kept results by chain 0:0, 1:0, 2:0, 3:0, 4:0, 5:0, ",
+    "new kept results by resSet ",
+    "Overall time 2.47689 s",
+    "only fold time 0.00121904 s",
+    "countResults_ 7",
+    "timer_ 00:00:00.00",
+    "timerAll_ 00:00:02.38"
+  ]
+}

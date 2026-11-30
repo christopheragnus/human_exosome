@@ -6,8 +6,8 @@ METRICS = ("tm_score_native", "mean_dockq_observed", "ca_rmsd_angstrom", "ca_ldd
 
 
 def distributions(ranked_runs):
-    if not ranked_runs or any(not run for run in ranked_runs):
-        raise ValueError("An assembled result is required for each prediction seed")
+    if not ranked_runs:
+        raise ValueError("No prediction seeds supplied")
 
     def describe(values):
         data = np.asarray([v for v in values if v is not None], dtype=float)
@@ -24,7 +24,9 @@ def distributions(ranked_runs):
 
     return {
         key: dict(
-            top_rank_by_seed=describe([run[0][key] for run in ranked_runs]),
+            attempted_seeds=len(ranked_runs),
+            assembled_seeds=sum(bool(run) for run in ranked_runs),
+            top_rank_by_seed=describe([run[0][key] for run in ranked_runs if run]),
             ranks_within_seed=[
                 describe([model[key] for model in run]) for run in ranked_runs
             ],

@@ -52,7 +52,9 @@ def alignment(chains, settings, cache, python):
                 [python, ROOT / "scripts/fetch_msa.py", msa],
                 input=json.dumps(dict(chains=chains, **settings)),
                 text=True,
-                timeout=1800,
+                # The remote service can queue large multimer searches for over 30 minutes.
+                # Keep polling the accepted request rather than submitting it again.
+                timeout=10800,
                 check=True,
                 pass_fds=(service_lock.fileno(),),
                 env=dict(os.environ, JAX_PLATFORMS="cpu"),

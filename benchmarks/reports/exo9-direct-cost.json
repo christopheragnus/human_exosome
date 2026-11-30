@@ -1,0 +1,137 @@
+{
+  "assembly": {
+    "completed_jobs": 47,
+    "fresh_gpu_hours": 0.0,
+    "imported_jobs": 47,
+    "reported_source_job_hours": 4.948714433222493,
+    "sampled_peak_vram_bytes": 9746763776,
+    "event_window_seconds": 11.155744791030884,
+    "max_prediction_residues": 977,
+    "models_per_job": [
+      1
+    ],
+    "seeds": [
+      42
+    ],
+    "structure": {
+      "tm_score_native": 0.914625095120983,
+      "ca_rmsd_angstrom": 5.319963850452025,
+      "mean_dockq_observed": 0.4655395950325529,
+      "complete": true,
+      "interfaces": {
+        "AB": {
+          "DockQ": 0.7999404415768488,
+          "iRMSD": 1.177896284356941,
+          "LRMSD": 1.5078942529994899,
+          "fnat": 0.8117647058823529
+        },
+        "AC": {
+          "DockQ": 0.4642711123015424,
+          "iRMSD": 1.3241110027079148,
+          "LRMSD": 3.8363028034575284,
+          "fnat": 0.0
+        },
+        "AD": {
+          "DockQ": 0.7417316802765703,
+          "iRMSD": 1.433979658260298,
+          "LRMSD": 1.5774846779423006,
+          "fnat": 0.736
+        },
+        "AG": {
+          "DockQ": 0.5987155419476283,
+          "iRMSD": 1.6652558156738377,
+          "LRMSD": 7.181228373006904,
+          "fnat": 0.7647058823529411
+        },
+        "BE": {
+          "DockQ": 0.7127369602361243,
+          "iRMSD": 1.5275411846758982,
+          "LRMSD": 2.875535907607917,
+          "fnat": 0.75
+        },
+        "BH": {
+          "DockQ": 0.6969560003151565,
+          "iRMSD": 1.425423359130282,
+          "LRMSD": 2.2872488827155526,
+          "fnat": 0.6329113924050633
+        },
+        "CD": {
+          "DockQ": 0.8041593163885147,
+          "iRMSD": 1.1565803577455867,
+          "LRMSD": 1.676693978462109,
+          "fnat": 0.8227848101265823
+        },
+        "CF": {
+          "DockQ": 0.7027503179610185,
+          "iRMSD": 1.4838591997198045,
+          "LRMSD": 2.2193998157289903,
+          "fnat": 0.6666666666666666
+        },
+        "CI": {
+          "DockQ": 0.1841840864829514,
+          "iRMSD": 3.0208554200927233,
+          "LRMSD": 11.463370026118076,
+          "fnat": 0.0
+        },
+        "DG": {
+          "DockQ": 0.3835581661841349,
+          "iRMSD": 7.2351020563848545,
+          "LRMSD": 6.390572593196189,
+          "fnat": 0.47058823529411764
+        },
+        "DI": {
+          "DockQ": 0.13025724786144674,
+          "iRMSD": 4.129491824321875,
+          "LRMSD": 13.828823056938909,
+          "fnat": 0.0
+        },
+        "EF": {
+          "DockQ": 0.18012358950938698,
+          "iRMSD": 4.733449886664213,
+          "LRMSD": 9.413952630399189,
+          "fnat": 0.0
+        },
+        "EH": {
+          "DockQ": 0.6676696512880408,
+          "iRMSD": 1.6868233256336593,
+          "LRMSD": 2.530703910036383,
+          "fnat": 0.6428571428571429
+        },
+        "FH": {
+          "DockQ": 0.19119001069924382,
+          "iRMSD": 4.851823463789838,
+          "LRMSD": 8.73569810879632,
+          "fnat": 0.0
+        },
+        "FI": {
+          "DockQ": 0.4105119955652177,
+          "iRMSD": 2.606978831990217,
+          "LRMSD": 13.091663551023828,
+          "fnat": 0.6862745098039216
+        },
+        "GI": {
+          "DockQ": 0.10587164418689336,
+          "iRMSD": 10.406346347657697,
+          "LRMSD": 13.069149104455855,
+          "fnat": 0.0
+        },
+        "HI": {
+          "DockQ": 0.13954535277267985,
+          "iRMSD": 3.7135450704155555,
+          "LRMSD": 13.685793518710824,
+          "fnat": 0.0
+        }
+      }
+    }
+  },
+  "direct": {
+    "completed_jobs": 0,
+    "status": "out_of_memory",
+    "error": "ColabFold exit 1 for complex: :3925] Can't reduce memory use below 22.33GiB (23972701539 bytes) by rematerialization; only reduced to 32.53GiB (34925992880 bytes), down from 32.53GiB (34927895824 bytes) originally\nW1201 04:25:00.285834  686200 bfc_allocator.cc:743] Allocator (GPU_0_bfc) ran out of memory trying to allocate 24.76GiB (rounded to 26584726528) from the lower end requested by op \nIf this is caused by memory fragmentation, the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' may improve the situation.\nCurrent allocation summary follows.\nW1201 04:25:00.286368  686200 bfc_allocator.cc:754] ***x__**_*************__********************_____***********_______________________________________*\n2026-12-01 04:24:03,784 Running on GPU\n2026-12-01 04:24:03,840 Found 5 citations for tools or databases\n2026-12-01 04:24:03,840 Query 1/1: complex (length 2521)\n2026-12-01 04:24:39,152 Setting max_seq=64, max_extra_seq=128\n2026-12-01 04:25:00,288 Could not predict complex. Not Enough GPU memory? RESOURCE_EXHAUSTED: Out of memory while trying to allocate 24.76GiB with allocator GPU_0_bfc on device 0. [tf-allocator-allocation-error=''] [executable_name='jit_apply_fn']\n2026-12-01 04:25:00,288 Done\nTraceback (most recent call last):\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 238, in <module>\n    worker(json.load(sys.stdin), Path(sys.argv[2]), sys.argv[3])\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 173, in worker\n    record.update(predict(job, attempt, gpu))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 113, in predict\n    verify_outputs(target, job)\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 123, in verify_outputs\n    raise ValueError(f\"Missing {suffix} in {target}\")\nValueError: Missing done.txt in /home/christopherlam/Documents/human_exosome/runs/phase3/exo9-direct/direct/.complex-1gw5hioc\n",
+    "wall_seconds": 2894.9410709390067,
+    "length": 2521,
+    "seed": 42,
+    "gpu_seconds": 77.07110242100316,
+    "sampled_peak_vram_bytes": 17891291136
+  }
+}

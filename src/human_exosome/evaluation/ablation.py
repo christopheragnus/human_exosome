@@ -23,9 +23,21 @@ from ..msa import ROOT
 from ..subunits import load_subunits
 
 
+def unified_library(root):
+    for folder in [
+        root / "assembly",
+        *sorted(root.glob("unranked-assembly-*"), reverse=True),
+        root / "candidate-library",
+    ]:
+        unified = folder / "_unified_representation"
+        if (unified / "assembly_output/chain.list").exists():
+            return unified
+    raise ValueError(f"No completed transformation library in {root}")
+
+
 def extract_library(config):
     root = config.output.directory
-    unified = root / "assembly/_unified_representation"
+    unified = unified_library(root)
     schema = json.loads((root / "subunits.json").read_text())
     by_alias = {
         f"{name}_{c}": row["sequence"]
@@ -121,7 +133,7 @@ def evaluate_arm(
         != REVISION
     ):
         raise ValueError("Unexpected CombFold revision")
-    representatives = source / "assembly/_unified_representation/assembly_output"
+    representatives = unified_library(source) / "assembly_output"
     digest = hashlib.sha256(
         json.dumps(
             [rows, score, alignment, pairs_only, REVISION], sort_keys=True
@@ -147,9 +159,7 @@ def evaluate_arm(
         dest = Path(tmp) / "arm"
         reps = dest / "representatives"
         reps.mkdir(parents=True)
-        for pdb in (source / "assembly/_unified_representation/assembly_output").glob(
-            "*.pdb"
-        ):
+        for pdb in (unified_library(source) / "assembly_output").glob("*.pdb"):
             shutil.copy2(pdb, reps)
         transforms = dest / "transformations"
         transforms.mkdir()
@@ -175,7 +185,7 @@ def evaluate_arm(
             str(ROOT / ".tools/lib") + os.pathsep + env.get("LD_LIBRARY_PATH", "")
         )
         with (dest / "assembly.log").open("w") as log:
-            subprocess.run(
+            completed = subprocess.run(
                 [
                     sys.executable,
                     ROOT / "scripts/assemble_transforms.py",
@@ -187,8 +197,10 @@ def evaluate_arm(
                 env=env,
                 stdout=log,
                 stderr=subprocess.STDOUT,
-                check=True,
+                check=False,
             )
+        if completed.returncode not in (0, 3):
+            raise RuntimeError((dest / "assembly.log").read_text()[-2000:])
         scores = []
         for pdb in sorted((dest / "assembled_results").glob("*.pdb")):
             entry = score_structure(pdb, config.experiment.reference_pdb, units)

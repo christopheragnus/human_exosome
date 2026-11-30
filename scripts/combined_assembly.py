@@ -23,6 +23,9 @@ if __name__ == "__main__":
         cfg.output.directory = a.input_run.resolve()
     d = yaml.safe_load(a.design.read_text())
     result = evaluate_arm(cfg, extract_library(cfg), a.output.resolve(), **d)
+    if not result:
+        print("No complete assembly")
+        raise SystemExit(0)
     print(
         json.dumps(
             {

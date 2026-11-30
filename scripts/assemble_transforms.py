@@ -16,4 +16,7 @@ if __name__ == "__main__":
         str(dest),
     )
     if not (dest / "assembled_results/output_clustered_0.pdb").is_file():
-        raise RuntimeError("No assembled structure")
+        log = dest / "representatives/output.log"
+        if log.exists() and "Overall time" in log.read_text():
+            sys.exit(3)  # Finished search with zero complete assemblies.
+        raise RuntimeError("Assembler failed before completing its search")

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import time
+import tempfile
 
 import numpy as np
 from ..assembly.combfold import assemble, upstream
@@ -60,7 +61,14 @@ def domain(config, dest, method, names):
     linked = dest / "assembly-inputs"
     if not linked.exists():
         linked.symlink_to(inputs.resolve(), target_is_directory=True)
-    upstream(config, "run_on_pdbs.py", subunits, linked, dest / "assembly")
+    assembly = dest / "assembly"
+    if not assembly.exists():
+        with tempfile.TemporaryDirectory(dir=dest) as tmp:
+            staged = Path(tmp) / "assembly"
+            upstream(config, "run_on_pdbs.py", subunits, linked, staged)
+            if not list((staged / "assembled_results").glob("output_clustered_*.pdb")):
+                raise RuntimeError("CombFold returned no domain assembly")
+            staged.rename(assembly)
     metrics = reference_scores(config, units, dest / "assembly/assembled_results")
     if not metrics:
         raise ValueError("No domain assembly returned")
@@ -95,7 +103,11 @@ def graph(config, dest, library):
             jobs.append(base.root / "groups" / job)
         else:
             missing.append(f)
-    (dest / "selected.json").write_text(json.dumps(selected, indent=2))
+    selection_file = dest / "selected.json"
+    selection = json.dumps(selected, indent=2)
+    if selection_file.exists() and selection_file.read_text() != selection:
+        raise ValueError("Graph group selection changed. Use a fresh study directory.")
+    selection_file.write_text(selection)
     run_stage(cfg, store, missing, "groups")
     shutil.copyfile(base.root / "subunits.json", dest / "subunits.json")
     results = assemble(cfg, base.outputs("pairs") + jobs + store.outputs("groups"))
@@ -128,7 +140,16 @@ def direct(config, dest, seed):
                 "SELECT category,error FROM jobs WHERE id='complex'"
             ).fetchone()
         if reason and reason[0] == "out_of_memory":
+            attempts = sorted(
+                (dest / "direct").glob(".complex-*/run.json"),
+                key=lambda f: f.stat().st_mtime,
+            )
+            attempt = json.loads(attempts[-1].read_text()) if attempts else {}
             return dict(
+                length=sum(len(u.sequence) for u, _ in names),
+                seed=seed,
+                gpu_seconds=attempt.get("seconds"),
+                sampled_peak_vram_bytes=attempt.get("sampled_peak_vram_bytes"),
                 status="out_of_memory",
                 error=reason[1],
                 wall_seconds=time.monotonic() - start,

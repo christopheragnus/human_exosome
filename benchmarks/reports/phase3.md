@@ -65,3 +65,38 @@ MSA-depth limits. Selecting the same model from archived EXO9 jobs prevents
 rank selection across five candidates from changing the extension baseline.
 The matched EXO9 top model scored TM 0.915 and mean DockQ 0.466.
 [Matched EXO9 metrics](exo9-model1.json) · [Top coordinates](exo9-model1-top.pdb.gz)
+
+With the matched core and only CSL4–DIS3 and MTR3–DIS3 as added inputs, the
+complete ten-chain model scored TM 0.524 and mean DockQ 0.328 against 6H25.
+DIS3's global-fit Cα RMSD was 26.83 Å across 868 resolved residues. On the
+same inputs the annotation and PAE partitions each gave top TM 0.373 and
+mean DockQ 0.231. The terminal disorder annotation alone supplied no qualifying
+interior cut. [Sparse EXO10 result](exo10-two-dis3-pairs.json) · [Domain comparisons](../ablation/exo10-two-pair-domain-comparison.json)
+
+## Direct inference
+
+Direct AFM on the nine canonical chains (2,521 residues, model 1, seed 42,
+three recycles) failed on the B70. XLA reported 32.53 GiB after rematerialization
+and an unsatisfied 24.76 GiB allocation. The failed worker ran for 77 seconds and
+reached 16.66 GiB of sampled resident VRAM. The matched subcomplex pipeline
+assembled all nine chains. The cost report distinguishes inherited ensemble-job
+time from newly executed model-1 jobs. [Measured costs and allocator error](exo9-direct-cost.json)
+
+Adding the CSL4–EXOSC10 and MTR3–EXOSC10 dimers to the sparse EXO10 library
+gave no complete full-length EXO11 assembly. On those same inputs, splitting
+DIS3 and EXOSC10 at annotation-derived boundaries produced an eleven-chain
+assembly covering all 4,364 residues. Its top-ranked model scored TM 0.372
+and mean DockQ 0.184. The global-fit Cα RMSD was 23.96 Å for DIS3 and 53.67 Å
+for the 11 resolved EXOSC10 residues. Segmentation allowed assembly but placed
+the catalytic proteins poorly relative to the experimental state.
+[Full-length attempt](exo11-four-added-pairs-no-assembly.json) ·
+[Segmented EXO11 metrics](exo11-four-added-pairs-domain-annotation.json) ·
+[Top coordinates](exo11-four-added-pairs-domain-annotation-top.pdb.gz)
+
+On the smaller 1,569-residue archaeal hexamer, the same direct protocol
+succeeded. The symmetry-matched top structure scored TM 0.972 and mean DockQ
+0.620, used 25.36 GiB sampled peak VRAM and occupied the GPU for 566 seconds.
+At seed 42 the dimer-only assembly generated candidate transforms for all
+three unique pair types but yielded zero complete hexamers under pLDDT,
+authors' PAE or inter-chain PAE scoring. [Direct model evaluation](archaeal-direct.json) ·
+[Dimer-only assembly outcome](archaeal-no-assembly.json)

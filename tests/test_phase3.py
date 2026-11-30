@@ -1,3 +1,4 @@
+import pytest
 import json
 
 import numpy as np
@@ -115,3 +116,29 @@ def test_exo11_mapping_and_graph():
     r = [edge("CSL4_I_plus_MTR3_F"), edge("MTR3_F_plus_RRP46_D")]
     assert group_candidates(r, units, 800, 1)[0]["names"] == ("CSL4", "MTR3", "RRP46")
     assert not group_candidates(r, units, 500, 1)
+
+
+def test_failed_assembly_retains_transformation_library(tmp_path, monkeypatch):
+    from human_exosome.assembly import combfold
+
+    config = Config.load(ROOT / "configs/exo9.yaml")
+    config.output.directory = tmp_path
+
+    def run(_config, _script, *args):
+        out = args[-1]
+        lib = out / "_unified_representation"
+        lib.mkdir(parents=True)
+        (lib / "output.log").write_text("no complete solution")
+
+    monkeypatch.setattr(combfold, "upstream", run)
+    with pytest.raises(RuntimeError, match="no ranked assemblies"):
+        combfold.assemble(config, [])
+    assert not (tmp_path / "assembly").exists()
+    assert (
+        len(
+            list(
+                tmp_path.glob("unranked-assembly-*/_unified_representation/output.log")
+            )
+        )
+        == 1
+    )

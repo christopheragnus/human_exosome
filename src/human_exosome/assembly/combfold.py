@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from ..msa import ROOT
@@ -97,7 +98,11 @@ def assemble(config, jobs):
             out = Path(tmp) / "assembly"
             upstream(config, "run_on_pdbs.py", root / "subunits.json", inputs, out)
             if not list(out.glob("assembled_results/output_clustered_*.pdb")):
-                raise RuntimeError("CombFold returned no ranked assemblies")
+                failed = root / f"unranked-assembly-{time.time_ns()}"
+                out.rename(failed)
+                raise RuntimeError(
+                    f"CombFold returned no ranked assemblies. Candidate transformations and logs: {failed}"
+                )
             scores = out / "assembled_results/confidence.txt"
             ranking = []
             for rank, line in enumerate(scores.read_text().splitlines(), 1):
