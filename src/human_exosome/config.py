@@ -21,6 +21,7 @@ class Prediction(Settings):
     backend: Literal["colabfold", "alphafold2"]
     accelerator: Literal["oneapi", "cuda", "cpu"]
     devices: list[int] = Field(min_length=1)
+    worker_mode: Literal["fresh", "persistent"] = "fresh"
     workers_per_device: Literal[1] = 1
     model: Literal["alphafold2_multimer_v3"]
     num_models: int = Field(ge=1, le=5)
@@ -38,6 +39,8 @@ class Prediction(Settings):
 
     @model_validator(mode="after")
     def unique_devices(self):
+        if self.worker_mode == "persistent" and (self.backend, self.accelerator) != ("colabfold", "oneapi"):
+            raise ValueError("Persistent workers require Intel ColabFold")
         if len(set(self.devices)) != len(self.devices) or min(self.devices) < 0:
             raise ValueError("Device IDs must be distinct and nonnegative")
         if self.accelerator == "cpu" and len(self.devices) != 1:

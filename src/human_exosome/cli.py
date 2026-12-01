@@ -1,3 +1,4 @@
+from contextlib import ExitStack
 import argparse
 import json
 import shutil
@@ -15,7 +16,17 @@ def execute(command, config):
     c = config
     units = load_subunits(c.experiment.subunits)
     # Lock spans stage construction and transitions. A process exit releases it.
-    with lock(c.output.directory / ".orchestration.lock"):
+    with lock(c.output.directory / ".orchestration.lock"), ExitStack() as resources:
+        backend = None
+        if c.prediction.worker_mode == "persistent" and command in (
+            "predict",
+            "predict-groups",
+            "pipeline",
+        ):
+            from .backends.colabfold import ColabFold
+
+            backend = ColabFold(c.prediction)
+            resources.callback(backend.close)
         store = Store(c)
         pairs = prepare(c, units, "pairs")
         for fasta in pairs:
@@ -23,7 +34,9 @@ def execute(command, config):
         if command == "prepare":
             return {"pairs": len(pairs), "subunits": len(units)}
         if command in ("msa", "predict", "pipeline"):
-            run_stage(c, store, pairs, "pairs", msa_only=command == "msa")
+            run_stage(
+                c, store, pairs, "pairs", msa_only=command == "msa", backend=backend
+            )
             if command != "pipeline":
                 return {"stage": command, "pairs": len(pairs)}
         pair_outputs = store.outputs("pairs")
@@ -34,7 +47,7 @@ def execute(command, config):
             folder = collect(store.root, pair_outputs, "pair-inputs")
             groups = prepare(c, units, "groups", folder)
             if command in ("predict-groups", "pipeline"):
-                run_stage(c, store, groups, "groups")
+                run_stage(c, store, groups, "groups", backend=backend)
             group_outputs = store.outputs("groups")
             if len(groups) != len(group_outputs):
                 raise ValueError(

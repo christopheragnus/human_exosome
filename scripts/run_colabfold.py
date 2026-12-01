@@ -11,7 +11,8 @@ import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
+from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 from queue import Empty, Queue
@@ -59,6 +60,9 @@ def sample_vram(stop, record):
     """Linux xe reports resident local memory per DRM client in fdinfo."""
     scales = {"B": 1, "KiB": 1024, "MiB": 1024**2, "GiB": 1024**3}
     while True:
+        if "performance" in record:
+            from intel_instrumentation import sample
+            sample(record["performance"])
         clients = {}
         for fields in xe_clients():
             key = (fields["drm-pdev"], fields["drm-client-id"])
@@ -76,7 +80,12 @@ def sample_vram(stop, record):
             break
 
 
-def predict(job, target, gpu):
+@lru_cache(maxsize=2)
+def intel_device(gpu):
+    return devices(1)[0]
+
+
+def predict(job, target, gpu, performance=None, runners=None):
     from colabfold import batch
     import jax
 
@@ -86,16 +95,17 @@ def predict(job, target, gpu):
             raise RuntimeError("CUDA worker must see one physical device")
         device = found[0]
     else:
-        device = jax.devices("cpu")[0] if gpu == "cpu" else devices(1)[0]
+        device = jax.devices("cpu")[0] if gpu == "cpu" else intel_device(gpu)
     data = Path(job["data"])
     from colabfold.download import download_alphafold_params
     data.mkdir(parents=True, exist_ok=True)
     with lock(data / ".weights.lock"):
-        download_alphafold_params(MODEL, data)
+        download_alphafold_params(job.get("model_type", MODEL), data)
     seq = job["sequence"].split(":")
     query = seq if len(seq) > 1 else seq[0]
     batch.setup_logging(target / "colabfold.log")
     a3m = None
+    msa_start = time.perf_counter()
     if "msa" in job:
         content = Path(job["msa"]).read_bytes()
         if hashlib.sha256(content).hexdigest() != job["msa_sha256"]:
@@ -104,11 +114,17 @@ def predict(job, target, gpu):
         _, _, unique, copies, _ = batch.unserialize_msa(a3m, query)
         if [s for s, n in zip(unique, copies) for _ in range(n)] != seq:
             raise ValueError("Cached A3M query chains differ from FASTA")
-    batch.run(queries=[(job["name"], query, a3m, None)], result_dir=target,
-              num_models=job["models"], is_complex=len(seq) > 1, model_type=MODEL,
+    context = nullcontext()
+    if performance is not None:
+        from intel_instrumentation import observe
+        performance["msa_load_seconds"] = time.perf_counter() - msa_start
+        context = observe(performance, runners, job)
+    with context:
+        batch.run(queries=[(job["name"], query, a3m, None)], result_dir=target,
+              num_models=job["models"], is_complex=len(seq) > 1, model_type=job.get("model_type", MODEL),
               data_dir=data, num_recycles=job["recycles"], random_seed=job["seed"],
               msa_mode=job["msa_mode"], num_seeds=job.get("num_seeds", 1),
-              max_seq=job.get("max_seq"), max_extra_seq=job.get("max_extra_seq"), use_bfloat16=False, use_fast_kernels=False,
+              max_seq=job.get("max_seq"), max_extra_seq=job.get("max_extra_seq"), use_bfloat16=job["precision"] == "bf16", use_fast_kernels=False,
               compile_mode="full", num_relax=0, keep_existing_results=False)
     verify_outputs(target, job)
     return dict(peak_jax_bytes=(device.memory_stats() or {}).get("peak_bytes_in_use"),
@@ -128,17 +144,24 @@ def verify_outputs(target, job):
         read_prediction(structure, job["sequence"].split(":"))
 
 
+@lru_cache(maxsize=16)
+def digest_weight(path, identity):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
 def weight_checksums(job):
     data = Path(job["data"])
     weights = {}
     for number in range(1, job["models"] + 1):
-        weight = data / "params" / f"params_model_{number}_multimer_v3.npz"
-        with weight.open("rb") as handle:
-            weights[weight.name] = hashlib.file_digest(handle, "sha256").hexdigest()
+        suffix = "ptm" if job.get("model_type") == "alphafold2_ptm" else "multimer_v3"
+        weight = data / "params" / f"params_model_{number}_{suffix}.npz"
+        stat = weight.stat()
+        weights[weight.name] = digest_weight(weight, (stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
     return weights
 
 
-def worker(job, output, gpu):
+def worker(job, output, gpu, *, runners=None, device_locked=False):
     output.mkdir(parents=True, exist_ok=True)
     lock_dir = Path("/tmp") / f"colabfold-{os.getuid()}"
     lock_dir.mkdir(mode=0o700, exist_ok=True)
@@ -148,39 +171,77 @@ def worker(job, output, gpu):
     job["versions"] = {package: version(package) for package in packages}
     signature = hashlib.sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()
     destination = output / job["name"]
-    with lock(output / f".{job['name']}.lock"):
+    def validate_existing():
+        record = json.loads((destination / "run.json").read_text())
+        if record["signature"] != signature or record["backend"] != os.environ["JAX_PLATFORMS"]:
+            raise ValueError(f"Existing settings differ in {destination}. Choose another output directory.")
+        if (record.get("xla_flags", "") != os.environ.get("XLA_FLAGS", "") or
+                record["weight_sha256"] != weight_checksums(job)):
+            raise ValueError(f"Weights or compiler settings differ in {destination}")
+        verify_outputs(destination, job)
+        print(f"Skipping completed {destination}", flush=True)
+    if destination.exists():
+        validate_existing()
+        return
+    device_name = f"cuda-{gpu}" if os.environ["JAX_PLATFORMS"]=="cuda" else gpu
+    device_lock = nullcontext() if device_locked else lock(lock_dir/device_name)
+    with device_lock, lock(output / f".{job['name']}.lock"):
         if destination.exists():
-            record = json.loads((destination / "run.json").read_text())
-            if record["signature"] != signature or record["backend"] != os.environ["JAX_PLATFORMS"]:
-                raise ValueError(f"Existing settings differ in {destination}. Choose another output directory.")
-            if (record.get("xla_flags", "") != os.environ.get("XLA_FLAGS", "") or
-                    record["weight_sha256"] != weight_checksums(job)):
-                raise ValueError(f"Weights or compiler settings differ in {destination}")
-            verify_outputs(destination, job)
-            print(f"Skipping completed {destination}", flush=True)
+            validate_existing()
             return
-        with lock(lock_dir / (f"cuda-{gpu}" if os.environ["JAX_PLATFORMS"] == "cuda" else gpu)):
-            attempt = Path(tempfile.mkdtemp(prefix=f".{job['name']}-", dir=output))
-            start = time.monotonic()
-            record = dict(job, xla_flags=os.environ.get("XLA_FLAGS", ""), signature=signature,
-                          gpu=gpu, backend=os.environ["JAX_PLATFORMS"])
-            print(f"Running {job['name']} on {gpu}, logs in {attempt}", flush=True)
-            stop = threading.Event()
-            monitor = threading.Thread(target=sample_vram, args=(stop, record), daemon=True)
-            if gpu != "cpu":
-                monitor.start()
-            try:
-                record.update(predict(job, attempt, gpu))
-            except BaseException as exc:
-                record["error"] = repr(exc)
-                raise
-            finally:
-                stop.set()
-                if monitor.is_alive():
-                    monitor.join()
-                record["seconds"] = time.monotonic() - start
-                (attempt / "run.json").write_text(json.dumps(record, indent=2))
-            attempt.rename(destination)
+        attempt = Path(tempfile.mkdtemp(prefix=f".{job['name']}-", dir=output))
+        start = time.monotonic()
+        record = dict(job, xla_flags=os.environ.get("XLA_FLAGS", ""), signature=signature,
+                      gpu=gpu, backend=os.environ["JAX_PLATFORMS"])
+        print(f"Running {job['name']} on {gpu}, logs in {attempt}", flush=True)
+        if job.get("instrument"):
+            record["performance"] = {}
+        stop = threading.Event()
+        monitor = threading.Thread(target=sample_vram, args=(stop, record), daemon=True)
+        if gpu != "cpu":
+            monitor.start()
+        try:
+            record.update(predict(job, attempt, gpu, record.get("performance"), runners))
+        except BaseException as exc:
+            record["error"] = repr(exc)
+            raise
+        finally:
+            stop.set()
+            if monitor.is_alive():
+                monitor.join()
+            record["seconds"] = time.monotonic() - start
+            (attempt / "run.json").write_text(json.dumps(record, indent=2))
+        attempt.rename(destination)
+
+
+def serve(gpu):
+    from collections import OrderedDict
+    import traceback
+
+    lock_dir = Path("/tmp") / f"colabfold-{os.getuid()}"
+    lock_dir.mkdir(mode=0o700, exist_ok=True)
+    runners = OrderedDict()
+    with os.fdopen(os.dup(1), "wb") as rpc, lock(lock_dir / gpu):
+        for line in sys.stdin.buffer:
+            msg = json.loads(line)
+            error = None
+            with open(msg["log"], "a") as handle:
+                sys.stdout.flush()
+                sys.stderr.flush()
+                os.dup2(handle.fileno(), 1)
+                os.dup2(handle.fileno(), 2)
+                try:
+                    worker(msg["job"], Path(msg["output"]), gpu, runners=runners, device_locked=True)
+                except Exception as exc:
+                    traceback.print_exc()
+                    error = repr(exc)
+                finally:
+                    sys.stdout.flush()
+                    sys.stderr.flush()
+            rpc.write(json.dumps(dict(error=error)).encode()+b"\n")
+            rpc.flush()
+            if error:
+                break
 
 
 def main():
@@ -234,7 +295,9 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["_worker"]:
+    if sys.argv[1:2] == ["_serve"]:
+        serve(sys.argv[2])
+    elif sys.argv[1:2] == ["_worker"]:
         worker(json.load(sys.stdin), Path(sys.argv[2]), sys.argv[3])
     else:
         main()

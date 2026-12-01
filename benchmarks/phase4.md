@@ -1,0 +1,24 @@
+# Phase 4 performance experiments
+
+The primary endpoint is elapsed time from the first SQLite running transition to the last validated completion for the pinned 36 human EXO9 dimers and 11 higher-order groups. Compare top-ranked assembly TM-score and mean DockQ as well as each subcomplex. Compilation, padding, and process lifetime can change the scientific result even with the same seed.
+
+Use the Phase 3 Intel environment, local MSA cache, and matching parameter files. The benchmark manifest records ordered query sequences, sequence and alignment hashes, and the active model-1 parameter hash. Two single-sequence monomer A3Ms serve as numerical controls. The control model is AlphaFold2-pTM. Scientific targets use multimer-v3 model 1, seed 42, a three-recycle cap, full compilation, and MSA limits 64/128. Timed runs consume verified local files. Preparing an absent scientific MSA requires the configured remote service to reproduce its pinned digest.
+
+```sh
+uv run --locked exosome-bench baseline --prepare --batch --output runs/phase4/prepare-batch
+uv run --locked exosome-bench baseline --prepare --output runs/phase4/prepare-controls
+uv run --locked exosome-bench baseline --batch --output runs/phase4/fresh-batch
+uv run --locked exosome-bench precision --probe --output runs/phase4/precision-probe
+uv run --locked exosome-bench compilation --probe --output runs/phase4/disk-probe
+uv run --locked exosome-bench workers --batch --reference-batch runs/phase4/fresh-batch --output runs/phase4/persistent-batch
+uv run --locked exosome-bench workers --stability --output runs/phase4/stability
+uv run --locked exosome-bench baseline --output runs/phase4/fp32-cells
+uv run --locked exosome-bench baseline --cpu-control --output runs/phase4/cpu-control
+uv run --locked exosome-bench report --output runs/phase4
+```
+
+Each invocation takes a fresh output directory. Each individual cell has a fresh-process cold run, followed by one warm-up and three measured runs in a persistent process. GPU locks are shared with the scientific pipeline. Run throughput comparisons without competing GPU jobs. Raw measurements include failed attempts. A confirmed OOM terminates repeats for that cell. JAX backend compile events include every JIT dispatched inside the observed region. Synchronized apply durations include the first compilation if it occurred during the call. Use warm apply durations from measured repeats for inference speed. The requested recycle cap can yield fewer recycles through the unchanged ColabFold termination policy.
+
+Measure length ordering and masked MSA-depth padding with `compilation --batch`. For residue-padding trials add `--residue-padding`; candidate lengths come from the 47 inputs and cap added pair area at 10%. Capacity probes retain their original residue length. Use `--reference-batch` with a completed FP32 batch for residue, confidence, native interface, and final assembly parity. For experimental BF16 model cells, use `precision --policy bf16 --qualification runs/phase4/precision-probe --fp32-reference runs/phase4/fp32-cells`. Native BF16 requires passing both cards' FP32 and BF16 operator comparisons. The pinned model loader exposes a single BF16 switch; the FP32 accumulator microbenchmark alone cannot qualify a model-wide selective precision policy.
+
+The 20-job stability run alternates two mixed-length dimers, measures memory growth between repeated warmed cycles, kills the worker during its next prediction, and verifies recovery in a fresh process. Its engineering limit is the greater of 256 MiB and 5% increase between comparable four-job peak windows. Per-PCI energy counters measure card energy, including other clients; utilization uses process compute-engine cycle counters where available. Unavailable sensors remain absent.

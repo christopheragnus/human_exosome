@@ -11,6 +11,25 @@ from ..msa import ROOT
 class ColabFold:
     def __init__(self, settings):
         self.settings = settings
+        self.sessions = {}
+
+    def session(self, device):
+        from .intel_session import IntelSession
+
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        from check_intel_gpu import environment
+
+        if device not in self.sessions:
+            self.sessions[device] = IntelSession(
+                self.settings.python, device, environment(device)
+            )
+        return self.sessions[device]
+
+    def close(self):
+        for session in self.sessions.values():
+            session.close()
+        self.sessions.clear()
 
     def predict(self, fasta: Path, output_dir: Path, device: int, msa: Path) -> Path:
         if str(ROOT / "scripts") not in sys.path:
@@ -53,6 +72,11 @@ class ColabFold:
                 gpu = "cpu"
         logs = output_dir / "logs"
         logs.mkdir(parents=True, exist_ok=True)
+        if p.worker_mode == "persistent":
+            job["instrument"] = True
+            job["worker_mode"] = "persistent"
+            self.session(device).predict(job, output_dir, logs / (name + ".log"))
+            return output_dir / name
         with (logs / (name + ".log")).open("a") as log:
             proc = subprocess.run(
                 [

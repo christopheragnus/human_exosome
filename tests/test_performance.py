@@ -1,0 +1,115 @@
+import json
+import os
+import sys
+
+import numpy as np
+import pytest
+
+from human_exosome.backends.intel_session import IntelSession
+from human_exosome.config import Config
+from human_exosome.performance.bench import MANIFEST, ROOT
+from human_exosome.performance.shapes import target_lengths
+from human_exosome.scheduler import Store
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from intel_padding import pad_features, trim_result
+
+
+def test_padded_features_preserve_real_residues_and_masks():
+    x = np.arange(3)
+    m = np.ones((2, 3))
+    data = dict(
+        aatype=x,
+        asym_id=x,
+        entity_id=x + 1,
+        sym_id=x,
+        msa_mask=m,
+        seq_mask=m[0],
+        seq_length=3,
+    )
+    padded = pad_features(data, 5)
+    for k in ["aatype", "asym_id", "entity_id", "sym_id", "seq_mask"]:
+        np.testing.assert_array_equal(padded[k][:3], data[k])
+        assert not padded[k][3:].any()
+    np.testing.assert_array_equal(padded["msa_mask"][:, :3], m)
+    assert not padded["msa_mask"][:, 3:].any()
+    assert padded["seq_length"] == 3
+    out = trim_result(dict(pae=np.arange(25).reshape(5, 5), plddt=np.arange(5)), 3, 5)
+    assert out["pae"].shape == (3, 3) and out["plddt"].shape == (3,)
+    with pytest.raises(ValueError):
+        pad_features(dict(data, unknown=m), 5)
+
+
+def test_buckets_follow_manifest_and_exclude_capacity_probes():
+    rows = json.loads(MANIFEST.read_text())
+    bounds = target_lengths(rows)
+    assert len(bounds) == 47 and "exo9-direct" not in bounds
+    for k, target in bounds.items():
+        n = len(rows[k]["sequence"].replace(":", ""))
+        assert n <= target and target**2 <= 1.10 * n**2
+
+
+def test_legacy_store_defaults_and_separate_worker_profile(tmp_path):
+    c = Config.load(ROOT / "configs/exo9.yaml")
+    c.output.directory = tmp_path
+    store = Store(c)
+    with store.connect() as db:
+        data = json.loads(db.execute("select metadata from experiment").fetchone()[0])
+        del data["config"]["prediction"]["worker_mode"]
+        db.execute("update experiment set metadata=?", (json.dumps(data),))
+    Store(c)
+    c.prediction.worker_mode = "persistent"
+    with pytest.raises(ValueError, match="settings"):
+        Store(c)
+
+
+def test_session_restarts_after_process_loss(tmp_path, monkeypatch):
+    # Real process pipes and fresh interpreter, without model weights.
+    import human_exosome.backends.intel_session as module
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    path = tmp_path / "scripts"
+    path.mkdir()
+    (path / "run_colabfold.py").write_text(
+        "import json, os, socket, sys\n"
+        "for line in sys.stdin.buffer:\n"
+        "  if json.loads(line)['job']['name']=='crash': os._exit(7)\n"
+        "  sys.stdout.buffer.write(b'{\"error\":null}\\n'); sys.stdout.buffer.flush()\n"
+    )
+    session = IntelSession(sys.executable, 0, os.environ.copy())
+    try:
+        session.predict(dict(name="ok"), tmp_path, tmp_path / "log")
+        pid = session.process.pid
+        session.predict(dict(name="ok"), tmp_path, tmp_path / "log")
+        assert pid == session.process.pid
+        with pytest.raises(RuntimeError, match="exited"):
+            session.predict(dict(name="crash"), tmp_path, tmp_path / "log")
+        session.predict(dict(name="ok"), tmp_path, tmp_path / "log")
+        assert pid != session.process.pid
+    finally:
+        session.close()
+
+
+def test_benchmark_records_cold_failure_and_stops_oom_repeats(tmp_path, monkeypatch):
+    from human_exosome.performance import experiments
+
+    seen = []
+
+    def fail(job, output, gpu, runner):
+        seen.append((gpu, output.name))
+        return "out_of_memory"
+
+    monkeypatch.setattr(experiments, "attempt", fail)
+    experiments.cells(tmp_path, {"yeast-direct": {"precision": "fp32"}}, [0, 1])
+    assert sorted(seen) == [(0, "cold"), (1, "cold")]
+
+
+def test_bf16_requires_completed_fp32_repeats(tmp_path):
+    from human_exosome.performance.experiments import validate_repeatability
+
+    (tmp_path / "cold").mkdir()
+    (tmp_path / "cold/job.measurement.json").write_text('{"status":"completed"}')
+    (tmp_path / "warm1").mkdir()
+    (tmp_path / "warm1/parity.json").write_text('{"passed":false}')
+    with pytest.raises(ValueError, match="repeatability"):
+        validate_repeatability(tmp_path, "job")

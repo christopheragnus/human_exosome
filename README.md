@@ -162,3 +162,5 @@ For a dimer-only control, copy the target config, set
 The three-seed archaeal trimer comparison reuses the dimer replicates described
 above via `uv run --locked python scripts/augment_control.py`. Summarize it
 with `uv run --locked python scripts/collect_replicates.py runs/phase3/archaeal-trimer-seeds benchmarks/ablation/archaeal-trimer-seeds.json`.
+
+See the [two-B70 performance benchmark](benchmarks/phase4.md) for the matched EXO9 workloads, measurement commands, and scientific parity criteria.

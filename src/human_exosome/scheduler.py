@@ -146,6 +146,7 @@ def run_stage(
     backend: PredictionBackend | None = None,
 ):
     p = config.prediction
+    owns_backend = backend is None
     if backend is None:
         if p.backend == "alphafold2":
             from .backends.alphafold2 import AlphaFold2
@@ -235,7 +236,11 @@ def run_stage(
         finally:
             for _ in workers:
                 queue.put(None)
-            for worker in workers:
-                worker.result()
+            try:
+                for worker in workers:
+                    worker.result()
+            finally:
+                if owns_backend and isinstance(backend, ColabFold):
+                    backend.close()
     if failures:
         raise RuntimeError(f"Failed {stage} jobs: {failures}")
