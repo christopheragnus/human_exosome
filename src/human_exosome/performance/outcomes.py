@@ -39,6 +39,7 @@ def outcomes(root, records, batches, warm_cells):
             key = f"{r['policy']}/gpu{r['gpu']}"
             if r["length"] > largest.get(key, {}).get("residues", 0):
                 largest[key] = dict(name=r["name"], residues=r["length"])
+    meta_by_batch = {key: read(root / key / "metadata.json") for key in batches}
     comparisons = {}
     for key, b in batches.items():
         parity = root / key / "batch-parity.json"
@@ -60,6 +61,24 @@ def outcomes(root, records, batches, warm_cells):
             if ref["cumulative_compile_seconds"]
             else None,
         )
+        exact = [
+            k
+            for k, m in meta_by_batch.items()
+            if m["command"] == "workers"
+            and not m.get("length_order")
+            and not m.get("msa_padding")
+            and m.get("devices") == meta_by_batch[key].get("devices")
+            and set(m["workloads"]) == set(meta_by_batch[key]["workloads"])
+        ]
+        if meta_by_batch[key]["command"] == "compilation" and len(exact) == 1:
+            control = batches[exact[0]]["cumulative_compile_seconds"]
+            if control:
+                fraction = 1 - b["cumulative_compile_seconds"] / control
+                comparisons[key].update(
+                    exact_compile_control=exact[0],
+                    compile_reduction_vs_exact=fraction,
+                    compile_target_met=fraction >= 0.5,
+                )
     matched = {}
     for f in sorted(root.rglob("metadata.json")):
         meta = read(f)
@@ -81,19 +100,29 @@ def outcomes(root, records, batches, warm_cells):
                         warm_speedup=b["median_warm_apply_seconds"]
                         / a["median_warm_apply_seconds"],
                         vram_reduction=1 - a["peak_vram_bytes"] / b["peak_vram_bytes"]
-                        if b["peak_vram_bytes"]
+                        if b["peak_vram_bytes"] and a["peak_vram_bytes"] is not None
                         else None,
                     )
+    for row in matched.values():
+        row["warm_target_met"] = row["warm_speedup"] >= 1.25
+        row["vram_target_met"] = (
+            row["vram_reduction"] >= 0.20 if row["vram_reduction"] is not None else None
+        )
+    repeats = []
+    for f in root.rglob("metadata.json"):
+        m = read(f)
+        if m.get("command") == "baseline" and not m.get("fp32_reference"):
+            repeats.extend(
+                str(p.relative_to(root))
+                for p in f.parent.glob("gpu*/*/warm*/parity.json")
+                if read(p).get("passed") is False
+            )
     return dict(
         batch_comparisons=comparisons,
         capacity=capacity,
         largest_successful_tested=largest,
         precision_comparisons=matched,
-        repeatability_failures=[
-            str(f.relative_to(root))
-            for f in root.rglob("parity.json")
-            if read(f).get("passed") is False
-        ],
+        repeatability_failures=sorted(repeats),
         worker_stability={
             str(f.parent.relative_to(root)): read(f)
             for f in root.rglob("stability.json")

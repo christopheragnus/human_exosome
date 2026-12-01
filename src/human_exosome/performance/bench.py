@@ -386,6 +386,10 @@ def main():
         dest / "metadata.json",
         dict(
             command=args.command,
+            length_order=args.length_order or args.command == "compilation",
+            msa_padding=args.msa_padding or args.command == "compilation",
+            residue_padding=args.residue_padding,
+            disk_cache=str(args.disk_cache.resolve()) if args.disk_cache else None,
             policy=args.policy,
             fp32_reference=str(args.fp32_reference.resolve())
             if args.fp32_reference

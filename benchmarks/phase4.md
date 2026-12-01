@@ -40,3 +40,13 @@ Two persistent workers completed the same 47 predictions in **2,052.9 seconds**,
 Nine subcomplexes exceeded the scientific bounds against the matched fresh FP32 batch. Top-assembly TM-score fell from 0.9149 to 0.8515 and mean DockQ from 0.4652 to 0.4160. This configuration fails the release gate. All 47 pairs of runs had matching effective model settings, feature shapes and actual recycle counts.
 
 Each B70 passed all 48 operator cases against the CPU and Intel references. The second process on each card also logged a disk-cache hit for the full model's compiled apply function and passed CSL4–MTR3 parity. These results qualify further experiments. [Exact-worker, numerical, and cache measurements](reports/phase4-exact-workers.json)
+
+The precision probe records the logical operand and result types from StableHLO and the requested FP32 accumulator mode for the explicit dot experiment. The backend does not expose an independently verified physical accumulator type for the native BF16 path. The scientific benchmark therefore qualifies the ColabFold native switch as a whole.
+
+For disk-cache experiments, use `--disk-cache DIRECTORY` on both invocations and give each invocation its own `--output` directory. The cache has a separate namespace per physical device. `compilation --probe` first checks kernel serialization in independent processes, then verifies a full model cache hit and score parity for CSL4–MTR3 on each qualifying device.
+
+## Length ordering, MSA padding, and recovery
+
+Ascending length order within each stage and MSA depths padded to multiples of 32 completed in **2,106.4 seconds**. This was 42.1 seconds faster than fresh FP32 and 53.5 seconds slower than the persistent exact-shape run. The 583.4 seconds of cumulative compilation was only 0.04% lower than persistent exact-shape FP32. Seven subcomplexes crossed scientific thresholds. The top assembly scored 0.8545 TM-score and 0.4163 mean DockQ.
+
+Both cards completed 20 consecutive alternating-shape predictions with a single process per card. Peak resident VRAM had zero growth between the comparable warmed windows. Peak RSS decreased by 26.5 MiB on GPU 0 and increased by 67.1 MiB on GPU 1. Both workers recovered successfully after termination during an active job. [Compilation and stability results](reports/phase4-compilation.json)
