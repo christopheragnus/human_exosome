@@ -137,7 +137,10 @@ def validate_repeatability(folder, name):
 
 def cells(dest, jobs, devices, reference=None):
     def one(gpu):
+        failures = set()
         for name, job in jobs.items():
+            if failures and name not in ("ubiquitin", "MTR3"):
+                break
             if reference and job["precision"] == "bf16":
                 validate_repeatability(reference / f"gpu{gpu}" / name, name)
             folder = dest / f"gpu{gpu}" / name
@@ -178,14 +181,17 @@ def cells(dest, jobs, devices, reference=None):
                         )
                     write(out / "parity.json", result)
                     if reference and result["passed"] is False:
-                        raise RuntimeError(
-                            f"Scientific parity failed for {name} on GPU {gpu}"
-                        )
+                        failures.add(name)
             finally:
                 session.close()
+        return sorted(failures)
 
     with ThreadPoolExecutor(len(devices)) as pool:
-        list(pool.map(one, devices))
+        failures = dict(zip(devices, pool.map(one, devices), strict=True))
+    if any(failures.values()):
+        raise RuntimeError(
+            f"Scientific parity failed for these measured cells: {failures}"
+        )
 
 
 def stability(dest, jobs, devices):

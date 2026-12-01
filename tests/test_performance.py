@@ -144,3 +144,47 @@ def test_monomer_features_can_dispatch_to_cpu_with_one_isolated_gpu():
         model_environment(1, {"model_type": "alphafold2_multimer_v3"})["JAX_PLATFORMS"]
         == "oneapi"
     )
+
+
+def test_published_prediction_reuse_distinguishes_precision_and_compilation(
+    tmp_path, monkeypatch
+):
+    import hashlib
+    import run_colabfold as intel
+
+    monkeypatch.setenv("JAX_PLATFORMS", "oneapi")
+    monkeypatch.setenv("XLA_FLAGS", "")
+    monkeypatch.setattr(intel, "version", lambda package: "pinned")
+    monkeypatch.setattr(intel, "weight_checksums", lambda job: {"weight": "digest"})
+    monkeypatch.setattr(intel, "verify_outputs", lambda folder, job: None)
+    job = dict(
+        name="control",
+        precision="fp32",
+        seed=42,
+        versions=dict.fromkeys(
+            ["jax", "jaxlib", "colabfold", "alphafold-colabfold", "jax-oneapi-pjrt"],
+            "pinned",
+        ),
+    )
+    signature = hashlib.sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()
+    folder = tmp_path / "control"
+    folder.mkdir()
+    (folder / "run.json").write_text(
+        json.dumps(
+            dict(
+                signature=signature,
+                backend="oneapi",
+                weight_sha256={"weight": "digest"},
+                xla_flags="",
+            )
+        )
+    )
+    intel.worker(dict(job, worker_mode="persistent", instrument=True), tmp_path, "0")
+    for change in (
+        dict(precision="bf16"),
+        dict(padded_length=512),
+        dict(msa_depth_multiple=32),
+        dict(seed=43),
+    ):
+        with pytest.raises(ValueError, match="Existing settings differ"):
+            intel.worker(dict(job, **change), tmp_path, "0")

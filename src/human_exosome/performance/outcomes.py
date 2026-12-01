@@ -67,10 +67,14 @@ def outcomes(root, records, batches, warm_cells):
             if m["command"] == "workers"
             and not m.get("length_order")
             and not m.get("msa_padding")
+            and not m.get("disk_cache")
             and m.get("devices") == meta_by_batch[key].get("devices")
             and set(m["workloads"]) == set(meta_by_batch[key]["workloads"])
         ]
-        if meta_by_batch[key]["command"] == "compilation" and len(exact) == 1:
+        if (
+            meta_by_batch[key]["command"] == "compilation"
+            or meta_by_batch[key].get("disk_cache")
+        ) and len(exact) == 1:
             control = batches[exact[0]]["cumulative_compile_seconds"]
             if control:
                 fraction = 1 - b["cumulative_compile_seconds"] / control

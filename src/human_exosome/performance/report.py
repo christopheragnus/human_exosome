@@ -69,6 +69,11 @@ def summarize(root):
             },
             utilization_by_pci=utilization,
             compile_seconds=duration,
+            disk_cache_hits=p.get("jax_events", {}).get(
+                "/jax/compilation_cache/cache_hits", 0
+            )
+            if r.get("disk_cache")
+            else None,
             synchronized_apply_seconds=sum(p.get("synchronized_apply_seconds", [])),
             stage_seconds=times,
             actual_recycles=p.get("actual_recycles"),
@@ -103,6 +108,7 @@ def summarize(root):
                 for r in attempts
                 if r["compile_seconds"] is not None
             ),
+            disk_cache_hits=sum(r["disk_cache_hits"] or 0 for r in attempts),
             jobs_by_worker={
                 str(pid): sum(r["worker_pid"] == pid for r in attempts)
                 for pid in {r["worker_pid"] for r in attempts}

@@ -195,6 +195,13 @@ def observe(record, runners, job):
                 timed(prediction_stage, "predict_and_postprocess"),
             )
         )
+
+        def cache_event(event, **kwargs):
+            if event.startswith("/jax/compilation_cache/"):
+                counts[event] += 1
+
+        jax.monitoring.register_event_listener(cache_event)
+        stack.callback(jax.monitoring.unregister_event_listener, cache_event)
         jax.monitoring.register_event_duration_secs_listener(duration)
         stack.callback(jax.monitoring.unregister_event_duration_listener, duration)
         jax.monitoring.register_event_time_span_listener(span)

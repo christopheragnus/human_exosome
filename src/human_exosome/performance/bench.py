@@ -173,6 +173,17 @@ def attempt(job, output, gpu, runner=None):
         error=error,
         diagnostic_tail=diagnostic[-3000:] if error else None,
     )
+    for directory in (output, *output.parents):
+        hardware = directory / "hardware.json"
+        if hardware.is_file():
+            host = json.loads(hardware.read_text())
+            record.update(
+                revision=host["revision"],
+                driver_packages=host["driver_packages"],
+                hardware_record=str(hardware.relative_to(directory)),
+                benchmark_root=str(directory),
+            )
+            break
     write(output / (name + ".measurement.json"), record)
     return status
 
