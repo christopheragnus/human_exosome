@@ -85,6 +85,20 @@ def make_job(name, row, policy, depth):
     )
 
 
+def model_environment(gpu, job):
+    env = environment(gpu)
+    if job.get("disk_cache"):
+        env.update(
+            JAX_ENABLE_COMPILATION_CACHE="true",
+            JAX_COMPILATION_CACHE_DIR=str(Path(job["disk_cache"]) / str(gpu)),
+            JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS="0",
+            JAX_PERSISTENT_CACHE_MIN_ENTRY_SIZE_BYTES="0",
+            JAX_EXPLAIN_CACHE_MISSES="1",
+            JAX_LOG_COMPILES="1",
+        )
+    return env
+
+
 def attempt(job, output, gpu, runner=None):
     output.mkdir(parents=True, exist_ok=True)
     name = job["name"]
@@ -94,7 +108,7 @@ def attempt(job, output, gpu, runner=None):
     started = time.perf_counter()
     error = None
     if runner is None:
-        env = environment(gpu)
+        env = model_environment(gpu, job)
         if gpu == "cpu":
             env.update(JAX_PLATFORMS="cpu", XLA_FLAGS="")
             env.pop("ONEAPI_DEVICE_SELECTOR", None)
@@ -180,6 +194,8 @@ def run_batch(dest, rows, names, jobs, devices, persistent):
             runner = None
             if persistent:
                 runner = backend.session(device)
+                if runner.process is None:
+                    runner.env = model_environment(device, job)
             if attempt(job, output, device, runner) != "completed":
                 raise RuntimeError(f"{fasta.stem} failed; see {output}")
             return output / fasta.stem
@@ -255,6 +271,11 @@ def main():
     parser.add_argument(
         "--stability", action="store_true", help="Run the 20-job per-card recovery test"
     )
+    parser.add_argument("--length-order", action="store_true")
+    parser.add_argument("--msa-padding", action="store_true")
+    parser.add_argument(
+        "--disk-cache", type=Path, help="Per-device experimental JAX cache directory"
+    )
     parser.add_argument("--residue-padding", action="store_true")
     args = parser.parse_args()
     if len(set(args.devices)) != len(args.devices):
@@ -310,7 +331,7 @@ def main():
         return
     if args.stability and args.command != "workers":
         parser.error("--stability requires workers")
-    if args.residue_padding and args.command != "compilation":
+    if args.residue_padding and args.command not in ("compilation", "precision"):
         parser.error("Residue padding is a compilation experiment")
     if args.command == "precision" and not args.probe and args.policy != "bf16":
         parser.error("precision requires --probe or --policy bf16")
@@ -335,7 +356,7 @@ def main():
         for k in names:
             make_job(k, rows[k], "fp32", 0)
         return
-    if args.command == "compilation":
+    if args.command == "compilation" or args.length_order:
         names.sort(key=lambda k: len(rows[k]["sequence"].replace(":", "")))
     jobs = {
         k: make_job(
@@ -343,11 +364,15 @@ def main():
             rows[k],
             args.policy,
             32
-            if args.command == "compilation" and len(rows[k]["sequence"]) < 1100
+            if (args.command == "compilation" or args.msa_padding)
+            and len(rows[k]["sequence"]) < 1100
             else 0,
         )
         for k in names
     }
+    if args.disk_cache:
+        for job in jobs.values():
+            job["disk_cache"] = str(args.disk_cache.resolve())
     if args.residue_padding:
         from .shapes import target_lengths
 

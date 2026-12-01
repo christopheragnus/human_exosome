@@ -80,8 +80,11 @@ def compare(name, folder, reference, sequence):
     weight = f"params_model_1_{suffix}.npz"
     if run["weight_sha256"][weight] != baseline["weight_sha256"][weight]:
         raise ValueError(f"Active model weights differ for {name}")
-    pdb = next(folder.glob("*_unrelaxed_rank_001*.pdb"))
-    ref = next(reference.glob("*_unrelaxed_rank_001*.pdb"))
+    pattern = (
+        f"*_unrelaxed_rank_*_{run['model_type']}_model_1_seed_{run['seed']:03d}.pdb"
+    )
+    (pdb,) = folder.glob(pattern)
+    (ref,) = reference.glob(pattern)
     chains = sequence.split(":")
     ids, _, scores = read_prediction(pdb, chains)
     other, _, base = read_prediction(ref, chains)
@@ -111,7 +114,7 @@ def compare(name, folder, reference, sequence):
         dockq_loss=0.02,
     )
     return dict(
-        passed=all(v <= limits[k] for k, v in diff.items())
+        passed=all(v <= limits[k] + 1e-12 for k, v in diff.items())
         and result.get("complete", True),
         differences=diff,
         accuracy=result,

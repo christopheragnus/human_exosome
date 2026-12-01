@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import time
@@ -9,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..msa import ROOT, lock
 from ..backends.intel_session import IntelSession
-from .bench import PYTHON, attempt, environment, write
+from .bench import PYTHON, attempt, environment, model_environment, write
 from .parity import compare, accuracy
 
 
@@ -30,6 +31,7 @@ def probe(command, dest, devices):
 
         with lock(Path("/tmp") / f"colabfold-{os.getuid()}" / str(gpu)):
             if command == "precision":
+                env["JAX_PLATFORMS"] = "oneapi,cpu"
                 result = folder / "operators.json"
                 rc = execute("probe_intel_precision.py", result)
                 if rc:
@@ -69,6 +71,47 @@ def probe(command, dest, devices):
                     ),
                 )
 
+        if (
+            command == "compilation"
+            and json.loads((folder / "disk.json").read_text())["verified"]
+        ):
+            from .bench import fixtures, make_job
+
+            name = "CSL4_MTR3"
+            job = make_job(name, fixtures()[name], "fp32", 0)
+            job["disk_cache"] = str(folder / "model-cache")
+            statuses = []
+            for number in range(2):
+                out = folder / f"model-{number}"
+                statuses.append(attempt(job, out, gpu))
+                if statuses[-1] != "completed":
+                    break
+            model_hits = []
+            parity = None
+            if statuses == ["completed", "completed"]:
+                logs = (folder / "model-1" / (name + ".log")).read_text()
+                hits = re.findall(
+                    r"Persistent compilation cache hit for '([^']+)'", logs
+                )
+                model_hits = sorted(
+                    {key for key in hits if "apply" in key or "forward" in key}
+                )
+                parity = compare(
+                    name,
+                    folder / "model-1" / name,
+                    folder / "model-0" / name,
+                    job["sequence"],
+                )
+            write(
+                folder / "model-disk.json",
+                dict(
+                    statuses=statuses,
+                    model_cache_hits=model_hits,
+                    parity=parity,
+                    verified=bool(model_hits and parity and parity["passed"]),
+                ),
+            )
+
     with ThreadPoolExecutor(len(devices)) as pool:
         list(pool.map(one, devices))
 
@@ -98,7 +141,7 @@ def cells(dest, jobs, devices, reference=None):
             if reference and job["precision"] == "bf16":
                 validate_repeatability(reference / f"gpu{gpu}" / name, name)
             folder = dest / f"gpu{gpu}" / name
-            session = IntelSession(PYTHON, gpu, environment(gpu))
+            session = IntelSession(PYTHON, gpu, model_environment(gpu, job))
             try:
                 for phase in ["cold", "warmup", "warm1", "warm2", "warm3"]:
                     out = folder / phase
