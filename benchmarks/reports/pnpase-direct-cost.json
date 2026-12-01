@@ -1,0 +1,91 @@
+{
+  "assembly": {
+    "completed_jobs": 1,
+    "fresh_gpu_hours": 0.1629319622852765,
+    "imported_jobs": 0,
+    "reported_source_job_hours": 0.0,
+    "matched_workload_gpu_hours": 0.1629319622852765,
+    "sampled_peak_vram_bytes": 22864920576,
+    "event_window_seconds": 863.1207642555237,
+    "max_prediction_residues": 1446,
+    "models_per_job": [
+      1
+    ],
+    "seeds": [
+      42
+    ],
+    "structure": {
+      "tm_score_native": 0.9504419333865479,
+      "ca_rmsd_angstrom": 3.105083899169579,
+      "mean_dockq_observed": 0.7172013448571056,
+      "complete": true,
+      "interfaces": {
+        "CB": {
+          "DockQ": 0.7833474046403973,
+          "iRMSD": 1.136633859617932,
+          "LRMSD": 4.4602080711166865,
+          "fnat": 0.9306930693069307
+        },
+        "CA": {
+          "DockQ": 0.5849134861447328,
+          "iRMSD": 2.5979344320529085,
+          "LRMSD": 6.604709218904271,
+          "fnat": 0.8811881188118812
+        },
+        "BA": {
+          "DockQ": 0.7833431437861867,
+          "iRMSD": 1.1366600569763445,
+          "LRMSD": 4.460235758020411,
+          "fnat": 0.9306930693069307
+        }
+      }
+    }
+  },
+  "direct": {
+    "completed_jobs": 1,
+    "fresh_gpu_hours": 0.48300349817416444,
+    "imported_jobs": 0,
+    "reported_source_job_hours": 0.0,
+    "matched_workload_gpu_hours": 0.48300349817416444,
+    "sampled_peak_vram_bytes": 29133856768,
+    "event_window_seconds": 1740.6799762248993,
+    "max_prediction_residues": 2169,
+    "models_per_job": [
+      1
+    ],
+    "seeds": [
+      42
+    ],
+    "status": "completed",
+    "length": 2169,
+    "seed": 42,
+    "gpu_seconds": 1738.812593426992,
+    "wall_seconds": 1743.5007596510113,
+    "structure": {
+      "tm_score_native": 0.9725578306512712,
+      "ca_rmsd_angstrom": 2.338535025211911,
+      "mean_dockq_observed": 0.821898121274966,
+      "complete": true,
+      "interfaces": {
+        "BC": {
+          "DockQ": 0.8267583897351231,
+          "iRMSD": 1.0810495122712804,
+          "LRMSD": 3.262018626985689,
+          "fnat": 0.9504950495049505
+        },
+        "BA": {
+          "DockQ": 0.8131551099106914,
+          "iRMSD": 1.0841713543901894,
+          "LRMSD": 3.6818024481289333,
+          "fnat": 0.9405940594059405
+        },
+        "CA": {
+          "DockQ": 0.8257808641790834,
+          "iRMSD": 1.0834617599376004,
+          "LRMSD": 3.2900774404649353,
+          "fnat": 0.9504950495049505
+        }
+      }
+    }
+  }
+}

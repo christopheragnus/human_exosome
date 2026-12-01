@@ -135,6 +135,26 @@ three unique pair types but yielded zero complete hexamers under pLDDT,
 authors' PAE or inter-chain PAE scoring. [Direct model evaluation](archaeal-direct.json) ·
 [Dimer-only assembly outcome](archaeal-no-assembly.json)
 
+The [archived nine-chain human EXO9 prediction](https://raw.githubusercontent.com/christopheragnus/human_exosome/20d12d895b6171a162e787dfa7df58dce4587c9e/notebooks/ranked_0.pdb) scored TM 0.961
+and mean DockQ 0.588 on the same 2,176 resolved Cα positions used for the
+Phase 3 model-1 assembly (0.915 and 0.466). Chain IDs H and I were swapped
+to match the project identifiers. The historical construct covers 302 of
+439 canonical RRP45 residues. Its seed, alignment and template settings
+could not be matched to the Phase 3 run. [Archived prediction metrics](exo9-archived-direct.json)
+
+Direct inference on the nine-chain yeast core (2,611 residues) exhausted memory on
+one B70. XLA reported 34.87 GiB after rematerialization and a failed 26.54 GiB
+allocation. The matched assembly produced a complete model with TM-score 0.928
+and mean DockQ 0.518. [Yeast costs and allocator error](yeast-direct-cost.json)
+
+For the three-chain E. coli PNPase (2,169 residues), direct inference produced
+a complete model with TM-score 0.973 and mean DockQ 0.822, versus 0.950 and
+0.717 for assembly from a dimer. All three direct interfaces scored at least
+0.813. At matched model 1 and seed 42, direct inference used 0.483 GPU-hours
+and 27.13 GiB sampled peak VRAM. The dimer prediction used 0.163 GPU-hours
+and 21.29 GiB. [PNPase costs and interface scores](pnpase-direct-cost.json) ·
+[Direct trimer coordinates](pnpase-direct.pdb.gz)
+
 ## Held-out symmetry controls
 
 Reweighting the dimer-only archaeal transformations produced no ranked hexamer

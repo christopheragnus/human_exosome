@@ -1,0 +1,162 @@
+{
+  "assembly": {
+    "completed_jobs": 48,
+    "fresh_gpu_hours": 1.3381420821811156,
+    "imported_jobs": 0,
+    "reported_source_job_hours": 0.0,
+    "matched_workload_gpu_hours": 1.3381420821811156,
+    "sampled_peak_vram_bytes": 14076370944,
+    "event_window_seconds": 12978.258617162704,
+    "max_prediction_residues": 1044,
+    "models_per_job": [
+      1
+    ],
+    "seeds": [
+      42
+    ],
+    "structure": {
+      "tm_score_native": 0.9283409143147551,
+      "ca_rmsd_angstrom": 4.510835015323679,
+      "mean_dockq_observed": 0.518124462038856,
+      "complete": true,
+      "interfaces": {
+        "AB": {
+          "DockQ": 0.7091898445079469,
+          "iRMSD": 1.7683400122647919,
+          "LRMSD": 3.5268795119592027,
+          "fnat": 0.856
+        },
+        "AC": {
+          "DockQ": 0.32410009334127904,
+          "iRMSD": 4.385987144215403,
+          "LRMSD": 13.34404959015509,
+          "fnat": 0.5789473684210527
+        },
+        "AD": {
+          "DockQ": 0.7171401977446701,
+          "iRMSD": 1.488505811251046,
+          "LRMSD": 2.2397699136005547,
+          "fnat": 0.7125
+        },
+        "AF": {
+          "DockQ": 0.27514291605474256,
+          "iRMSD": 4.4458209343383475,
+          "LRMSD": 5.258274393249523,
+          "fnat": 0.0
+        },
+        "AG": {
+          "DockQ": 0.8292241825984675,
+          "iRMSD": 0.9134278144346776,
+          "LRMSD": 2.1474565153739222,
+          "fnat": 0.8181818181818182
+        },
+        "AH": {
+          "DockQ": 0.5678390548862907,
+          "iRMSD": 1.7459561706744802,
+          "LRMSD": 5.623918615157047,
+          "fnat": 0.5833333333333334
+        },
+        "BE": {
+          "DockQ": 0.7963488989171531,
+          "iRMSD": 1.4325947457819062,
+          "LRMSD": 1.8373802262262804,
+          "fnat": 0.9107142857142857
+        },
+        "BH": {
+          "DockQ": 0.7343694948506068,
+          "iRMSD": 1.3795150324384484,
+          "LRMSD": 2.3824246748218423,
+          "fnat": 0.7341772151898734
+        },
+        "CD": {
+          "DockQ": 0.2016766586584946,
+          "iRMSD": 4.06971330336221,
+          "LRMSD": 11.190524177819794,
+          "fnat": 0.11956521739130435
+        },
+        "CF": {
+          "DockQ": 0.5809099093458022,
+          "iRMSD": 2.6183974637338383,
+          "LRMSD": 4.618492160747933,
+          "fnat": 0.7235772357723578
+        },
+        "CI": {
+          "DockQ": 0.11599491921143146,
+          "iRMSD": 7.680813657256632,
+          "LRMSD": 13.331487705921083,
+          "fnat": 0.022222222222222223
+        },
+        "DF": {
+          "DockQ": 0.31403656463093915,
+          "iRMSD": 4.239271856568371,
+          "LRMSD": 5.724238904564666,
+          "fnat": 0.14285714285714285
+        },
+        "DG": {
+          "DockQ": 0.7973939697380549,
+          "iRMSD": 1.2641017442225266,
+          "LRMSD": 0.8478833529480548,
+          "fnat": 0.8173076923076923
+        },
+        "DI": {
+          "DockQ": 0.12131943230284226,
+          "iRMSD": 4.889023407836028,
+          "LRMSD": 13.700823862133571,
+          "fnat": 0.0
+        },
+        "EF": {
+          "DockQ": 0.7176806227536976,
+          "iRMSD": 1.4791188066646728,
+          "LRMSD": 3.7985824636833962,
+          "fnat": 0.8125
+        },
+        "EH": {
+          "DockQ": 0.762851006289388,
+          "iRMSD": 1.384422237809004,
+          "LRMSD": 1.9796669593709488,
+          "fnat": 0.8
+        },
+        "EI": {
+          "DockQ": 0.39675332906502586,
+          "iRMSD": 1.1984442281720666,
+          "LRMSD": 7.234867803843859,
+          "fnat": 0.0
+        },
+        "FH": {
+          "DockQ": 0.6892064071655666,
+          "iRMSD": 0.9586687432497099,
+          "LRMSD": 3.4632571077817684,
+          "fnat": 0.5
+        },
+        "FI": {
+          "DockQ": 0.5701593060301745,
+          "iRMSD": 2.6095536791121763,
+          "LRMSD": 5.536386425252599,
+          "fnat": 0.76
+        },
+        "GI": {
+          "DockQ": 0.11853825917829725,
+          "iRMSD": 6.70342541251397,
+          "LRMSD": 12.742858562188372,
+          "fnat": 0.0
+        },
+        "HI": {
+          "DockQ": 0.5407386355451047,
+          "iRMSD": 2.5731102576074596,
+          "LRMSD": 5.880991150869899,
+          "fnat": 0.6923076923076923
+        }
+      }
+    }
+  },
+  "direct": {
+    "completed_jobs": 0,
+    "length": 2611,
+    "seed": 42,
+    "gpu_seconds": 67.6106790569902,
+    "sampled_peak_vram_bytes": 17891483648,
+    "status": "out_of_memory",
+    "error": "ColabFold exit 1 for complex: 3925] Can't reduce memory use below 22.25GiB (23885571508 bytes) by rematerialization; only reduced to 34.87GiB (37439230984 bytes), down from 34.87GiB (37440092632 bytes) originally\nW1201 10:47:03.049876 2310942 bfc_allocator.cc:743] Allocator (GPU_0_bfc) ran out of memory trying to allocate 26.54GiB (rounded to 28497392384) from the lower end requested by op \nIf this is caused by memory fragmentation, the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' may improve the situation.\nCurrent allocation summary follows.\nW1201 10:47:03.050248 2310942 bfc_allocator.cc:754] ***x__**_**************_**********************___************______________________________________*\n2026-12-01 10:46:10,726 Running on GPU\n2026-12-01 10:46:10,781 Found 5 citations for tools or databases\n2026-12-01 10:46:10,782 Query 1/1: complex (length 2611)\n2026-12-01 10:46:41,312 Setting max_seq=64, max_extra_seq=128\n2026-12-01 10:47:03,051 Could not predict complex. Not Enough GPU memory? RESOURCE_EXHAUSTED: Out of memory while trying to allocate 26.54GiB with allocator GPU_0_bfc on device 0. [executable_name='jit_apply_fn'] [tf-allocator-allocation-error='']\n2026-12-01 10:47:03,051 Done\nTraceback (most recent call last):\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 238, in <module>\n    worker(json.load(sys.stdin), Path(sys.argv[2]), sys.argv[3])\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 173, in worker\n    record.update(predict(job, attempt, gpu))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 113, in predict\n    verify_outputs(target, job)\n  File \"/home/christopherlam/Documents/human_exosome/scripts/run_colabfold.py\", line 123, in verify_outputs\n    raise ValueError(f\"Missing {suffix} in {target}\")\nValueError: Missing done.txt in /home/christopherlam/Documents/human_exosome/runs/phase3/yeast-direct/direct/.complex-la6oi730\n",
+    "wall_seconds": 382.5406287389924
+  }
+}
