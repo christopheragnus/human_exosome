@@ -64,3 +64,7 @@ For the separate monomer pTM controls, MTR3 achieved 1.88× and 1.86× warm spee
 ## Masked residue padding
 
 The observed lengths produced 12 residue-length buckets and changed 35 of the 47 inputs. The 467-residue CSL4–MTR3 trial padded to 488 residues and passed its round-trip and accuracy checks on both devices. The 47-job batch completed in **2,051.2 seconds**. Summed compilation fell from 583.6 seconds for persistent exact shapes to 286.3 seconds, a **50.9% reduction**. The top assembly scored 0.9147 TM-score and 0.4654 mean DockQ. Six subcomplexes exceeded the individual tolerances. The extra padded computation left total elapsed time within two seconds of exact-shape workers. [Residue-padding results](reports/phase4-residue-padding.json)
+
+## Full-batch disk caching
+
+A run starting with an empty per-device disk cache took 2,190.1 seconds. A second pair of fresh worker processes with access to those cache files took 2,137.8 seconds. Fifteen of the 47 jobs logged a full-model apply cache hit on the second run. Cumulative backend compilation was 394.2 seconds, 32.5% below persistent exact-shape FP32. The prewarmed run saved 10.8 seconds against fresh FP32. Nine subcomplexes exceeded the scientific thresholds in each disk-cache batch. [Cold and prewarmed disk-cache results](reports/phase4-batch-disk-cache.json)
