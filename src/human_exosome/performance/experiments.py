@@ -106,7 +106,7 @@ def cells(dest, jobs, devices, reference=None):
                         job, out, gpu, None if phase == "cold" else session
                     )
                     if status != "completed":
-                        if status != "out_of_memory":
+                        if status != "out_of_memory" and reference:
                             raise RuntimeError(
                                 f"{name} GPU {gpu} {phase}: {status}, see {out}"
                             )

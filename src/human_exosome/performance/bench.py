@@ -42,7 +42,7 @@ def fixtures():
 
 
 @lru_cache
-def weight_hash(path):
+def weight_hash(path, identity):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
@@ -56,13 +56,20 @@ def make_job(name, row, policy, depth):
         raise ValueError(f"MSA digest mismatch for {name}")
     suffix = "ptm" if row["model"] == "alphafold2_ptm" else "multimer_v3"
     weight = ROOT / ".intel-data/params" / f"params_model_1_{suffix}.npz"
-    if weight_hash(weight) != row["weight_sha256"]:
+    stat = weight.stat()
+    if (
+        weight_hash(
+            weight, (stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+        )
+        != row["weight_sha256"]
+    ):
         raise ValueError(f"Weight digest mismatch for {name}")
     return dict(
         name=name,
         sequence=sequence,
         data=str(ROOT / ".intel-data"),
         model_type=row["model"],
+        expected_weight_sha256=row["weight_sha256"],
         models=1,
         recycles=3,
         seed=42,

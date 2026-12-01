@@ -127,8 +127,11 @@ def predict(job, target, gpu, performance=None, runners=None):
               max_seq=job.get("max_seq"), max_extra_seq=job.get("max_extra_seq"), use_bfloat16=job["precision"] == "bf16", use_fast_kernels=False,
               compile_mode="full", num_relax=0, keep_existing_results=False)
     verify_outputs(target, job)
+    weights = weight_checksums(job)
+    if job.get("expected_weight_sha256") and set(weights.values()) != {job["expected_weight_sha256"]}:
+        raise ValueError("Active weights differ from the pinned benchmark manifest")
     return dict(peak_jax_bytes=(device.memory_stats() or {}).get("peak_bytes_in_use"),
-                weight_sha256=weight_checksums(job))
+                weight_sha256=weights)
 
 
 def verify_outputs(target, job):
