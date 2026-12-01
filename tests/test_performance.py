@@ -49,7 +49,9 @@ def test_buckets_follow_manifest_and_exclude_capacity_probes():
         assert n <= target and target**2 <= 1.10 * n**2
 
 
-def test_legacy_store_defaults_and_separate_worker_profile(tmp_path):
+def test_legacy_store_resumes_across_worker_modes_with_identical_scientific_settings(
+    tmp_path,
+):
     c = Config.load(ROOT / "configs/exo9.yaml")
     c.output.directory = tmp_path
     store = Store(c)
@@ -59,6 +61,8 @@ def test_legacy_store_defaults_and_separate_worker_profile(tmp_path):
         db.execute("update experiment set metadata=?", (json.dumps(data),))
     Store(c)
     c.prediction.worker_mode = "persistent"
+    Store(c)
+    c.prediction.num_recycles += 1
     with pytest.raises(ValueError, match="settings"):
         Store(c)
 

@@ -176,7 +176,14 @@ def worker(job, output, gpu, *, runners=None, device_locked=False):
     destination = output / job["name"]
     def validate_existing():
         record = json.loads((destination / "run.json").read_text())
-        if record["signature"] != signature or record["backend"] != os.environ["JAX_PLATFORMS"]:
+        # An interrupted scheduler may restart after atomic publication but before
+        # its SQLite transition. Reconstruct both legacy and persistent signatures.
+        equivalent = {signature}
+        if job.get("precision") == "fp32" and "msa_depth_multiple" not in job:
+            original = {k:v for k,v in job.items() if k not in ("worker_mode","instrument")}
+            for variant in (original, dict(original, worker_mode="persistent", instrument=True)):
+                equivalent.add(hashlib.sha256(json.dumps(variant, sort_keys=True).encode()).hexdigest())
+        if record["signature"] not in equivalent or record["backend"] != os.environ["JAX_PLATFORMS"]:
             raise ValueError(f"Existing settings differ in {destination}. Choose another output directory.")
         if (record.get("xla_flags", "") != os.environ.get("XLA_FLAGS", "") or
                 record["weight_sha256"] != weight_checksums(job)):

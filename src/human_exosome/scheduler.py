@@ -47,6 +47,11 @@ class Store:
                 previous["config"] = Config.model_validate(
                     previous["config"]
                 ).model_dump(mode="json")
+                # The worker lifetime is an execution setting. Identical FP32 jobs
+                # already validated by the scheduler can resume under either mode.
+                previous["config"]["prediction"]["worker_mode"] = (
+                    config.prediction.worker_mode
+                )
                 if previous != metadata:
                     raise ValueError(
                         "Experiment settings or input checksums changed. Select a new run directory."
