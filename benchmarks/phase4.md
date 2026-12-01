@@ -54,3 +54,9 @@ Both cards completed 20 consecutive alternating-shape predictions with a single 
 ## Single-card capacity
 
 Both nine-chain structures failed with allocator OOM on both B70s in FP32 and native BF16. For human EXO9, the failed allocation request decreased from 24.76 GiB in FP32 to 12.34 GiB in BF16. For the yeast core it decreased from 26.54 to 13.19 GiB. These sizes refer to a single failed allocation. All eight runs stopped after the confirmed failure. [Capacity measurements by device](reports/phase4-capacity.json)
+
+## Native BF16 and FP32 repeatability
+
+Native BF16 failed the CSL4–MTR3 structural comparison on both cards despite passing the operator probes. Cold BF16 structures scored approximately 0.186 TM-score and 0.005 DockQ. The corresponding FP32 controls scored approximately 0.740 and 0.421. The BF16 mean absolute PAE difference exceeded 11 Å. Warm speed ratios were 0.883× and 0.890×, and selected-device peak VRAM fell by only 0.42% and 0.43%. The multimer policy therefore misses both performance targets and the scientific gate.
+
+For the separate monomer pTM controls, MTR3 achieved 1.88× and 1.86× warm speedups, but neither monomer passed every scientific repeat on either card. In the FP32 multimer controls, each B70's three measured repeats of the 742-residue trimer crossed at least one tolerance against the same card's cold FP32 result. One repeat differed by 10.7 mean pLDDT points and 1.31 Å mean absolute PAE. These comparisons retain the original thresholds. [Paired repeatability, accuracy, memory and speed results](reports/phase4-precision.json)
