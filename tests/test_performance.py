@@ -132,3 +132,15 @@ def test_crash_attempt_retains_inputs_and_rejects_overwrite(tmp_path):
     assert row["sequence"] == "AC" and row["status"] == "failed"
     with pytest.raises(ValueError, match="exists"):
         attempt(job, tmp_path, 0, Crashed())
+
+
+def test_monomer_features_can_dispatch_to_cpu_with_one_isolated_gpu():
+    from human_exosome.performance.bench import model_environment
+
+    env = model_environment(1, {"model_type": "alphafold2_ptm"})
+    assert env["JAX_PLATFORMS"] == "oneapi,cpu"
+    assert env["ONEAPI_DEVICE_SELECTOR"] == "level_zero:1"
+    assert (
+        model_environment(1, {"model_type": "alphafold2_multimer_v3"})["JAX_PLATFORMS"]
+        == "oneapi"
+    )

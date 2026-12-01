@@ -74,7 +74,7 @@ def observe(record, runners, job):
     times = record["stage_seconds"] = Counter()
     events = record["jax_seconds"] = Counter()
     counts = record["jax_events"] = Counter()
-    if os.environ.get("JAX_PLATFORMS") == "oneapi":
+    if os.environ.get("JAX_PLATFORMS", "").split(",")[0] == "oneapi":
         selected = int(os.environ["ONEAPI_DEVICE_SELECTOR"].rsplit(":", 1)[1])
         record["selected_pci"] = sorted(
             p.name

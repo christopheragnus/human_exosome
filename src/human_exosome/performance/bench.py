@@ -87,6 +87,9 @@ def make_job(name, row, policy, depth):
 
 def model_environment(gpu, job):
     env = environment(gpu)
+    if job.get("model_type") == "alphafold2_ptm" and gpu != "cpu":
+        # ColabFold's monomer feature pipeline explicitly dispatches some work to CPU.
+        env["JAX_PLATFORMS"] = "oneapi,cpu"
     if job.get("disk_cache"):
         env.update(
             JAX_ENABLE_COMPILATION_CACHE="true",

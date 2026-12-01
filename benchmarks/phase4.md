@@ -50,3 +50,7 @@ For disk-cache experiments, use `--disk-cache DIRECTORY` on both invocations and
 Ascending length order within each stage and MSA depths padded to multiples of 32 completed in **2,106.4 seconds**. This was 42.1 seconds faster than fresh FP32 and 53.5 seconds slower than the persistent exact-shape run. The 583.4 seconds of cumulative compilation was only 0.04% lower than persistent exact-shape FP32. Seven subcomplexes crossed scientific thresholds. The top assembly scored 0.8545 TM-score and 0.4163 mean DockQ.
 
 Both cards completed 20 consecutive alternating-shape predictions with a single process per card. Peak resident VRAM had zero growth between the comparable warmed windows. Peak RSS decreased by 26.5 MiB on GPU 0 and increased by 67.1 MiB on GPU 1. Both workers recovered successfully after termination during an active job. [Compilation and stability results](reports/phase4-compilation.json)
+
+## Single-card capacity
+
+Both nine-chain structures failed with allocator OOM on both B70s in FP32 and native BF16. For human EXO9, the failed allocation request decreased from 24.76 GiB in FP32 to 12.34 GiB in BF16. For the yeast core it decreased from 26.54 to 13.19 GiB. These sizes refer to a single failed allocation. All eight runs stopped after the confirmed failure. [Capacity measurements by device](reports/phase4-capacity.json)
