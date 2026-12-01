@@ -68,3 +68,11 @@ The observed lengths produced 12 residue-length buckets and changed 35 of the 47
 ## Full-batch disk caching
 
 A run starting with an empty per-device disk cache took 2,190.1 seconds. A second pair of fresh worker processes with access to those cache files took 2,137.8 seconds. Fifteen of the 47 jobs logged a full-model apply cache hit on the second run. Cumulative backend compilation was 394.2 seconds, 32.5% below persistent exact-shape FP32. The prewarmed run saved 10.8 seconds against fresh FP32. Nine subcomplexes exceeded the scientific thresholds in each disk-cache batch. [Cold and prewarmed disk-cache results](reports/phase4-batch-disk-cache.json)
+
+## FP32 memory scaling
+
+Both B70s completed a cold launch, one warmup, and three measured warm FP32 runs for the PNPase dimer (1,446 residues), the direct archaeal hexamer (1,569), RRP44–RRP6 (1,843), and the direct PNPase trimer (2,169). All 40 attempts published a structure. Median warm elapsed times on the two cards were 567.9 and 568.3 seconds for the dimer, 546.0 and 546.3 seconds for the archaeal hexamer, 1,118.3 and 1,118.8 seconds for RRP44–RRP6, and 1,718.8 and 1,720.4 seconds for the PNPase trimer. Peak resident VRAM on the selected device was 21.05, 25.12, 25.25, and 26.89 GiB. Cold and warmup launches recorded about 15 seconds of backend compilation. The measured warm runs reused the runner, and their elapsed times were 13 to 16 seconds below the matching cold launch.
+
+The archaeal hexamer finished after two recycles. The other three complexes used three. Cold structures scored 0.9568 TM-score and 0.775 mean DockQ for the PNPase dimer, 0.9725 and 0.620 for the archaeal hexamer, and 0.9726 and 0.822 for the PNPase trimer. Repeats of those three stayed inside the parity limits on both cards. RRP44–RRP6 scored 0.698 TM-score on GPU 0 and 0.698 on GPU 1; that comparison produced no mean DockQ. GPU 0's second warm repeat differed from its cold FP32 result by 1.02 mean pLDDT points, 0.74 Å mean absolute PAE, and 0.03 pTM. Its TM-score was 0.001 higher. The other five RRP44–RRP6 repeats stayed inside the limits.
+
+The direct PNPase trimer is the largest FP32 workload completed on either card. Native BF16 remained disqualified by the CSL4–MTR3 result, so its largest completed workload is still that 467-residue dimer. [Memory-scaling results](reports/phase4-scaling.json)
