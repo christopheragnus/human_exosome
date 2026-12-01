@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 import json
+import re
 from statistics import median
 import sqlite3
 
@@ -31,6 +32,18 @@ def summarize(root):
         duration = (
             p.get("jax_seconds", {}).get(COMPILE, 0) if "jax_seconds" in p else None
         )
+        selected = p.get("selected_pci")
+        if not selected:
+            log = path.with_name(r["name"] + ".log")
+            if log.exists():
+                with log.open(errors="replace") as f:
+                    match = re.search(
+                        r"Verified Level Zero device [01] at PCI ([0-9a-f:.]+)",
+                        f.read(8192),
+                    )
+                if match:
+                    selected = match[1]
+        peaks = p.get("peak_vram_by_pci", {})
         rec = dict(
             path=str(path.relative_to(root)),
             name=r["name"],
@@ -39,7 +52,13 @@ def summarize(root):
             policy=r.get("precision"),
             length=len(r.get("sequence", "").replace(":", "")),
             elapsed=r["dispatch_seconds"],
-            peak_vram_bytes=r.get("sampled_peak_vram_bytes"),
+            selected_pci=selected,
+            peak_vram_bytes=peaks.get(selected),
+            all_adapters_peak_bytes=r.get("sampled_peak_vram_bytes"),
+            alignment_load_seconds=p.get("msa_load_seconds"),
+            postprocess_seconds=times["predict_and_postprocess"] - times["predict"]
+            if "predict" in times and "predict_and_postprocess" in times
+            else None,
             rss=p.get("peak_rss_bytes"),
             vram_by_pci=p.get("peak_vram_by_pci"),
             temperature_c=p.get("peak_temperature_c"),
@@ -97,7 +116,10 @@ def summarize(root):
                 r["synchronized_apply_seconds"] for r in v
             ),
             median_wall_seconds=median(r["elapsed"] for r in v),
-            peak_vram_bytes=max((r["peak_vram_bytes"] or 0) for r in v),
+            peak_vram_bytes=max(
+                (r["peak_vram_bytes"] for r in v if r["peak_vram_bytes"] is not None),
+                default=None,
+            ),
         )
         for k, v in cells.items()
     }
@@ -145,8 +167,9 @@ def tables(root, data):
             if (key.split("/")[-1] in {"ubiquitin", "MTR3"}) != is_monomer:
                 continue
             peak = r["peak_vram_bytes"]
+            peak_text = f"{peak / 2**30:.2f}" if peak is not None else "unavailable"
             lines.append(
-                f"| {key} | {r['n']} | {r['median_warm_apply_seconds']:.2f} | {r['median_wall_seconds']:.2f} | {peak / 2**30:.2f} |"
+                f"| {key} | {r['n']} | {r['median_warm_apply_seconds']:.2f} | {r['median_wall_seconds']:.2f} | {peak_text} |"
             )
     lines.extend(
         [

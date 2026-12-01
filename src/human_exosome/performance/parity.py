@@ -16,7 +16,7 @@ def accuracy(name, pdb, sequences):
     if name.endswith("-direct"):
         target = name.removesuffix("-direct")
     elif name == "PNP_PNP":
-        return {}  # A dimer lacks one copy of the reference homotrimer.
+        target = "pnpase"
     elif name == "RRP44_RRP6":
         target = "exo11"
     elif ":" in ":".join(sequences):
@@ -27,6 +27,9 @@ def accuracy(name, pdb, sequences):
         return {}
     cfg = Config.load(ROOT / f"configs/{target}.yaml")
     units = load_subunits(cfg.experiment.subunits)
+    if name == "PNP_PNP":
+        # The fixed A/B interface in the reference homotrimer is the paired dimer control.
+        units = {"PNP": units["PNP"].model_copy(update={"chain_names": ["A", "B"]})}
     selected = [
         (u, c) for u in units.values() for c in u.chain_names if u.sequence in sequences
     ]
