@@ -102,38 +102,40 @@ def model_environment(gpu, job):
 def attempt(job, output, gpu, runner=None):
     output.mkdir(parents=True, exist_ok=True)
     name = job["name"]
-    if (output / name).exists():
+    if (output / name).exists() or (output / (name + ".measurement.json")).exists():
         raise ValueError(f"Benchmark output exists: {output / name}")
     log = output / (name + ".log")
     started = time.perf_counter()
     error = None
-    if runner is None:
-        env = model_environment(gpu, job)
-        if gpu == "cpu":
-            env.update(JAX_PLATFORMS="cpu", XLA_FLAGS="")
-            env.pop("ONEAPI_DEVICE_SELECTOR", None)
-        with log.open("w") as handle:
-            p = subprocess.run(
-                [
-                    PYTHON,
-                    ROOT / "scripts/run_colabfold.py",
-                    "_worker",
-                    output,
-                    str(gpu),
-                ],
-                env=env,
-                input=json.dumps(job),
-                text=True,
-                stdout=handle,
-                stderr=subprocess.STDOUT,
-            )
-        if p.returncode:
-            error = f"worker exit {p.returncode}"
-    else:
-        try:
+    try:
+        if runner is None:
+            env = model_environment(gpu, job)
+            if gpu == "cpu":
+                env.update(JAX_PLATFORMS="cpu", XLA_FLAGS="")
+                env.pop("ONEAPI_DEVICE_SELECTOR", None)
+            with log.open("w") as handle:
+                p = subprocess.run(
+                    [
+                        PYTHON,
+                        ROOT / "scripts/run_colabfold.py",
+                        "_worker",
+                        output,
+                        str(gpu),
+                    ],
+                    env=env,
+                    input=json.dumps(job),
+                    text=True,
+                    stdout=handle,
+                    stderr=subprocess.STDOUT,
+                )
+            if p.returncode:
+                error = f"worker exit {p.returncode}"
+        else:
             runner.predict(job, output, log)
-        except (OSError, RuntimeError) as exc:
-            error = str(exc)
+    except (OSError, RuntimeError, ValueError) as exc:
+        error = str(exc)
+    if not error and not (output / name / "run.json").is_file():
+        error = "Worker exited without publishing a validated prediction"
     seconds = time.perf_counter() - started
     files = (
         list(output.glob(f".{name}-*/run.json"))

@@ -117,3 +117,18 @@ def test_bf16_requires_completed_fp32_repeats(tmp_path):
     (tmp_path / "warm1/parity.json").write_text('{"passed":false}')
     with pytest.raises(ValueError, match="repeatability"):
         validate_repeatability(tmp_path, "job")
+
+
+def test_crash_attempt_retains_inputs_and_rejects_overwrite(tmp_path):
+    from human_exosome.performance.bench import attempt
+
+    class Crashed:
+        def predict(self, *args):
+            raise RuntimeError("lost connection")
+
+    job = dict(name="control", sequence="AC", precision="fp32")
+    assert attempt(job, tmp_path, 0, Crashed()) == "failed"
+    row = json.loads((tmp_path / "control.measurement.json").read_text())
+    assert row["sequence"] == "AC" and row["status"] == "failed"
+    with pytest.raises(ValueError, match="exists"):
+        attempt(job, tmp_path, 0, Crashed())

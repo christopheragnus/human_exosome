@@ -32,3 +32,11 @@ Against the 2NN6 reference, the top assembly scored **0.9149 TM-score and 0.4652
 The fresh baseline began before the first implementation commit. Sensor logging was extended during the run. The result file identifies the parent revision and contains per-job durations, memory measurements and comparison metrics. [Fresh FP32 result](reports/phase4-fp32-baseline.json)
 
 A resume check used a copy of the completed Phase 3 model-1 SQLite database and its original predictions. The persistent setting revalidated all 36 pairs and 11 groups without another prediction dispatch. Worker lifetime can change on resume when the scientific settings match. Seed, precision, model settings, and input hashes still distinguish incompatible predictions.
+
+## Exact-shape FP32 workers and numerical controls
+
+Two persistent workers completed the same 47 predictions in **2,052.9 seconds**, saving 95.7 seconds (4.5%). The runners were reused on 45 jobs. Each workload had a distinct multimer MSA shape. Cumulative backend compilation was 583.6 seconds, a 0.3% reduction. CPU assembly took 28.1 seconds.
+
+Nine subcomplexes exceeded the scientific bounds against the matched fresh FP32 batch. Top-assembly TM-score fell from 0.9149 to 0.8515 and mean DockQ from 0.4652 to 0.4160. This configuration fails the release gate. All 47 pairs of runs had matching effective model settings, feature shapes and actual recycle counts.
+
+Each B70 passed all 48 operator cases against the CPU and Intel references. The second process on each card also logged a disk-cache hit for the full model's compiled apply function and passed CSL4–MTR3 parity. These results qualify further experiments. [Exact-worker, numerical, and cache measurements](reports/phase4-exact-workers.json)
