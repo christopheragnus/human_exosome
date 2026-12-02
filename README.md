@@ -120,3 +120,16 @@ Holding all 235 human EXO9 predictions fixed, scoring candidate subunit placemen
 The matched workload was the same 36 dimers and 11 larger groups, using model 1. Fresh-process FP32 validated all 47 predictions in **35 min 49 s**, plus **27.1 s** for CPU assembly. Persistent FP32 workers finished in **34 min 13 s**, but nine subcomplexes missed the accuracy limits. Masked residue padding cut cumulative compilation from **583.6 to 286.3 s (50.9%)** compared with exact-shape workers. The batch finished in **34 min 11 s** and the top assembly closely matched fresh FP32, but six individual subcomplexes still missed the limits. FP32 repeats of the 742-residue trimer also varied beyond tolerance on both cards, so the differences cannot all be attributed to worker reuse.
 
 Native BF16 passed the operator checks but was slower and much less accurate on CSL4–MTR3: mean DockQ fell from about **0.421 to 0.005**. In the separate memory tests, all 40 FP32 runs of the four larger workloads completed. The largest tested success was the **2,169-residue PNPase trimer** at **26.89 GiB** resident VRAM. Direct nine-chain human EXO9 and yeast core each ran out of memory on both cards under both FP32 and BF16. **No throughput profile passed the release gates; fresh-process FP32 remains the default.** [Phase 4 timings, accuracy and capacity results](benchmarks/phase4.md)
+
+## Changelog
+
+The **December 3, 2024** snapshot on `main` is the original internship project. The **December 2026** work builds on that snapshot; the Intel GPU benchmarks and Phase 1 through 4 results were not part of the 2024 submission. [Compare the original snapshot with the Phase 1 through 4 updates](https://github.com/christopheragnus/human_exosome/compare/20d12d8...73bfec5).
+
+| Date | Milestone | What changed |
+| --- | --- | --- |
+| 2024-12-03 | [Original internship snapshot](https://github.com/christopheragnus/human_exosome/tree/20d12d8) | PDB download and metadata scripts, AlphaFold analysis notebooks, CombFold inputs, and the original project description and presentation links. |
+| 2026-12-01 | [Phase 1 compatibility work](https://github.com/christopheragnus/human_exosome/commit/bb584b5) | Recorded the B70 inference setup and CPU comparison benchmarks; retained the original scripts and notebooks under `legacy/`. |
+| 2026-12-01 | [Phase 2 reconstruction](https://github.com/christopheragnus/human_exosome/compare/20d12d8...b66b500) | Added the reproducible EXO9 pipeline and published five ranked nine-chain assemblies evaluated against 2NN6. |
+| 2026-12-01 | [Phase 3 scientific comparisons](https://github.com/christopheragnus/human_exosome/compare/b66b500...09668ff) | Compared assembly scoring methods, tested EXO10 and EXO11 extensions, and evaluated direct prediction against assembly on control complexes. |
+| 2026-12-01 | [Phase 4 performance benchmarks](https://github.com/christopheragnus/human_exosome/compare/09668ff...add6848) | Measured two-card batch time, accuracy and single-card capacity. No faster configuration passed the accuracy checks, so the FP32 default stayed in place. |
+| 2026-12-02 | [README update](https://github.com/christopheragnus/human_exosome/commit/73bfec5) | Restored the original project text and presentation links, updated the run instructions, and summarized all four phases. |
