@@ -39,6 +39,24 @@ uv run --locked exosome status --config configs/exo9.yaml
 
 The pipeline reads the nine canonical sequences, prepares pair FASTAs, obtains or reuses cached alignments, predicts dimers and selected larger groups on the GPUs, then assembles and scores the nine-chain models on the CPU. Use `configs/exo9.yaml` for the production FP32 reconstruction. For a shorter installation check, use `configs/exo9-validation.yaml` instead: it uses one model, fewer recycles and shallower alignments, so its structures are not a substitute for the production results.
 
+#### EXO9 pipeline diagram
+
+```mermaid
+flowchart TD
+    inputs["9 canonical human subunit sequences"] --> pairs["Prepare 36 pair FASTAs"]
+    pairs --> pairMSA["Load or generate pair alignments"]
+    pairMSA --> dimers["Predict and validate dimers on the two B70s"]
+    dimers --> groups["Select 9 trimers and 2 tetramers from the dimer predictions"]
+    groups --> groupMSA["Load or generate group alignments"]
+    groupMSA --> multimers["Predict and validate groups on the two B70s"]
+    dimers --> assembly["CombFold: assemble and rank nine-chain models on CPU"]
+    multimers --> assembly
+    assembly --> evaluation["Evaluate ranked models and write evaluation.json"]
+    reference["Experimental structure: PDB 2NN6"] --> evaluation
+```
+
+SQLite tracks both prediction stages. Each B70 handles one job at a time; the cards process separate subcomplexes rather than splitting one prediction across GPUs. The experimental structure is used for evaluation, not as an assembly input.
+
 | Location | What to use it for |
 | --- | --- |
 | [`src/human_exosome/`](src/human_exosome/) and [`scripts/`](scripts/) | Pipeline and evaluation code, CLI commands, environment setup and standalone Intel diagnostics. |
