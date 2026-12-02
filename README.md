@@ -1,17 +1,27 @@
-# Human exosome reconstruction
+# Model-based Structure and Dynamics of Protein Complexes.
 
-Reconstruct the nine-subunit human RNA exosome from versioned UniProt sequences.
-The pipeline generates CombFold FASTAs, caches ColabFold MMseqs2 alignments,
-predicts pairs and selected groups on two Intel GPUs, runs the upstream CPU
-assembler, and evaluates the ranked structures against PDB 2NN6.
+https://github.com/user-attachments/assets/97273597-f8bb-4e26-9e9a-0c6d58ecd1f3
 
-## Install on Linux
+## Organizations:
 
-Use a checkout with Python 3.12, uv, Git, a C++17 toolchain and Boost.Program_options.
-On Debian or Ubuntu the native assembler prerequisites are `g++ make libboost-program-options-dev`.
-Intel inference also requires the Level Zero compute runtime and access to the
-render devices. The verified B70 stack uses ColabFold 1.6.3, JAX/oneAPI 0.12.1
-and compute runtime 26.35.39758.17. [Phase 1 measurements](legacy/phase1.md)
+The Rockefeller University (New York)
+ERIBA (Groningen)
+
+## Departments:
+Research Group: Dr. John LaCava
+
+## Supervisors:
+Student Supervisor: Dr. Anton Feenstra, Vrije Universiteit (Amsterdam)
+Project Supervisor: Dr. Niki Athanasiadou, The Rockefeller University (New York)
+
+## Project Description
+The aim of this internship is to evaluate and optimize AlphaFold predictions of the exosome complex. The exosome complex is a crucial ribonucleolytic machine involved in RNA metabolism, degradation, and quality control of various RNA species. 
+
+## How to run files
+
+### Run the EXO9 reconstruction
+
+Run these commands from the repository root on Linux. Install Python 3.12, `uv`, Git, a C++17 compiler, `make` and Boost.Program_options first. The Intel prediction steps also require the Level Zero compute runtime and access to the GPU render devices.
 
 ```sh
 uv sync --locked
@@ -20,147 +30,93 @@ scripts/setup_combfold.sh
 uv run --locked exosome doctor
 ```
 
-The orchestration and evaluation packages live in `.venv`. Only inference and
-the upstream ColabFold MSA client use `.venv-intel`. Model weights download to
-`.intel-data` on first inference. The CPU assembler checkout in `.tools/CombFold`
-is pinned to `f16de0376075df310f20fe75ef4fb64b4422e55b`.
-
-## Run EXO9
+`uv` installs the pipeline and evaluation tools into `.venv`. The Intel setup creates a separate `.venv-intel` for ColabFold and JAX; model weights download into `.intel-data/` on first use. The CombFold setup builds the pinned CPU assembler under `.tools/CombFold/`.
 
 ```sh
 uv run --locked exosome pipeline --config configs/exo9.yaml
+uv run --locked exosome status --config configs/exo9.yaml
 ```
 
-The production profile requests five models, three recycles, one seed, FP32,
-and up to 64 clustered and 128 extra MSA sequences. The workstation validation
-profile uses the same canonical dataset, remote search and assembly algorithm
-with one model, one recycle, and MSA limits of 16 and 32. Each profile uses its
-own output directory. Both cap higher-order jobs at 1,000 residues because
-homolog-informed prediction uses more memory than the Phase 1 single-sequence runs.
+The pipeline reads the nine canonical sequences, prepares pair FASTAs, obtains or reuses cached alignments, predicts dimers and selected larger groups on the GPUs, then assembles and scores the nine-chain models on the CPU. Use `configs/exo9.yaml` for the production FP32 reconstruction. For a shorter installation check, use `configs/exo9-validation.yaml` instead: it uses one model, fewer recycles and shallower alignments, so its structures are not a substitute for the production results.
 
-```sh
-uv run --locked exosome pipeline --config configs/exo9-validation.yaml
-uv run --locked exosome status --config configs/exo9-validation.yaml
+| Location | What to use it for |
+| --- | --- |
+| [`src/human_exosome/`](src/human_exosome/) and [`scripts/`](scripts/) | Pipeline and evaluation code, CLI commands, environment setup and standalone Intel diagnostics. |
+| [`configs/`](configs/) and [`data/`](data/) | Experiment settings, pinned subunit sequences, chain mappings and references. `data/msa/` caches alignments; preserve it for replay without a new search. |
+| `runs/<experiment>/` | `jobs.sqlite3` tracks progress and retries. `pairs/` and `groups/` hold subcomplex predictions; `assembly/assembled_results/` holds ranked structures; `evaluation.json` contains scores against the reference. Rerun the same command to resume; use a fresh output directory for changed settings. |
+| [`benchmarks/`](benchmarks/) | Published measurements and reports. The [Phase 2 results archive](benchmarks/exo9-results.tar.gz) includes the ranked EXO9 coordinates and scores, so inspecting them does not require a GPU run. |
+| [`legacy/`](legacy/) | Original download scripts, notebooks and saved analyses. The root `bash_files/`, `python_files/` and `notebooks/` paths are compatibility links into this directory. |
+
+### Reproduce a specific phase
+
+| Phase | Command from the repository root | Purpose |
+| --- | --- | --- |
+| 1 | `python3 scripts/benchmark_intel.py predictions/bench --gpu 0` | Run the original single-sequence compatibility benchmark on one card. Add `--through 7` to include the 1,800-residue case. |
+| 2 | `uv run --locked exosome pipeline --config configs/exo9.yaml` | Reconstruct EXO9 and evaluate the ranked models against PDB 2NN6. |
+| 3 | `uv run --locked exosome-ablation --config configs/exo9.yaml --output runs/phase3/exo9-ablation` | After Phase 2, compare assembly scoring methods using the same saved predictions. `exosome-study` runs additional comparisons; `exosome-extend` runs the matched EXO9, EXO10 and EXO11 series. |
+| 4 | `uv run --locked exosome-bench baseline --prepare --batch --output runs/phase4/prepare-batch` | Prepare or verify the pinned 47-job workload before timing. Then run `uv run --locked exosome-bench baseline --batch --output runs/phase4/fresh-batch` to measure fresh FP32. Use new output directories for new measurements. |
+
+The [Phase 4 guide](benchmarks/phase4.md) gives the `workers`, `precision` and `compilation` experiments and their required controls. `uv run --locked exosome-bench report --output runs/phase4` summarizes existing measurements without launching predictions. For the CPU test suite, use `uv run --locked pytest -q` after setup.
+
+### Run the original internship files
+
+The historical scripts resolve inputs relative to their working directory. Use the directories below rather than running the scripts by path from the repository root.
+
+| Working directory | File or command | Purpose and output |
+| --- | --- | --- |
+| `legacy/bash_files/` | `bash main.sh input/cls4-2.txt` | Calls `batch_download.sh` five times, extracts PDB files into `output/`, and records individual and mean download times. Requires `bc` and `gunzip`. |
+| `legacy/python_files/` | `python python_benchmark.py` | Runs the corresponding Python download and extraction benchmark five times, using `pdb_output_files/`, and prints the timing statistics. |
+| `legacy/python_files/` | `python main.py -f input/cls4-2.txt` | Reads comma-separated PDB IDs. `src/fetch_data.py` sends `query.graphql` to RCSB and writes JSON to `pdb_output_files/`; `src/parse_data.py` consolidates the records in `summary_table.json`. |
+| `legacy/notebooks/` | [`alphafold-analysis.ipynb`](legacy/notebooks/alphafold-analysis.ipynb) | Open in Jupyter to inspect the original AlphaFold analysis and CombFold inputs. The [saved summary table](legacy/notebooks/output/output.csv) is readable without rerunning the notebook. |
+
+- The presentation link: `https://macromolecule.slack.com/archives/C01168ZG1UN/p1730128534363199`
+
+### Youtube Link:
+[Watch the video](https://youtu.be/cxPRnBBW28g)
+
+### Google Presentation:
+[View the presentation](https://docs.google.com/presentation/d/1PfBp83GXRjB78-rTCtF8Tr1gZx9IAdsa-4kPZFKnWW8/edit?usp=sharing)
+
 ```
+Future research directions:
+Suggestions I made at the end - if unhappy with CombFold quality on human exosome -
+yeast exosome
+archaebacterial exosome
+eubacterial ‘degradasome’ or PNPase or RNase PH trimer
+^^ these are in terms of decreasing complexity and multimer number in the complex
 
-Individual commands are `prepare`, `msa`, `predict`, `predict-groups`,
-`assemble` and `evaluate`. Each accepts `--config`. The pair and group FASTAs
-come from upstream `prepare_fastas.py`. Higher-order jobs use the validated
-pair predictions to choose groups. `run_on_pdbs.py` assembles the collected
-PDBs without changes to its scoring. [Upstream CombFold](https://github.com/dina-lab3D/CombFold/tree/f16de0376075df310f20fe75ef4fb64b4422e55b)
+https://docs.google.com/presentation/d/1PfBp83GXRjB78-rTCtF8Tr1gZx9IAdsa-4kPZFKnWW8/edit?usp=sharing
+18:16 - Combfold spits out files that need to go into AlphaFold but don't have the correct FASTA syntax.  - yep, it generates the pairs but adds a colon to the file. I think its because the authors themselves were using ColabFold "which uses colons to specify inter-protein chainbreaks for modeling complexes" For example PI...SK:PI...SK for a homodimer.
+See;https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb
+Definitely confusing because using it with Little_beast's AlphaFold would throw up errors about it.
+20:34 - what distinguishes CombFold from AlphaFold-multimer? what's the secret sauce injected by CombFold minus the AF contribution?
+- CombFold combines AF2 with a deterministic combinatorial assembly algorithm but does not replace AlphaFold itself.
+- CombFold, uses a small number of pairwise subunit interactions generated by AlphaFold2 for assembly instead of thousands generated by docking. The hierarchical and combinatorial assembly stage exhaustively enumerates possible assembly trees, maximizing the probability of correctly assembling the complex based on pairwise AlphaFold2 interactions (combinatorial enumeration). See figure 5 in the paper
+- CombFold allows integration of distance restraints from crosslinking mass spectrometry to generate structures at a higher success rate. Paper mentions "on the benchmark of homomeric complexes used for MoLPC validation and obtain a top-1 success rate of 57%. CombFold successfully assembles six out of seven CASP15 targets with over 3,000 amino acids".
+https://www.nature.com/articles/s41592-024-02174-0
+22:35 - I'm definitely use human sequences, not yeast. I used the general name for the sequence after the supplementary paper attached the 2NN6 exosome complex. You have to name it something "easy" or else you get errors with naming the string in the subunits.json file.
+https://www.sciencedirect.com/science/article/pii/S0092867406014279?via%3Dihub
+Also - the sequence coverage drops off at the extreme ends of the positions for each of the predicted protein pairs. I think this is the cause of the ends of the protein going all random directions at the ends?
 
-### Inputs and cache
-
-- `data/exo9/subunits.json` records nine reviewed canonical human proteins, 2,521 residues and 36 unique pairs. Each record identifies the gene, accession, displayed isoform, sequence version, release, retrieval date, digest and chain ID.
-- `data/2nn6/subunits.json` preserves the deposited experimental constructs, including purification tags and unknown residues. The author chain IDs A–I identify the corresponding canonical subunits during evaluation. [PDB 2NN6](https://www.rcsb.org/structure/2NN6)
-- `data/exo11/subunits.json` adds DIS3 and EXOSC10 for later experiments. Its longest pair exceeds the Phase 1 tested length of 1,800 residues. The EXO11 configuration is unbenchmarked.
-- `data/datasets.json` identifies the snapshots and the four historical notebook definitions by checksum. To retrieve current reviewed entries into a new directory, run `uv run exosome refresh-sequences --output /tmp/exosome-snapshot`. Existing experiments use their pinned inputs.
-- `data/msa` holds content-addressed, checksum-verified A3Ms and search manifests. The complex key includes the ordered sequences and copy counts, endpoint, search mode, pairing strategy and database version label. Unpaired homolog searches are reused across complexes. One cache lock serializes remote searches and the ColabFold client respects the service's polling and rate-limit responses. Preserve the cache for exact replay. The public endpoint does not attest its live database release, so the configured database label identifies the expected databases and search epoch. [ColabFold MSA service](https://github.com/sokrypton/ColabFold)
-
-### Jobs and output
-
-`runs/<experiment>/jobs.sqlite3` holds configuration, input digests, job state,
-device, model settings, attempts, runtime, peak VRAM, errors and timestamped
-events. Each device consumes one queue serially. Independent Intel launches
-share the Phase 1 per-device lock. Repeating a command validates completed jobs
-and resumes unfinished work. The retry count applies per invocation. Use a
-new run directory when changing the experiment settings.
-
-Each successful prediction directory contains PDB/score-JSON pairs, an A3M,
-a ColabFold configuration and a run manifest with package versions and model
-weight hashes. Worker logs are under `pairs/logs` or `groups/logs`. Published
-results appear after validation. `assembly/assembled_results` holds ranked
-models and CombFold scores. `evaluation.json` records per-model metrics,
-residue mappings and per-subcomplex confidence.
-
-### Structural evaluation
-
-Observed reference and model chains are aligned explicitly to the corresponding
-canonical sequence. The report retains canonical positions, author residue
-numbers and insertion codes. Native-normalized TM-score uses fixed chain
-correspondence. RMSD uses a rigid Cα fit. Cα lDDT uses 15 Å native neighborhoods
-and 0.5, 1, 2 and 4 Å thresholds. Interchain Cα contacts use 8 Å and steric
-clashes count interchain heavy-atom pairs closer than 2 Å. DockQ computes
-interface RMSD and docking quality with the mapped residue numbering.
-pLDDT, PAE, pTM and ipTM refer to the source prediction, and the assembly has
-its own CombFold score. The 2006 structure provides a reconstruction regression
-benchmark and predates AlphaFold training. [DockQ](https://github.com/wallnerlab/DockQ)
-
-### Other environments
-
-For CUDA ColabFold, set `prediction.accelerator: cuda` and `prediction.python`
-to a compatible CUDA ColabFold environment, with the same model and MSA inputs.
-The native DeepMind reference adapter accepts `backend: alphafold2`, CUDA,
-five models, a 20-recycle cap and enabled templates. Set `precision`, `max_seq`
-and `max_extra_seq` to `native`. Supply the launcher, database flags and
-template cutoff date in `reference_command`. The native preset controls MSA
-depth, precision and recycle early stopping. The adapter records the native MSA
-source and launcher in the manifest. [DeepMind multimer configuration](https://github.com/google-deepmind/alphafold/blob/main/alphafold/model/config.py). These adapters require separate
-hardware and software validation.
-
-The pinned Debian snapshot image runs the CPU assembler independently:
-
-```sh
-docker build -t exosome-combfold combfold
-docker run --rm -v "$PWD:/work" exosome-combfold /work/runs/exo9/subunits.json /work/runs/exo9/assembly-inputs /work/runs/exo9/docker-assembly
 ```
+Source: [Slack Link](https://macromolecule.slack.com/archives/C01168ZG1UN/p1730128534363199)
 
-### Tests and historical work
+## Phase explanations and results
 
-`uv run --locked pytest -q` runs the CPU suite. The upstream assembly
-integration test uses a saved Phase 1 prediction and requires the compiled
-assembler. GitHub Actions builds it before testing. Run `doctor` and the
-validation profile on the B70 workstation for GPU integration. Original
-research scripts, notebook inputs and outputs are retained under `legacy/`.
+### Phase 1: Can the Intel GPUs run the prediction pipeline?
 
-The [EXO9 workstation benchmark](benchmarks/exo9.md) includes the five ranked
-nine-subunit structures, accuracy against 2NN6, and the measured effect of
-the two prediction profiles on the CSL4–MTR3 interface.
+Both Intel Arc Pro B70s completed concurrent FP32 predictions. Against matched CPU predictions, the fitted Cα RMSD was 0.0010 Å for ubiquitin and 0.2022 Å for CSL4–MTR3. The largest single-sequence input tested, 1,800 residues, completed on one card in 504.4 seconds at 25.35 GiB sampled resident VRAM. CombFold also built a 758-residue assembly from three Intel-predicted dimers. These were compatibility checks, not evidence of accurate native docking: the test dimer's interface confidence (ipTM) was only 0.11. [Phase 1 measurements and settings](legacy/phase1.md#workstation-verification)
 
-## Phase 3 scientific comparisons
+### Phase 2: Can subcomplex predictions reconstruct human EXO9?
 
-The [study report](benchmarks/reports/phase3.md) compares transformation scoring,
-representative alignment, domain splitting, and held-out experimental crosslinks.
-The [dataset register](benchmarks/datasets/phase3.md) documents constructs,
-cofactors, chain remapping and target splits.
+Using cached homolog alignments and five models per input, the two cards produced 235 predictions from 36 dimers, nine trimers and two tetramers. CombFold assembled five complete nine-chain models covering all 2,521 residues. Against 2NN6, rank 1 scored **0.888 TM-score** (global structure) and **0.443 mean DockQ** (interface quality). Rank 2 matched the reference better at **0.929 and 0.459**: the highest assembly score did not identify the closest structure. An offline replay reused all 47 jobs and reproduced the evaluation byte for byte. [Phase 2 results and ranked structures](benchmarks/exo9.md)
 
-From a completed Phase 2 run, reproduce the EXO9 comparisons with:
+### Phase 3: Which assembly choices improve structural accuracy?
 
-```sh
-uv run --locked exosome-ablation --config configs/exo9.yaml --output runs/phase3/exo9-ablation
-uv run --locked exosome-study domain --method pae --units RRP45 --output runs/phase3/exo9-domain-pae
-uv run --locked exosome-study restraints --library runs/phase3/exo9-ablation/library.json --links data/references/exo9-xl.tsv --output runs/phase3/exo9-xl-by-interface
-uv run --locked exosome-study graph --library runs/phase3/exo9-ablation/library.json --output runs/phase3/exo9-graph
-uv run --locked exosome-study direct --config configs/exo9.yaml --output runs/phase3/exo9-direct
-uv run --locked exosome-extend exo9 exo10 exo11
-```
+Holding all 235 human EXO9 predictions fixed, scoring candidate subunit placements with the authors' predicted aligned error (PAE) method instead of interface pLDDT raised the top TM-score from **0.888 to 0.921** and mean DockQ from **0.443 to 0.521**. That improvement did not generalize: on the full held-out yeast library, mean DockQ fell from **0.518 to 0.444**. The inputs also mattered: adding two predicted trimers to the archaeal dimer library raised complete hexamer assemblies from **0/3 to 3/3 seeds**. The separate model-1 human EXO9 assembly scored **0.915 TM-score and 0.466 mean DockQ**; this is the matched scientific reference for Phase 4, not the five-model Phase 2 result. [Phase 3 comparisons, extensions and controls](benchmarks/reports/phase3.md)
 
-The ablation library preserves each transformation's prediction filename, model
-and score-file hashes, seed, source chain IDs and half-open PAE indices. The
-extension runs reuse completed pairs plus the original EXO9 groups. Control
-configs run through the same `exosome pipeline` entry point. Run the matched
-archaeal replicates with `scripts/replicate_study.py --config configs/archaeal.yaml --output runs/phase3/archaeal-seeds` using the project's Python.
+### Phase 4: Can the two B70s finish the batch faster without losing accuracy?
 
-To repeat the matched human domain and PAE comparisons after `exosome-extend`:
+The matched workload was the same 36 dimers and 11 larger groups, using model 1. Fresh-process FP32 validated all 47 predictions in **35 min 49 s**, plus **27.1 s** for CPU assembly. Persistent FP32 workers finished in **34 min 13 s**, but nine subcomplexes missed the accuracy limits. Masked residue padding cut cumulative compilation from **583.6 to 286.3 s (50.9%)** compared with exact-shape workers. The batch finished in **34 min 11 s** and the top assembly closely matched fresh FP32, but six individual subcomplexes still missed the limits. FP32 repeats of the 742-residue trimer also varied beyond tolerance on both cards, so the differences cannot all be attributed to worker reuse.
 
-```sh
-uv run --locked python scripts/extension_domains.py exo10
-uv run --locked python scripts/extension_domains.py exo11
-uv run --locked python scripts/combined_assembly.py --config configs/exo11.yaml --input-run runs/phase3/exo11-model1 --output runs/phase3/exo11-model1-combined
-```
-
-For each nonhuman control, run its pipeline before the fixed-input comparison.
-For example, the yeast core uses:
-
-```sh
-uv run --locked exosome pipeline --config configs/yeast.yaml
-uv run --locked exosome-ablation --config configs/yeast.yaml --output runs/phase3/yeast-ablation
-```
-
-For a dimer-only control, copy the target config, set
-`assembly.predict_groups: false` and choose a fresh `output.directory`.
-The three-seed archaeal trimer comparison reuses the dimer replicates described
-above via `uv run --locked python scripts/augment_control.py`. Summarize it
-with `uv run --locked python scripts/collect_replicates.py runs/phase3/archaeal-trimer-seeds benchmarks/ablation/archaeal-trimer-seeds.json`.
-
-See the [two-B70 performance benchmark](benchmarks/phase4.md) for the matched EXO9 workloads, measurement commands, and scientific parity criteria.
+Native BF16 passed the operator checks but was slower and much less accurate on CSL4–MTR3: mean DockQ fell from about **0.421 to 0.005**. In the separate memory tests, all 40 FP32 runs of the four larger workloads completed. The largest tested success was the **2,169-residue PNPase trimer** at **26.89 GiB** resident VRAM. Direct nine-chain human EXO9 and yeast core each ran out of memory on both cards under both FP32 and BF16. **No throughput profile passed the release gates; fresh-process FP32 remains the default.** [Phase 4 timings, accuracy and capacity results](benchmarks/phase4.md)
