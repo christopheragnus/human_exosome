@@ -11,7 +11,7 @@ import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager, nullcontext
+from contextlib import ExitStack, contextmanager, nullcontext
 from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
@@ -50,9 +50,12 @@ def queries(path):
 
 
 @contextmanager
-def lock(path):
+def lock(path, *, blocking=True):
     with path.open("a") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+        except BlockingIOError as exc:
+            raise RuntimeError(f"Device lock is busy: {path}") from exc
         yield
 
 
@@ -169,21 +172,20 @@ def worker(job, output, gpu, *, runners=None, device_locked=False):
     lock_dir = Path("/tmp") / f"colabfold-{os.getuid()}"
     lock_dir.mkdir(mode=0o700, exist_ok=True)
     packages = ["jax", "jaxlib", "colabfold", "alphafold-colabfold"]
-    if os.environ["JAX_PLATFORMS"] != "cuda":
+    if "oneapi" in os.environ["JAX_PLATFORMS"].split(","):
         packages.append("jax-oneapi-pjrt")
     job["versions"] = {package: version(package) for package in packages}
     signature = hashlib.sha256(json.dumps(job, sort_keys=True).encode()).hexdigest()
     destination = output / job["name"]
     def validate_existing():
         record = json.loads((destination / "run.json").read_text())
-        # An interrupted scheduler may restart after atomic publication but before
-        # its SQLite transition. Reconstruct both legacy and persistent signatures.
-        equivalent = {signature}
-        if job.get("precision") == "fp32" and "msa_depth_multiple" not in job:
-            original = {k:v for k,v in job.items() if k not in ("worker_mode","instrument")}
-            for variant in (original, dict(original, worker_mode="persistent", instrument=True)):
-                equivalent.add(hashlib.sha256(json.dumps(variant, sort_keys=True).encode()).hexdigest())
-        if record["signature"] not in equivalent or record["backend"] != os.environ["JAX_PLATFORMS"]:
+        expected = signature
+        # Older CPU manifests also recorded the unused Intel package version.
+        legacy_plugin = record.get("versions", {}).get("jax-oneapi-pjrt")
+        if os.environ["JAX_PLATFORMS"] == "cpu" and legacy_plugin is not None:
+            legacy_job = dict(job, versions=job["versions"] | {"jax-oneapi-pjrt": legacy_plugin})
+            expected = hashlib.sha256(json.dumps(legacy_job, sort_keys=True).encode()).hexdigest()
+        if record["signature"] != expected or record["backend"] != os.environ["JAX_PLATFORMS"]:
             raise ValueError(f"Existing settings differ in {destination}. Choose another output directory.")
         if (record.get("xla_flags", "") != os.environ.get("XLA_FLAGS", "") or
                 record["weight_sha256"] != weight_checksums(job)):
@@ -231,7 +233,8 @@ def serve(gpu):
     lock_dir = Path("/tmp") / f"colabfold-{os.getuid()}"
     lock_dir.mkdir(mode=0o700, exist_ok=True)
     runners = OrderedDict()
-    with os.fdopen(os.dup(1), "wb") as rpc, lock(lock_dir / gpu):
+    with os.fdopen(os.dup(1), "wb") as rpc, ExitStack() as resources:
+        reserved = False
         for line in sys.stdin.buffer:
             msg = json.loads(line)
             error = None
@@ -241,7 +244,13 @@ def serve(gpu):
                 os.dup2(handle.fileno(), 1)
                 os.dup2(handle.fileno(), 2)
                 try:
-                    worker(msg["job"], Path(msg["output"]), gpu, runners=runners, device_locked=True)
+                    if not reserved:
+                        resources.enter_context(lock(lock_dir / gpu, blocking=False))
+                        reserved = True
+                    worker(
+                        dict(msg["job"], worker_mode="persistent"),
+                        Path(msg["output"]), gpu, runners=runners, device_locked=True,
+                    )
                 except Exception as exc:
                     traceback.print_exc()
                     error = repr(exc)

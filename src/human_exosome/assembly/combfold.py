@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import subprocess
@@ -32,6 +33,21 @@ def upstream(config, script, *args):
     )
 
 
+def input_manifest(folder):
+    checksums = {}
+    for path in sorted(folder.iterdir()):
+        with path.open("rb") as handle:
+            checksums[path.name] = hashlib.file_digest(handle, "sha256").hexdigest()
+    return json.dumps(checksums, sort_keys=True)
+
+
+def publish_directory(out, target):
+    # Build and validate the replacement before moving the previous result.
+    if target.exists():
+        target.rename(out.parent / "previous")
+    out.rename(target)
+
+
 def prepare(config, units, stage, pairs=None):
     root = config.output.directory
     root.mkdir(parents=True, exist_ok=True)
@@ -41,7 +57,11 @@ def prepare(config, units, stage, pairs=None):
         raise ValueError("Run directory contains a different subunit dataset")
     subunits.write_text(json.dumps(schema, indent=2))
     target = root / (stage + "-fastas")
-    if not target.exists():
+    manifest = input_manifest(pairs) if pairs is not None else None
+    stamp = target / "input-checksums.json"
+    if not target.exists() or (
+        manifest is not None and (not stamp.is_file() or stamp.read_text() != manifest)
+    ):
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             out = Path(tmp) / "fastas"
             extra = ["--input-pairs-results", pairs] if pairs else []
@@ -63,13 +83,15 @@ def prepare(config, units, stage, pairs=None):
                 )
                 if len(list(out.glob("*.fasta"))) != count:
                     raise RuntimeError("Incomplete pair FASTAs")
-            out.rename(target)
+            if manifest is not None:
+                (out / stamp.name).write_text(manifest)
+            publish_directory(out, target)
     return sorted(target.glob("*.fasta"))
 
 
 def collect(root, jobs, name):
     target = root / name
-    # Job manifests are immutable after publication.
+    expected = {}
     target.mkdir(exist_ok=True)
     for job in jobs:
         files = sorted(job.glob("*_unrelaxed_rank_*.pdb"))
@@ -82,10 +104,18 @@ def collect(root, jobs, name):
             for path in (pdb, scores):
                 if not path.is_file():
                     raise ValueError(f"Missing {path}")
-                link = target / path.name
-                if link.is_symlink() and link.resolve() == path.resolve():
-                    continue
-                link.symlink_to(path.resolve())
+                source = path.resolve()
+                if expected.setdefault(path.name, source) != source:
+                    raise ValueError(f"Conflicting prediction filename: {path.name}")
+    for link in target.iterdir():
+        if not link.is_symlink():
+            raise ValueError(f"Unexpected assembly input: {link}")
+        if link.resolve() != expected.get(link.name):
+            link.unlink()
+    for name, source in expected.items():
+        link = target / name
+        if not link.is_symlink():
+            link.symlink_to(source)
     return target
 
 
@@ -93,7 +123,9 @@ def assemble(config, jobs):
     root = config.output.directory
     inputs = collect(root, jobs, "assembly-inputs")
     dest = root / "assembly"
-    if not dest.exists():
+    manifest = input_manifest(inputs)
+    stamp = dest / "input-checksums.json"
+    if not stamp.is_file() or stamp.read_text() != manifest:
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             out = Path(tmp) / "assembly"
             upstream(config, "run_on_pdbs.py", root / "subunits.json", inputs, out)
@@ -113,5 +145,6 @@ def assemble(config, jobs):
                 ranking.append(dict(rank=rank, file=model, score=float(confidence)))
             scores.write_text("".join(f"{r['file']} {r['score']}\n" for r in ranking))
             (scores.parent / "ranking.json").write_text(json.dumps(ranking, indent=2))
-            out.rename(dest)
+            (out / stamp.name).write_text(manifest)
+            publish_directory(out, dest)
     return dest / "assembled_results"

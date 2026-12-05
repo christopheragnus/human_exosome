@@ -49,7 +49,7 @@ def test_buckets_follow_manifest_and_exclude_capacity_probes():
         assert n <= target and target**2 <= 1.10 * n**2
 
 
-def test_legacy_store_resumes_across_worker_modes_with_identical_scientific_settings(
+def test_legacy_store_resumes_only_in_fresh_mode(
     tmp_path,
 ):
     c = Config.load(ROOT / "configs/exo9.yaml")
@@ -61,7 +61,9 @@ def test_legacy_store_resumes_across_worker_modes_with_identical_scientific_sett
         db.execute("update experiment set metadata=?", (json.dumps(data),))
     Store(c)
     c.prediction.worker_mode = "persistent"
-    Store(c)
+    with pytest.raises(ValueError, match="settings"):
+        Store(c)
+    c.prediction.worker_mode = "fresh"
     c.prediction.num_recycles += 1
     with pytest.raises(ValueError, match="settings"):
         Store(c)
@@ -179,8 +181,9 @@ def test_published_prediction_reuse_distinguishes_precision_and_compilation(
             )
         )
     )
-    intel.worker(dict(job, worker_mode="persistent", instrument=True), tmp_path, "0")
+    intel.worker(dict(job), tmp_path, "0")
     for change in (
+        dict(worker_mode="persistent", instrument=True),
         dict(precision="bf16"),
         dict(padded_length=512),
         dict(msa_depth_multiple=32),
@@ -188,3 +191,41 @@ def test_published_prediction_reuse_distinguishes_precision_and_compilation(
     ):
         with pytest.raises(ValueError, match="Existing settings differ"):
             intel.worker(dict(job, **change), tmp_path, "0")
+
+
+def test_persistent_worker_reports_occupied_device(tmp_path):
+    import subprocess
+    import run_colabfold as intel
+
+    device_lock = tmp_path / "device"
+    message = dict(job={"name": "control"}, output=str(tmp_path), log=str(tmp_path / "log"))
+    with intel.lock(device_lock):
+        process = subprocess.run(
+            [sys.executable, intel.__file__, "_serve", str(device_lock)],
+            input=json.dumps(message) + "\n",
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=10,
+        )
+    assert "Device lock is busy" in json.loads(process.stdout)["error"]
+
+
+def test_cpu_worker_does_not_require_intel_plugin(tmp_path, monkeypatch):
+    import run_colabfold as intel
+
+    packages = {"jax", "jaxlib", "colabfold", "alphafold-colabfold"}
+    monkeypatch.setenv("JAX_PLATFORMS", "cpu")
+    monkeypatch.setattr(intel, "version", dict.fromkeys(packages, "pinned").__getitem__)
+    monkeypatch.setattr(intel, "predict", lambda *args: {})
+    intel.worker({"name": "control"}, tmp_path, "cpu")
+    record = json.loads((tmp_path / "control/run.json").read_text())
+    assert set(record["versions"]) == packages
+
+
+def test_baseline_propagates_worker_failure(tmp_path, monkeypatch):
+    from human_exosome.performance import experiments
+
+    monkeypatch.setattr(experiments, "attempt", lambda *args: "failed")
+    with pytest.raises(RuntimeError, match="control GPU 0 cold: failed"):
+        experiments.cells(tmp_path, {"control": {"precision": "fp32"}}, [0])

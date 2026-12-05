@@ -17,6 +17,8 @@ def execute(command, config):
     units = load_subunits(c.experiment.subunits)
     # Lock spans stage construction and transitions. A process exit releases it.
     with lock(c.output.directory / ".orchestration.lock"), ExitStack() as resources:
+        if command == "predict-groups" and not c.assembly.predict_groups:
+            return {"groups": 0}
         backend = None
         if c.prediction.worker_mode == "persistent" and command in (
             "predict",

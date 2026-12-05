@@ -235,3 +235,68 @@ def test_native_reference_adapter(config, prediction, tmp_path, monkeypatch):
     folder = AlphaFold2(settings).predict(fasta, tmp_path / "outputs", 1)
     result = scheduler.validate_output(folder, fasta, settings)
     assert result["msa_source"] == "native AlphaFold databases"
+
+
+def test_predict_groups_disabled_without_pair_outputs(config):
+    from human_exosome.cli import execute
+
+    config.assembly.predict_groups = False
+    assert execute("predict-groups", config) == {"groups": 0}
+
+
+def test_assembly_tracks_replaced_and_removed_inputs(config, prediction, monkeypatch):
+    from human_exosome.assembly import combfold
+
+    config.output.directory.mkdir()
+    calls = []
+
+    def upstream(config, script, subunits, inputs, out):
+        calls.append(sorted(path.name for path in inputs.iterdir()))
+        ranked = out / "assembled_results"
+        ranked.mkdir(parents=True)
+        (ranked / "output_clustered_1.pdb").write_text(str(len(calls)))
+        (ranked / "confidence.txt").write_text("output_clustered_1.pdb 1\n")
+
+    monkeypatch.setattr(combfold, "upstream", upstream)
+    ranked = assemble(config, [prediction])
+    assert assemble(config, [prediction]) == ranked
+    assert len(calls) == 1
+    next(prediction.glob("*.json")).write_text("{}")
+    assemble(config, [prediction])
+    assert (ranked / "output_clustered_1.pdb").read_text() == "2"
+    assemble(config, [])
+    assert calls[-1] == []
+
+
+def test_regenerated_groups_use_current_pair_scores(config, monkeypatch):
+    from human_exosome.assembly import combfold
+
+    root = config.output.directory
+    inputs = root / "pair-inputs"
+    inputs.mkdir(parents=True)
+    score = inputs / "pair.json"
+    score.write_text("old")
+    units = load_subunits(config.experiment.subunits)
+    store = scheduler.Store(config)
+    calls = []
+
+    def upstream(config, script, *args):
+        out = args[args.index("--output-fasta-folder") + 1]
+        out.mkdir()
+        name = score.read_text()
+        calls.append(name)
+        (out / (name + ".fasta")).write_text(f">{name}\nAC\n")
+
+    monkeypatch.setattr(combfold, "upstream", upstream)
+    (old,) = prepare(config, units, "groups", inputs)
+    store.add(old, "groups", config.prediction)
+    prepare(config, units, "groups", inputs)
+    score.write_text("new")
+    (new,) = prepare(config, units, "groups", inputs)
+    assert calls == ["old", "new"] and not old.exists()
+    with pytest.raises(ValueError, match="incomplete"):
+        store.outputs("groups")
+    store.add(new, "groups", config.prediction)
+    store.transition(new.stem, "completed")
+    monkeypatch.setattr(scheduler, "validate_output", lambda *args: {})
+    assert store.outputs("groups") == [root / "groups" / new.stem]

@@ -47,11 +47,6 @@ class Store:
                 previous["config"] = Config.model_validate(
                     previous["config"]
                 ).model_dump(mode="json")
-                # The worker lifetime is an execution setting. Identical FP32 jobs
-                # already validated by the scheduler can resume under either mode.
-                previous["config"]["prediction"]["worker_mode"] = (
-                    config.prediction.worker_mode
-                )
                 if previous != metadata:
                     raise ValueError(
                         "Experiment settings or input checksums changed. Select a new run directory."
@@ -104,6 +99,13 @@ class Store:
             rows = db.execute(
                 "SELECT output,status FROM jobs WHERE stage=? ORDER BY id", (stage,)
             ).fetchall()
+        fasta_dir = self.root / (stage + "-fastas")
+        if stage == "groups" and (fasta_dir / "input-checksums.json").is_file():
+            # Regenerating group FASTAs can retire jobs from an older selection.
+            current = {fasta.stem for fasta in fasta_dir.glob("*.fasta")}
+            rows = [(path, state) for path, state in rows if Path(path).name in current]
+            if len(rows) != len(current):
+                raise ValueError("Higher-order predictions are incomplete. Run predict-groups.")
         if any(state != "completed" for _, state in rows):
             raise ValueError(f"Unfinished {stage} predictions")
         outputs = [Path(path) for path, _ in rows]
@@ -120,6 +122,8 @@ def validate_output(folder, fasta, settings):
     from .evaluation.prediction import read_prediction
 
     record = json.loads((folder / "run.json").read_text())
+    if record.get("worker_mode", "fresh") != settings.worker_mode:
+        raise ValueError(f"Prediction worker mode differs in {folder}")
     if "msa_sha256" in record:
         cache = Path(record["msa"])
         if hashlib.sha256(cache.read_bytes()).hexdigest() != record["msa_sha256"]:
