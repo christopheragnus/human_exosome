@@ -1,0 +1,5 @@
+# Selection based on top-ranked mean DockQ on development target 2NN6.
+# Keep upstream alignment when alternatives tie or are worse.
+score: authors_pae
+alignment: upstream
+pairs_only: false

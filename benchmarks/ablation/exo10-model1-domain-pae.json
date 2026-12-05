@@ -1,0 +1,1065 @@
+{
+  "split_count": 3,
+  "ranked": [
+    {
+      "file": "output_clustered_0.pdb",
+      "model_to_reference_chains": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E",
+        "F": "F",
+        "G": "G",
+        "H": "H",
+        "I": "I",
+        "J": "J"
+      },
+      "global_fit_chain_rmsd": {
+        "A": 8.075578108208163,
+        "B": 6.288336940921428,
+        "C": 6.192156833725954,
+        "D": 6.383626324027162,
+        "E": 4.700122915614848,
+        "F": 5.768810420793927,
+        "G": 6.350190301755208,
+        "H": 8.452636009727215,
+        "I": 6.110024695501972,
+        "J": 27.828395491264544
+      },
+      "tm_score_native": 0.8061809826297047,
+      "ca_rmsd_angstrom": 16.13135139882112,
+      "ca_lddt": 0.8486446890937622,
+      "ca_contact_precision": 0.575107296137339,
+      "ca_contact_recall": 0.6970091027308193,
+      "interchain_heavy_atom_clashes": 774,
+      "interfaces": {
+        "AB": {
+          "DockQ": 0.815971390018161,
+          "iRMSD": 1.0888987544233848,
+          "LRMSD": 1.6605336606449657,
+          "fnat": 0.8297872340425532
+        },
+        "AC": {
+          "DockQ": 0.48049871842240616,
+          "iRMSD": 1.086998934289114,
+          "LRMSD": 4.43760026532752,
+          "fnat": 0.0
+        },
+        "AD": {
+          "DockQ": 0.7777472689593864,
+          "iRMSD": 1.419088413409974,
+          "LRMSD": 2.0274333715295496,
+          "fnat": 0.859375
+        },
+        "AG": {
+          "DockQ": 0.8372525400198053,
+          "iRMSD": 0.9212220874141178,
+          "LRMSD": 2.930833592788724,
+          "fnat": 0.8918918918918919
+        },
+        "AJ": {
+          "DockQ": 0.024698617373926465,
+          "iRMSD": 20.865166732060793,
+          "LRMSD": 49.9545868459666,
+          "fnat": 0.04081632653061224
+        },
+        "BE": {
+          "DockQ": 0.7714953096956526,
+          "iRMSD": 1.3686336317841439,
+          "LRMSD": 2.322079512196521,
+          "fnat": 0.8382352941176471
+        },
+        "BH": {
+          "DockQ": 0.766350790265542,
+          "iRMSD": 1.2657356169633933,
+          "LRMSD": 2.0176484724110737,
+          "fnat": 0.7682926829268293
+        },
+        "BJ": {
+          "DockQ": 0.30904940671696324,
+          "iRMSD": 11.146666314631945,
+          "LRMSD": 47.2771224540092,
+          "fnat": 0.8780487804878049
+        },
+        "CD": {
+          "DockQ": 0.8635474098638226,
+          "iRMSD": 1.0923871401552259,
+          "LRMSD": 1.282487062498562,
+          "fnat": 0.9594594594594594
+        },
+        "CF": {
+          "DockQ": 0.7799193451761429,
+          "iRMSD": 1.4523054628388898,
+          "LRMSD": 1.8030616757588178,
+          "fnat": 0.8666666666666667
+        },
+        "DF": {
+          "DockQ": 0.8176358715046748,
+          "iRMSD": 0.8239615778006805,
+          "LRMSD": 1.484047252448676,
+          "fnat": 0.7142857142857143
+        },
+        "DG": {
+          "DockQ": 0.5957770592784457,
+          "iRMSD": 1.8594455044184135,
+          "LRMSD": 3.256771603796753,
+          "fnat": 0.5211267605633803
+        },
+        "EF": {
+          "DockQ": 0.19467311386318295,
+          "iRMSD": 4.588997825784788,
+          "LRMSD": 8.911514382585512,
+          "fnat": 0.011111111111111112
+        },
+        "EH": {
+          "DockQ": 0.78812843990505,
+          "iRMSD": 1.2746236157713051,
+          "LRMSD": 2.760847906209538,
+          "fnat": 0.8791208791208791
+        },
+        "EJ": {
+          "DockQ": 0.2094628110448458,
+          "iRMSD": 7.0436587343384405,
+          "LRMSD": 38.47157652482081,
+          "fnat": 0.5384615384615384
+        },
+        "FH": {
+          "DockQ": 0.20139318287917696,
+          "iRMSD": 4.681188428649578,
+          "LRMSD": 8.313947775582085,
+          "fnat": 0.0
+        },
+        "FI": {
+          "DockQ": 0.8634959264648834,
+          "iRMSD": 0.8665657369558903,
+          "LRMSD": 1.1917353461332716,
+          "fnat": 0.86
+        }
+      },
+      "mean_dockq_observed": 0.5939468942030629,
+      "matched_ca": 2934,
+      "completeness": {
+        "A": {
+          "subunit": "RRP45",
+          "canonical_length": 439,
+          "model_residues": 439,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "B": {
+          "subunit": "RRP41",
+          "canonical_length": 245,
+          "model_residues": 245,
+          "native_residues": 239,
+          "matched": 239
+        },
+        "C": {
+          "subunit": "RRP43",
+          "canonical_length": 276,
+          "model_residues": 276,
+          "native_residues": 264,
+          "matched": 264
+        },
+        "D": {
+          "subunit": "RRP46",
+          "canonical_length": 235,
+          "model_residues": 235,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "E": {
+          "subunit": "RRP42",
+          "canonical_length": 291,
+          "model_residues": 291,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "F": {
+          "subunit": "MTR3",
+          "canonical_length": 272,
+          "model_residues": 272,
+          "native_residues": 244,
+          "matched": 244
+        },
+        "G": {
+          "subunit": "RRP40",
+          "canonical_length": 275,
+          "model_residues": 275,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "H": {
+          "subunit": "RRP4",
+          "canonical_length": 293,
+          "model_residues": 293,
+          "native_residues": 275,
+          "matched": 275
+        },
+        "I": {
+          "subunit": "CSL4",
+          "canonical_length": 195,
+          "model_residues": 195,
+          "native_residues": 50,
+          "matched": 50
+        },
+        "J": {
+          "subunit": "RRP44",
+          "canonical_length": 958,
+          "model_residues": 958,
+          "native_residues": 868,
+          "matched": 868
+        }
+      },
+      "complete": true
+    },
+    {
+      "file": "output_clustered_1.pdb",
+      "model_to_reference_chains": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E",
+        "F": "F",
+        "G": "G",
+        "H": "H",
+        "I": "I",
+        "J": "J"
+      },
+      "global_fit_chain_rmsd": {
+        "A": 62.32144415100607,
+        "B": 11.870621071367479,
+        "C": 46.55296831872455,
+        "D": 38.716622743601995,
+        "E": 15.821475333629163,
+        "F": 69.41396211856194,
+        "G": 78.1942527842827,
+        "H": 22.805111582107575,
+        "I": 96.12698911518702,
+        "J": 30.6507407644802
+      },
+      "tm_score_native": 0.46938005695707424,
+      "ca_rmsd_angstrom": 45.17372199440861,
+      "ca_lddt": 0.8365137063554335,
+      "ca_contact_precision": 0.3905325443786982,
+      "ca_contact_recall": 0.6007802340702211,
+      "interchain_heavy_atom_clashes": 1221,
+      "interfaces": {
+        "AB": {
+          "DockQ": 0.012092269992550779,
+          "iRMSD": 27.266438424764406,
+          "LRMSD": 45.8263971469579,
+          "fnat": 0.0
+        },
+        "AC": {
+          "DockQ": 0.48050663477656275,
+          "iRMSD": 1.0869447968880823,
+          "LRMSD": 4.437583645770214,
+          "fnat": 0.0
+        },
+        "AD": {
+          "DockQ": 0.7777491564614385,
+          "iRMSD": 1.419074070366355,
+          "LRMSD": 2.0274209443668374,
+          "fnat": 0.859375
+        },
+        "AG": {
+          "DockQ": 0.8372438659980536,
+          "iRMSD": 0.921271048142109,
+          "LRMSD": 2.930908946765793,
+          "fnat": 0.8918918918918919
+        },
+        "AJ": {
+          "DockQ": 0.0030477023696525774,
+          "iRMSD": 45.13084771172121,
+          "LRMSD": 94.41642490253646,
+          "fnat": 0.0
+        },
+        "BE": {
+          "DockQ": 0.7714952292223701,
+          "iRMSD": 1.3686296936916542,
+          "LRMSD": 2.3221094809567573,
+          "fnat": 0.8382352941176471
+        },
+        "BH": {
+          "DockQ": 0.7663488743053537,
+          "iRMSD": 1.2657455408789315,
+          "LRMSD": 2.017687202983429,
+          "fnat": 0.7682926829268293
+        },
+        "BJ": {
+          "DockQ": 0.30904945600485617,
+          "iRMSD": 11.146643484713342,
+          "LRMSD": 47.27706299196729,
+          "fnat": 0.8780487804878049
+        },
+        "CD": {
+          "DockQ": 0.8635472860621322,
+          "iRMSD": 1.0923820996964555,
+          "LRMSD": 1.2825595804409837,
+          "fnat": 0.9594594594594594
+        },
+        "CF": {
+          "DockQ": 0.7799226110595089,
+          "iRMSD": 1.4522734605067074,
+          "LRMSD": 1.8030881215353387,
+          "fnat": 0.8666666666666667
+        },
+        "DF": {
+          "DockQ": 0.8176475350201152,
+          "iRMSD": 0.8238753110271925,
+          "LRMSD": 1.484106592372255,
+          "fnat": 0.7142857142857143
+        },
+        "DG": {
+          "DockQ": 0.5957746587464587,
+          "iRMSD": 1.8594571200538,
+          "LRMSD": 3.256833136165087,
+          "fnat": 0.5211267605633803
+        },
+        "EF": {
+          "DockQ": 0.006212516834348352,
+          "iRMSD": 29.381582448070727,
+          "LRMSD": 66.57838682783878,
+          "fnat": 0.0
+        },
+        "EH": {
+          "DockQ": 0.7881288462100261,
+          "iRMSD": 1.2746187312426749,
+          "LRMSD": 2.760858256470702,
+          "fnat": 0.8791208791208791
+        },
+        "EJ": {
+          "DockQ": 0.20946293582354855,
+          "iRMSD": 7.043629394369445,
+          "LRMSD": 38.47156413158427,
+          "fnat": 0.5384615384615384
+        },
+        "FH": {
+          "DockQ": 0.006480422039919515,
+          "iRMSD": 27.562601821953542,
+          "LRMSD": 65.64787687955753,
+          "fnat": 0.0
+        },
+        "FI": {
+          "DockQ": 0.8634932560704799,
+          "iRMSD": 0.8665815388666126,
+          "LRMSD": 1.1917721806121155,
+          "fnat": 0.86
+        }
+      },
+      "mean_dockq_observed": 0.5228354857057279,
+      "matched_ca": 2934,
+      "completeness": {
+        "A": {
+          "subunit": "RRP45",
+          "canonical_length": 439,
+          "model_residues": 439,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "B": {
+          "subunit": "RRP41",
+          "canonical_length": 245,
+          "model_residues": 245,
+          "native_residues": 239,
+          "matched": 239
+        },
+        "C": {
+          "subunit": "RRP43",
+          "canonical_length": 276,
+          "model_residues": 276,
+          "native_residues": 264,
+          "matched": 264
+        },
+        "D": {
+          "subunit": "RRP46",
+          "canonical_length": 235,
+          "model_residues": 235,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "E": {
+          "subunit": "RRP42",
+          "canonical_length": 291,
+          "model_residues": 291,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "F": {
+          "subunit": "MTR3",
+          "canonical_length": 272,
+          "model_residues": 272,
+          "native_residues": 244,
+          "matched": 244
+        },
+        "G": {
+          "subunit": "RRP40",
+          "canonical_length": 275,
+          "model_residues": 275,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "H": {
+          "subunit": "RRP4",
+          "canonical_length": 293,
+          "model_residues": 293,
+          "native_residues": 275,
+          "matched": 275
+        },
+        "I": {
+          "subunit": "CSL4",
+          "canonical_length": 195,
+          "model_residues": 195,
+          "native_residues": 50,
+          "matched": 50
+        },
+        "J": {
+          "subunit": "RRP44",
+          "canonical_length": 958,
+          "model_residues": 958,
+          "native_residues": 868,
+          "matched": 868
+        }
+      },
+      "complete": true
+    },
+    {
+      "file": "output_clustered_2.pdb",
+      "model_to_reference_chains": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E",
+        "F": "F",
+        "G": "G",
+        "H": "H",
+        "I": "I",
+        "J": "J"
+      },
+      "global_fit_chain_rmsd": {
+        "A": 8.246053581459226,
+        "B": 6.27361299625965,
+        "C": 47.88022445101309,
+        "D": 6.675470051455461,
+        "E": 5.436653328417826,
+        "F": 44.847240831061086,
+        "G": 6.343898042288674,
+        "H": 9.24352833986009,
+        "I": 68.0115176208896,
+        "J": 27.791600005122486
+      },
+      "tm_score_native": 0.6705649926170276,
+      "ca_rmsd_angstrom": 26.602584252965254,
+      "ca_lddt": 0.8368753677912908,
+      "ca_contact_precision": 0.4930332261521972,
+      "ca_contact_recall": 0.5981794538361509,
+      "interchain_heavy_atom_clashes": 688,
+      "interfaces": {
+        "AB": {
+          "DockQ": 0.8159727649112339,
+          "iRMSD": 1.0888970720647875,
+          "LRMSD": 1.6604533214702082,
+          "fnat": 0.8297872340425532
+        },
+        "AC": {
+          "DockQ": 0.013036391112591415,
+          "iRMSD": 22.178955390178302,
+          "LRMSD": 44.92840738077333,
+          "fnat": 0.0
+        },
+        "AD": {
+          "DockQ": 0.7777446589290675,
+          "iRMSD": 1.4190998802213028,
+          "LRMSD": 2.0275090483494416,
+          "fnat": 0.859375
+        },
+        "AG": {
+          "DockQ": 0.8372539638616653,
+          "iRMSD": 0.9211952661840169,
+          "LRMSD": 2.930946368920757,
+          "fnat": 0.8918918918918919
+        },
+        "AJ": {
+          "DockQ": 0.02469859003600088,
+          "iRMSD": 20.865191638185696,
+          "LRMSD": 49.954650601568005,
+          "fnat": 0.04081632653061224
+        },
+        "BE": {
+          "DockQ": 0.7714971917538689,
+          "iRMSD": 1.3686253060318818,
+          "LRMSD": 2.322032262498551,
+          "fnat": 0.8382352941176471
+        },
+        "BH": {
+          "DockQ": 0.7663515530877877,
+          "iRMSD": 1.2657368324807197,
+          "LRMSD": 2.0175934287866832,
+          "fnat": 0.7682926829268293
+        },
+        "BJ": {
+          "DockQ": 0.3090493730505747,
+          "iRMSD": 11.146666977007996,
+          "LRMSD": 47.27719954712661,
+          "fnat": 0.8780487804878049
+        },
+        "CD": {
+          "DockQ": 0.0060439999639903055,
+          "iRMSD": 27.728806991569392,
+          "LRMSD": 68.3856261330343,
+          "fnat": 0.0
+        },
+        "CF": {
+          "DockQ": 0.7799192022118958,
+          "iRMSD": 1.4522961109218024,
+          "LRMSD": 1.8031414281052986,
+          "fnat": 0.8666666666666667
+        },
+        "DF": {
+          "DockQ": 0.014882472103309443,
+          "iRMSD": 8.57658120069153,
+          "LRMSD": 68.95660649182969,
+          "fnat": 0.0
+        },
+        "DG": {
+          "DockQ": 0.595770784516796,
+          "iRMSD": 1.8594827926621622,
+          "LRMSD": 3.2569064915811254,
+          "fnat": 0.5211267605633803
+        },
+        "EF": {
+          "DockQ": 0.01046347793378104,
+          "iRMSD": 30.6649003114491,
+          "LRMSD": 49.18168995723083,
+          "fnat": 0.0
+        },
+        "EH": {
+          "DockQ": 0.7881282007824889,
+          "iRMSD": 1.2746225229631352,
+          "LRMSD": 2.7608660543117356,
+          "fnat": 0.8791208791208791
+        },
+        "EJ": {
+          "DockQ": 0.20946260917290593,
+          "iRMSD": 7.043683299895901,
+          "LRMSD": 38.47171355834157,
+          "fnat": 0.5384615384615384
+        },
+        "FH": {
+          "DockQ": 0.01109651711900136,
+          "iRMSD": 27.88781852272386,
+          "LRMSD": 48.00015175383712,
+          "fnat": 0.0
+        },
+        "FI": {
+          "DockQ": 0.8634951728577649,
+          "iRMSD": 0.8665695050379788,
+          "LRMSD": 1.1917551759159721,
+          "fnat": 0.86
+        }
+      },
+      "mean_dockq_observed": 0.4467568778473367,
+      "matched_ca": 2934,
+      "completeness": {
+        "A": {
+          "subunit": "RRP45",
+          "canonical_length": 439,
+          "model_residues": 439,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "B": {
+          "subunit": "RRP41",
+          "canonical_length": 245,
+          "model_residues": 245,
+          "native_residues": 239,
+          "matched": 239
+        },
+        "C": {
+          "subunit": "RRP43",
+          "canonical_length": 276,
+          "model_residues": 276,
+          "native_residues": 264,
+          "matched": 264
+        },
+        "D": {
+          "subunit": "RRP46",
+          "canonical_length": 235,
+          "model_residues": 235,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "E": {
+          "subunit": "RRP42",
+          "canonical_length": 291,
+          "model_residues": 291,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "F": {
+          "subunit": "MTR3",
+          "canonical_length": 272,
+          "model_residues": 272,
+          "native_residues": 244,
+          "matched": 244
+        },
+        "G": {
+          "subunit": "RRP40",
+          "canonical_length": 275,
+          "model_residues": 275,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "H": {
+          "subunit": "RRP4",
+          "canonical_length": 293,
+          "model_residues": 293,
+          "native_residues": 275,
+          "matched": 275
+        },
+        "I": {
+          "subunit": "CSL4",
+          "canonical_length": 195,
+          "model_residues": 195,
+          "native_residues": 50,
+          "matched": 50
+        },
+        "J": {
+          "subunit": "RRP44",
+          "canonical_length": 958,
+          "model_residues": 958,
+          "native_residues": 868,
+          "matched": 868
+        }
+      },
+      "complete": true
+    },
+    {
+      "file": "output_clustered_3.pdb",
+      "model_to_reference_chains": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E",
+        "F": "F",
+        "G": "G",
+        "H": "H",
+        "I": "I",
+        "J": "J"
+      },
+      "global_fit_chain_rmsd": {
+        "A": 8.409071962228447,
+        "B": 6.548601863723691,
+        "C": 46.76784268909626,
+        "D": 6.850507845398507,
+        "E": 4.355524075081931,
+        "F": 45.94335845341291,
+        "G": 6.8865989398006695,
+        "H": 8.164162816628632,
+        "I": 6.724233599406514,
+        "J": 27.746636727483644
+      },
+      "tm_score_native": 0.681426166707461,
+      "ca_rmsd_angstrom": 25.02287903118136,
+      "ca_lddt": 0.8301233326794821,
+      "ca_contact_precision": 0.4459601259181532,
+      "ca_contact_recall": 0.552665799739922,
+      "interchain_heavy_atom_clashes": 1185,
+      "interfaces": {
+        "AB": {
+          "DockQ": 0.8159682926506081,
+          "iRMSD": 1.0889213373618751,
+          "LRMSD": 1.660531728628588,
+          "fnat": 0.8297872340425532
+        },
+        "AC": {
+          "DockQ": 0.013036384990218667,
+          "iRMSD": 22.178934512469223,
+          "LRMSD": 44.928425494077736,
+          "fnat": 0.0
+        },
+        "AD": {
+          "DockQ": 0.7777446504215532,
+          "iRMSD": 1.4191062339227682,
+          "LRMSD": 2.027465137950016,
+          "fnat": 0.859375
+        },
+        "AG": {
+          "DockQ": 0.8372583669661878,
+          "iRMSD": 0.9211829592140753,
+          "LRMSD": 2.9308245313393884,
+          "fnat": 0.8918918918918919
+        },
+        "AJ": {
+          "DockQ": 0.024698653377087904,
+          "iRMSD": 20.86522022168838,
+          "LRMSD": 49.95446423881213,
+          "fnat": 0.04081632653061224
+        },
+        "BE": {
+          "DockQ": 0.7714973451932378,
+          "iRMSD": 1.3686199652958824,
+          "LRMSD": 2.322058753791821,
+          "fnat": 0.8382352941176471
+        },
+        "BH": {
+          "DockQ": 0.7663490839377625,
+          "iRMSD": 1.265740812042977,
+          "LRMSD": 2.0177109029424987,
+          "fnat": 0.7682926829268293
+        },
+        "BJ": {
+          "DockQ": 0.309049366733371,
+          "iRMSD": 11.146717317472673,
+          "LRMSD": 47.277091340159394,
+          "fnat": 0.8780487804878049
+        },
+        "CD": {
+          "DockQ": 0.006044015009328353,
+          "iRMSD": 27.728778196686804,
+          "LRMSD": 68.38553691553639,
+          "fnat": 0.0
+        },
+        "CF": {
+          "DockQ": 0.779919278549944,
+          "iRMSD": 1.452301554582357,
+          "LRMSD": 1.8030954569180782,
+          "fnat": 0.8666666666666667
+        },
+        "DF": {
+          "DockQ": 0.01488243347398204,
+          "iRMSD": 8.576599933785038,
+          "LRMSD": 68.95658329314385,
+          "fnat": 0.0
+        },
+        "DG": {
+          "DockQ": 0.5957715700988987,
+          "iRMSD": 1.859480047718146,
+          "LRMSD": 3.2568823969186593,
+          "fnat": 0.5211267605633803
+        },
+        "EF": {
+          "DockQ": 0.010463463362479842,
+          "iRMSD": 30.66489854221218,
+          "LRMSD": 49.18172836761036,
+          "fnat": 0.0
+        },
+        "EH": {
+          "DockQ": 0.788130604674114,
+          "iRMSD": 1.2746100715069242,
+          "LRMSD": 2.760826803615116,
+          "fnat": 0.8791208791208791
+        },
+        "EJ": {
+          "DockQ": 0.20946249472834533,
+          "iRMSD": 7.043730390652219,
+          "LRMSD": 38.4716218486233,
+          "fnat": 0.5384615384615384
+        },
+        "FH": {
+          "DockQ": 0.01109650378709766,
+          "iRMSD": 27.887879347376256,
+          "LRMSD": 48.000174099966024,
+          "fnat": 0.0
+        },
+        "FI": {
+          "DockQ": 0.0063836952810463745,
+          "iRMSD": 23.56898388382996,
+          "LRMSD": 68.60858438681343,
+          "fnat": 0.0
+        }
+      },
+      "mean_dockq_observed": 0.3963386001903096,
+      "matched_ca": 2934,
+      "completeness": {
+        "A": {
+          "subunit": "RRP45",
+          "canonical_length": 439,
+          "model_residues": 439,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "B": {
+          "subunit": "RRP41",
+          "canonical_length": 245,
+          "model_residues": 245,
+          "native_residues": 239,
+          "matched": 239
+        },
+        "C": {
+          "subunit": "RRP43",
+          "canonical_length": 276,
+          "model_residues": 276,
+          "native_residues": 264,
+          "matched": 264
+        },
+        "D": {
+          "subunit": "RRP46",
+          "canonical_length": 235,
+          "model_residues": 235,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "E": {
+          "subunit": "RRP42",
+          "canonical_length": 291,
+          "model_residues": 291,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "F": {
+          "subunit": "MTR3",
+          "canonical_length": 272,
+          "model_residues": 272,
+          "native_residues": 244,
+          "matched": 244
+        },
+        "G": {
+          "subunit": "RRP40",
+          "canonical_length": 275,
+          "model_residues": 275,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "H": {
+          "subunit": "RRP4",
+          "canonical_length": 293,
+          "model_residues": 293,
+          "native_residues": 275,
+          "matched": 275
+        },
+        "I": {
+          "subunit": "CSL4",
+          "canonical_length": 195,
+          "model_residues": 195,
+          "native_residues": 50,
+          "matched": 50
+        },
+        "J": {
+          "subunit": "RRP44",
+          "canonical_length": 958,
+          "model_residues": 958,
+          "native_residues": 868,
+          "matched": 868
+        }
+      },
+      "complete": true
+    },
+    {
+      "file": "output_clustered_4.pdb",
+      "model_to_reference_chains": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E",
+        "F": "F",
+        "G": "G",
+        "H": "H",
+        "I": "I",
+        "J": "J"
+      },
+      "global_fit_chain_rmsd": {
+        "A": 5.330440850945248,
+        "B": 7.196714663098122,
+        "C": 7.359998323902046,
+        "D": 4.334715061508603,
+        "E": 4.850291793026404,
+        "F": 8.241497978433078,
+        "G": 59.140957067333666,
+        "H": 66.81020592274388,
+        "I": 75.89899326391907,
+        "J": 31.347935259578243
+      },
+      "tm_score_native": 0.6523500213261325,
+      "ca_rmsd_angstrom": 32.84464416699552,
+      "ca_lddt": 0.8047947724597881,
+      "ca_contact_precision": 0.23166023166023167,
+      "ca_contact_recall": 0.39011703511053314,
+      "interchain_heavy_atom_clashes": 1599,
+      "interfaces": {
+        "AB": {
+          "DockQ": 0.8159774379133222,
+          "iRMSD": 1.0888722421288586,
+          "LRMSD": 1.660366287783975,
+          "fnat": 0.8297872340425532
+        },
+        "AC": {
+          "DockQ": 0.48047350328629895,
+          "iRMSD": 1.0871624057483409,
+          "LRMSD": 4.4377023387826515,
+          "fnat": 0.0
+        },
+        "AD": {
+          "DockQ": 0.7777452557555823,
+          "iRMSD": 1.4190889209593205,
+          "LRMSD": 2.027550028141806,
+          "fnat": 0.859375
+        },
+        "AG": {
+          "DockQ": 0.00842056650838881,
+          "iRMSD": 22.355225084266984,
+          "LRMSD": 58.34984186575769,
+          "fnat": 0.0
+        },
+        "AJ": {
+          "DockQ": 0.024698609894573096,
+          "iRMSD": 20.865252649708335,
+          "LRMSD": 49.95456886360278,
+          "fnat": 0.04081632653061224
+        },
+        "BE": {
+          "DockQ": 0.7714958841061867,
+          "iRMSD": 1.3686309344617433,
+          "LRMSD": 2.322066108612064,
+          "fnat": 0.8382352941176471
+        },
+        "BH": {
+          "DockQ": 0.009261216874203632,
+          "iRMSD": 27.801492521928083,
+          "LRMSD": 53.212439424128334,
+          "fnat": 0.0
+        },
+        "BJ": {
+          "DockQ": 0.30904944661474754,
+          "iRMSD": 11.146690822519602,
+          "LRMSD": 47.27696930452859,
+          "fnat": 0.8780487804878049
+        },
+        "CD": {
+          "DockQ": 0.8635507271243871,
+          "iRMSD": 1.0923682190971897,
+          "LRMSD": 1.2824249799162477,
+          "fnat": 0.9594594594594594
+        },
+        "CF": {
+          "DockQ": 0.7799154652592737,
+          "iRMSD": 1.4523240459472417,
+          "LRMSD": 1.8031765083095967,
+          "fnat": 0.8666666666666667
+        },
+        "DF": {
+          "DockQ": 0.8176471885484626,
+          "iRMSD": 0.8238817881575751,
+          "LRMSD": 1.4840610961950262,
+          "fnat": 0.7142857142857143
+        },
+        "DG": {
+          "DockQ": 0.007006515440397466,
+          "iRMSD": 27.774214282014796,
+          "LRMSD": 62.58575277883024,
+          "fnat": 0.0
+        },
+        "EF": {
+          "DockQ": 0.19466983633890153,
+          "iRMSD": 4.589060844871642,
+          "LRMSD": 8.911647235776226,
+          "fnat": 0.011111111111111112
+        },
+        "EH": {
+          "DockQ": 0.005963432691960326,
+          "iRMSD": 29.107018543364216,
+          "LRMSD": 68.32328467435667,
+          "fnat": 0.0
+        },
+        "EJ": {
+          "DockQ": 0.20946266460213592,
+          "iRMSD": 7.043754388098322,
+          "LRMSD": 38.47127837785164,
+          "fnat": 0.5384615384615384
+        },
+        "FH": {
+          "DockQ": 0.00925134988326997,
+          "iRMSD": 14.609514955880423,
+          "LRMSD": 64.02086721334474,
+          "fnat": 0.0
+        },
+        "FI": {
+          "DockQ": 0.004307477078783832,
+          "iRMSD": 32.66665585327872,
+          "LRMSD": 81.2785665902327,
+          "fnat": 0.0
+        }
+      },
+      "mean_dockq_observed": 0.3581703869365221,
+      "matched_ca": 2934,
+      "completeness": {
+        "A": {
+          "subunit": "RRP45",
+          "canonical_length": 439,
+          "model_residues": 439,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "B": {
+          "subunit": "RRP41",
+          "canonical_length": 245,
+          "model_residues": 245,
+          "native_residues": 239,
+          "matched": 239
+        },
+        "C": {
+          "subunit": "RRP43",
+          "canonical_length": 276,
+          "model_residues": 276,
+          "native_residues": 264,
+          "matched": 264
+        },
+        "D": {
+          "subunit": "RRP46",
+          "canonical_length": 235,
+          "model_residues": 235,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "E": {
+          "subunit": "RRP42",
+          "canonical_length": 291,
+          "model_residues": 291,
+          "native_residues": 287,
+          "matched": 287
+        },
+        "F": {
+          "subunit": "MTR3",
+          "canonical_length": 272,
+          "model_residues": 272,
+          "native_residues": 244,
+          "matched": 244
+        },
+        "G": {
+          "subunit": "RRP40",
+          "canonical_length": 275,
+          "model_residues": 275,
+          "native_residues": 210,
+          "matched": 210
+        },
+        "H": {
+          "subunit": "RRP4",
+          "canonical_length": 293,
+          "model_residues": 293,
+          "native_residues": 275,
+          "matched": 275
+        },
+        "I": {
+          "subunit": "CSL4",
+          "canonical_length": 195,
+          "model_residues": 195,
+          "native_residues": 50,
+          "matched": 50
+        },
+        "J": {
+          "subunit": "RRP44",
+          "canonical_length": 958,
+          "model_residues": 958,
+          "native_residues": 868,
+          "matched": 868
+        }
+      },
+      "complete": true
+    }
+  ]
+}

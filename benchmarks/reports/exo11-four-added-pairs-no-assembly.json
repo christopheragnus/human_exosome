@@ -1,0 +1,19 @@
+{
+  "status": "no_ranked_assembly",
+  "target_chains": 11,
+  "stage": "sparse_extension",
+  "input_subcomplexes": 51,
+  "transformation_files": 40,
+  "native_log_tail": [
+    "** running sub-iteration 5 6",
+    "counters 5700/330934",
+    "scores of saved -1:0",
+    "new kept results by chain 0:0, 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0, 10:0, ",
+    "new kept results by resSet ",
+    "Overall time 10.5165 s",
+    "only fold time 3.01452 s",
+    "countResults_ 23",
+    "timer_ 00:00:02.99",
+    "timerAll_ 00:00:09.94"
+  ]
+}

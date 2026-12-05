@@ -1,0 +1,18 @@
+{
+  "source": "https://files.rcsb.org/download/3CDI-assembly1.cif.gz",
+  "sha256": "c2223bc2a526bffdf6b85d3148aa46411dc748e42851da360730d54594209cb3",
+  "chain_map": {
+    "A": {
+      "entity": "1",
+      "label_asym_id": "A"
+    },
+    "B": {
+      "entity": "1",
+      "label_asym_id": "A-2"
+    },
+    "C": {
+      "entity": "1",
+      "label_asym_id": "A-3"
+    }
+  }
+}

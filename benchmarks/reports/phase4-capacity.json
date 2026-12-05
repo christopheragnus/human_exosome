@@ -1,0 +1,114 @@
+[
+  {
+    "gpu": "0",
+    "policy": "fp32",
+    "name": "exo9-direct",
+    "residues": 2521,
+    "status": "out_of_memory",
+    "dispatch_seconds": 83.39317115399172,
+    "active_pci": "0000:03:00.0",
+    "resident_by_pci": {
+      "0000:03:00.0": 17695883264,
+      "0000:08:00.0": 195407872
+    },
+    "failed_request_gib": 24.76
+  },
+  {
+    "gpu": "0",
+    "policy": "fp32",
+    "name": "yeast-direct",
+    "residues": 2611,
+    "status": "out_of_memory",
+    "dispatch_seconds": 69.31972019100795,
+    "active_pci": "0000:03:00.0",
+    "resident_by_pci": {
+      "0000:03:00.0": 17696083968,
+      "0000:08:00.0": 195407872
+    },
+    "failed_request_gib": 26.54
+  },
+  {
+    "gpu": "1",
+    "policy": "fp32",
+    "name": "exo9-direct",
+    "residues": 2521,
+    "status": "out_of_memory",
+    "dispatch_seconds": 80.0882002650178,
+    "active_pci": "0000:08:00.0",
+    "resident_by_pci": {
+      "0000:03:00.0": 195432448,
+      "0000:08:00.0": 17695883264
+    },
+    "failed_request_gib": 24.76
+  },
+  {
+    "gpu": "1",
+    "policy": "fp32",
+    "name": "yeast-direct",
+    "residues": 2611,
+    "status": "out_of_memory",
+    "dispatch_seconds": 69.25071296998067,
+    "active_pci": "0000:08:00.0",
+    "resident_by_pci": {
+      "0000:03:00.0": 195432448,
+      "0000:08:00.0": 17696075776
+    },
+    "failed_request_gib": 26.54
+  },
+  {
+    "gpu": "0",
+    "policy": "bf16",
+    "name": "exo9-direct",
+    "residues": 2521,
+    "status": "out_of_memory",
+    "dispatch_seconds": 80.63989781300188,
+    "active_pci": "0000:03:00.0",
+    "resident_by_pci": {
+      "0000:08:00.0": 195407872,
+      "0000:03:00.0": 17665736704
+    },
+    "failed_request_gib": 12.34
+  },
+  {
+    "gpu": "0",
+    "policy": "bf16",
+    "name": "yeast-direct",
+    "residues": 2611,
+    "status": "out_of_memory",
+    "dispatch_seconds": 71.78941907300032,
+    "active_pci": "0000:03:00.0",
+    "resident_by_pci": {
+      "0000:08:00.0": 195407872,
+      "0000:03:00.0": 17674059776
+    },
+    "failed_request_gib": 13.19
+  },
+  {
+    "gpu": "1",
+    "policy": "bf16",
+    "name": "exo9-direct",
+    "residues": 2521,
+    "status": "out_of_memory",
+    "dispatch_seconds": 81.28246436399058,
+    "active_pci": "0000:08:00.0",
+    "resident_by_pci": {
+      "0000:08:00.0": 17665728512,
+      "0000:03:00.0": 195428352
+    },
+    "failed_request_gib": 12.34
+  },
+  {
+    "gpu": "1",
+    "policy": "bf16",
+    "name": "yeast-direct",
+    "residues": 2611,
+    "status": "out_of_memory",
+    "dispatch_seconds": 72.53941154899076,
+    "active_pci": "0000:08:00.0",
+    "resident_by_pci": {
+      "0000:08:00.0": 17674059776,
+      "0000:03:00.0": 195432448
+    },
+    "failed_request_gib": 13.19
+  }
+]

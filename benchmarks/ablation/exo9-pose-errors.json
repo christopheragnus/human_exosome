@@ -1,0 +1,650 @@
+{
+  "CSL4_I_plus_MTR3_F": {
+    "upstream": {
+      "n": 13,
+      "median_angstrom": 14.375087619605006
+    },
+    "all": {
+      "n": 13,
+      "median_angstrom": 13.155389944419847
+    },
+    "high": {
+      "n": 13,
+      "median_angstrom": 14.37738696552851
+    },
+    "weighted": {
+      "n": 13,
+      "median_angstrom": 14.215450017780698
+    }
+  },
+  "MTR3_F_plus_RRP46_D": {
+    "upstream": {
+      "n": 10,
+      "median_angstrom": 67.67270956380429
+    },
+    "all": {
+      "n": 10,
+      "median_angstrom": 72.21699256423216
+    },
+    "high": {
+      "n": 10,
+      "median_angstrom": 67.67288213213706
+    },
+    "weighted": {
+      "n": 10,
+      "median_angstrom": 69.78570407712873
+    }
+  },
+  "RRP40_G_plus_RRP46_D": {
+    "upstream": {
+      "n": 9,
+      "median_angstrom": 3.730006989611188
+    },
+    "all": {
+      "n": 9,
+      "median_angstrom": 4.602990467632644
+    },
+    "high": {
+      "n": 9,
+      "median_angstrom": 3.724252691085569
+    },
+    "weighted": {
+      "n": 9,
+      "median_angstrom": 3.2942371140105293
+    }
+  },
+  "CSL4_I_plus_RRP40_G": {
+    "upstream": {
+      "n": 17,
+      "median_angstrom": 25.270119319586005
+    },
+    "all": {
+      "n": 17,
+      "median_angstrom": 26.33508580180216
+    },
+    "high": {
+      "n": 17,
+      "median_angstrom": 25.223270258834376
+    },
+    "weighted": {
+      "n": 17,
+      "median_angstrom": 25.586472465428926
+    }
+  },
+  "CSL4_I_plus_RRP46_D": {
+    "upstream": {
+      "n": 13,
+      "median_angstrom": 48.83529945998765
+    },
+    "all": {
+      "n": 13,
+      "median_angstrom": 49.634790071037
+    },
+    "high": {
+      "n": 13,
+      "median_angstrom": 48.84085562744976
+    },
+    "weighted": {
+      "n": 13,
+      "median_angstrom": 49.06547359501555
+    }
+  },
+  "MTR3_F_plus_RRP40_G": {
+    "upstream": {
+      "n": 11,
+      "median_angstrom": 64.02818289628887
+    },
+    "all": {
+      "n": 11,
+      "median_angstrom": 59.24341983894175
+    },
+    "high": {
+      "n": 11,
+      "median_angstrom": 64.03256162307098
+    },
+    "weighted": {
+      "n": 11,
+      "median_angstrom": 62.404673137585476
+    }
+  },
+  "RRP40_G_plus_RRP45_A": {
+    "upstream": {
+      "n": 10,
+      "median_angstrom": 8.407104380400666
+    },
+    "all": {
+      "n": 10,
+      "median_angstrom": 33.78436225642727
+    },
+    "high": {
+      "n": 10,
+      "median_angstrom": 8.646321551525418
+    },
+    "weighted": {
+      "n": 10,
+      "median_angstrom": 21.046059039054228
+    }
+  },
+  "CSL4_I_plus_RRP45_A": {
+    "upstream": {
+      "n": 6,
+      "median_angstrom": 73.29600945526427
+    },
+    "all": {
+      "n": 6,
+      "median_angstrom": 77.71721580339056
+    },
+    "high": {
+      "n": 6,
+      "median_angstrom": 73.04188399439394
+    },
+    "weighted": {
+      "n": 6,
+      "median_angstrom": 71.75941805685241
+    }
+  },
+  "CSL4_I_plus_RRP41_B": {
+    "upstream": {
+      "n": 9,
+      "median_angstrom": 60.168831233353885
+    },
+    "all": {
+      "n": 9,
+      "median_angstrom": 58.69569694680106
+    },
+    "high": {
+      "n": 9,
+      "median_angstrom": 60.1697741696356
+    },
+    "weighted": {
+      "n": 9,
+      "median_angstrom": 59.07288191885925
+    }
+  },
+  "CSL4_I_plus_RRP43_C": {
+    "upstream": {
+      "n": 9,
+      "median_angstrom": 46.869307353578314
+    },
+    "all": {
+      "n": 9,
+      "median_angstrom": 39.73077899881863
+    },
+    "high": {
+      "n": 9,
+      "median_angstrom": 46.779615955185974
+    },
+    "weighted": {
+      "n": 9,
+      "median_angstrom": 44.89717139658067
+    }
+  },
+  "RRP41_B_plus_RRP43_C": {
+    "upstream": {
+      "n": 15,
+      "median_angstrom": 56.97908176245416
+    },
+    "all": {
+      "n": 15,
+      "median_angstrom": 57.05205547980574
+    },
+    "high": {
+      "n": 15,
+      "median_angstrom": 56.98499373549119
+    },
+    "weighted": {
+      "n": 15,
+      "median_angstrom": 57.02978351229311
+    }
+  },
+  "RRP43_C_plus_RRP46_D": {
+    "upstream": {
+      "n": 20,
+      "median_angstrom": 1.69845339579031
+    },
+    "all": {
+      "n": 20,
+      "median_angstrom": 3.2333880726303317
+    },
+    "high": {
+      "n": 20,
+      "median_angstrom": 1.7033524855306381
+    },
+    "weighted": {
+      "n": 20,
+      "median_angstrom": 2.147893102285745
+    }
+  },
+  "RRP41_B_plus_RRP46_D": {
+    "upstream": {
+      "n": 7,
+      "median_angstrom": 43.92298115145858
+    },
+    "all": {
+      "n": 7,
+      "median_angstrom": 43.60171175163571
+    },
+    "high": {
+      "n": 7,
+      "median_angstrom": 43.92101979780235
+    },
+    "weighted": {
+      "n": 7,
+      "median_angstrom": 43.8645990733305
+    }
+  },
+  "CSL4_I_plus_RRP42_E": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 79.86813187390742
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 79.49581657802308
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 79.56004999927448
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 79.34480069607379
+    }
+  },
+  "CSL4_I_plus_RRP4_H": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 45.84952510964239
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 46.90252372168076
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 46.70819989010499
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 46.98771109341597
+    }
+  },
+  "MTR3_F_plus_RRP41_B": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 46.36254323199364
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 50.01745623974936
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 46.357211817728526
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 47.91944588323435
+    }
+  },
+  "MTR3_F_plus_RRP42_E": {
+    "upstream": {
+      "n": 15,
+      "median_angstrom": 2.524099765684831
+    },
+    "all": {
+      "n": 15,
+      "median_angstrom": 10.685918243555909
+    },
+    "high": {
+      "n": 15,
+      "median_angstrom": 2.5178525277088366
+    },
+    "weighted": {
+      "n": 15,
+      "median_angstrom": 5.939019920997211
+    }
+  },
+  "MTR3_F_plus_RRP43_C": {
+    "upstream": {
+      "n": 10,
+      "median_angstrom": 2.427718366870205
+    },
+    "all": {
+      "n": 10,
+      "median_angstrom": 2.4550993532873537
+    },
+    "high": {
+      "n": 10,
+      "median_angstrom": 2.427460544374445
+    },
+    "weighted": {
+      "n": 10,
+      "median_angstrom": 2.404469480801507
+    }
+  },
+  "MTR3_F_plus_RRP45_A": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 57.66745261704633
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 74.65717861155548
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 57.669703204451
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 64.6647834598556
+    }
+  },
+  "MTR3_F_plus_RRP4_H": {
+    "upstream": {
+      "n": 10,
+      "median_angstrom": 67.75711592061458
+    },
+    "all": {
+      "n": 10,
+      "median_angstrom": 67.2653159472466
+    },
+    "high": {
+      "n": 10,
+      "median_angstrom": 67.75159551078686
+    },
+    "weighted": {
+      "n": 10,
+      "median_angstrom": 68.131600697634
+    }
+  },
+  "RRP4_H_plus_RRP42_E": {
+    "upstream": {
+      "n": 15,
+      "median_angstrom": 2.3709529541360737
+    },
+    "all": {
+      "n": 15,
+      "median_angstrom": 2.3449165656884103
+    },
+    "high": {
+      "n": 15,
+      "median_angstrom": 2.3709195039357636
+    },
+    "weighted": {
+      "n": 15,
+      "median_angstrom": 2.382507076740167
+    }
+  },
+  "RRP40_G_plus_RRP41_B": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 55.21809649150608
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 58.50579908561749
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 55.20993576353446
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 56.74818727638172
+    }
+  },
+  "RRP40_G_plus_RRP42_E": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 67.3147759718969
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 67.408946928033
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 67.33716605836484
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 68.23454786121584
+    }
+  },
+  "RRP40_G_plus_RRP43_C": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 50.41880554638873
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 50.10444521581745
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 50.44865983911532
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 50.394206568348
+    }
+  },
+  "RRP41_B_plus_RRP42_E": {
+    "upstream": {
+      "n": 15,
+      "median_angstrom": 3.068420298728578
+    },
+    "all": {
+      "n": 15,
+      "median_angstrom": 2.9684041944415083
+    },
+    "high": {
+      "n": 15,
+      "median_angstrom": 3.068490875473554
+    },
+    "weighted": {
+      "n": 15,
+      "median_angstrom": 2.9764884741238267
+    }
+  },
+  "RRP41_B_plus_RRP45_A": {
+    "upstream": {
+      "n": 15,
+      "median_angstrom": 1.7385565774594285
+    },
+    "all": {
+      "n": 15,
+      "median_angstrom": 26.66574269430809
+    },
+    "high": {
+      "n": 15,
+      "median_angstrom": 1.7378397597785296
+    },
+    "weighted": {
+      "n": 15,
+      "median_angstrom": 10.310181723253654
+    }
+  },
+  "RRP42_E_plus_RRP45_A": {
+    "upstream": {
+      "n": 6,
+      "median_angstrom": 65.46540144307943
+    },
+    "all": {
+      "n": 6,
+      "median_angstrom": 66.61029468642856
+    },
+    "high": {
+      "n": 6,
+      "median_angstrom": 65.47205503906142
+    },
+    "weighted": {
+      "n": 6,
+      "median_angstrom": 66.51109213376583
+    }
+  },
+  "RRP45_A_plus_RRP46_D": {
+    "upstream": {
+      "n": 15,
+      "median_angstrom": 1.72137509250295
+    },
+    "all": {
+      "n": 15,
+      "median_angstrom": 25.62273131315778
+    },
+    "high": {
+      "n": 15,
+      "median_angstrom": 1.7232084953741578
+    },
+    "weighted": {
+      "n": 15,
+      "median_angstrom": 11.734131099474745
+    }
+  },
+  "RRP42_E_plus_RRP43_C": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 46.18027135578848
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 46.339641223970425
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 46.17865973414144
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 46.229131468135364
+    }
+  },
+  "RRP42_E_plus_RRP46_D": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 52.06181749363783
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 51.329715359916285
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 52.0617118998002
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 52.58837070606753
+    }
+  },
+  "RRP43_C_plus_RRP45_A": {
+    "upstream": {
+      "n": 9,
+      "median_angstrom": 46.17888293005992
+    },
+    "all": {
+      "n": 9,
+      "median_angstrom": 31.168666582331003
+    },
+    "high": {
+      "n": 9,
+      "median_angstrom": 46.176941365401156
+    },
+    "weighted": {
+      "n": 9,
+      "median_angstrom": 44.981652956790185
+    }
+  },
+  "RRP4_H_plus_RRP40_G": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 62.78646394175427
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 63.259427342945855
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 62.88348346489701
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 61.958938580843444
+    }
+  },
+  "RRP4_H_plus_RRP41_B": {
+    "upstream": {
+      "n": 10,
+      "median_angstrom": 2.705164750889292
+    },
+    "all": {
+      "n": 10,
+      "median_angstrom": 2.909070914944583
+    },
+    "high": {
+      "n": 10,
+      "median_angstrom": 2.703808171348164
+    },
+    "weighted": {
+      "n": 10,
+      "median_angstrom": 2.6675906148012247
+    }
+  },
+  "RRP4_H_plus_RRP43_C": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 56.22015346496199
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 56.21280666100048
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 56.22347166234571
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 56.91376841375203
+    }
+  },
+  "RRP4_H_plus_RRP45_A": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 56.841166924940424
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 65.7254426981074
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 57.07087045844515
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 58.07556063710358
+    }
+  },
+  "RRP4_H_plus_RRP46_D": {
+    "upstream": {
+      "n": 5,
+      "median_angstrom": 57.67004316080956
+    },
+    "all": {
+      "n": 5,
+      "median_angstrom": 59.13309443124908
+    },
+    "high": {
+      "n": 5,
+      "median_angstrom": 57.670143149003
+    },
+    "weighted": {
+      "n": 5,
+      "median_angstrom": 58.223442706662894
+    }
+  }
+}

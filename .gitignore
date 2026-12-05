@@ -128,3 +128,14 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Intel ColabFold environment, model weights and generated predictions
+/.venv-intel/
+/.intel-data/
+/predictions/
+__pycache__/
+/.venv/
+/.tools/
+/runs/
+/data/msa/
+/.pytest_cache/

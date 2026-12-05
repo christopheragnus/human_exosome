@@ -1,0 +1,304 @@
+{
+  "plddt-upstream": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9158081171771718,
+      "mean_dockq_observed": 0.358313595047602,
+      "ca_rmsd_angstrom": 12.447162710613188,
+      "ca_lddt": 0.7616770955546864,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_1.pdb",
+      "tm_score_native": 0.9193335608565899,
+      "mean_dockq_observed": 0.3595185252216873,
+      "ca_rmsd_angstrom": 11.234125366993725,
+      "ca_lddt": 0.7624136357710858,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_2.pdb",
+      "tm_score_native": 0.8114549779655239,
+      "mean_dockq_observed": 0.2899048854715562,
+      "ca_rmsd_angstrom": 14.168708191544365,
+      "ca_lddt": 0.7497262416894798,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_3.pdb",
+      "tm_score_native": 0.9179821502718475,
+      "mean_dockq_observed": 0.36293807129639116,
+      "ca_rmsd_angstrom": 11.644831717828636,
+      "ca_lddt": 0.7623386781384435,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_4.pdb",
+      "tm_score_native": 0.9315940302387156,
+      "mean_dockq_observed": 0.36811962406116533,
+      "ca_rmsd_angstrom": 6.733596204700897,
+      "ca_lddt": 0.7641018120192934,
+      "complete": true
+    }
+  ],
+  "authors_pae-upstream": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.8436382814511615,
+      "mean_dockq_observed": 0.3282370438537598,
+      "ca_rmsd_angstrom": 10.564677578150013,
+      "ca_lddt": 0.7459816190848652,
+      "complete": true
+    }
+  ],
+  "inter_pae-upstream": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9209849927571974,
+      "mean_dockq_observed": 0.3625643136685069,
+      "ca_rmsd_angstrom": 10.185052848340076,
+      "ca_lddt": 0.7617781254073784,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_1.pdb",
+      "tm_score_native": 0.9193650933523544,
+      "mean_dockq_observed": 0.36423845902996677,
+      "ca_rmsd_angstrom": 10.45245569017268,
+      "ca_lddt": 0.7622148350932082,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_2.pdb",
+      "tm_score_native": 0.918190190620109,
+      "mean_dockq_observed": 0.366089829205469,
+      "ca_rmsd_angstrom": 11.668373537591902,
+      "ca_lddt": 0.7621138052405163,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_3.pdb",
+      "tm_score_native": 0.931217606421823,
+      "mean_dockq_observed": 0.37108949209009184,
+      "ca_rmsd_angstrom": 6.798623888292573,
+      "ca_lddt": 0.7638150175987486,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_4.pdb",
+      "tm_score_native": 0.9195557540598512,
+      "mean_dockq_observed": 0.3628881973151208,
+      "ca_rmsd_angstrom": 11.24526935300861,
+      "ca_lddt": 0.7621855038456524,
+      "complete": true
+    }
+  ],
+  "interface_pae-upstream": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.93229926920268,
+      "mean_dockq_observed": 0.3734009124816555,
+      "ca_rmsd_angstrom": 6.748152319218771,
+      "ca_lddt": 0.7646069612827532,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_1.pdb",
+      "tm_score_native": 0.9200067543267815,
+      "mean_dockq_observed": 0.3663167541735685,
+      "ca_rmsd_angstrom": 10.480263180255086,
+      "ca_lddt": 0.7629611523921261,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_2.pdb",
+      "tm_score_native": 0.9231682808240931,
+      "mean_dockq_observed": 0.36724069078120436,
+      "ca_rmsd_angstrom": 10.322314282580102,
+      "ca_lddt": 0.7634337113805241,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_3.pdb",
+      "tm_score_native": 0.9189313645556345,
+      "mean_dockq_observed": 0.36833271336720586,
+      "ca_rmsd_angstrom": 11.639140622024115,
+      "ca_lddt": 0.7628340503193847,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_4.pdb",
+      "tm_score_native": 0.9218076190543545,
+      "mean_dockq_observed": 0.3646705291263964,
+      "ca_rmsd_angstrom": 10.121638560521925,
+      "ca_lddt": 0.7625211836787902,
+      "complete": true
+    }
+  ],
+  "combined-upstream": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9167702083855866,
+      "mean_dockq_observed": 0.3637000317524052,
+      "ca_rmsd_angstrom": 12.434401777462062,
+      "ca_lddt": 0.7622083170381957,
+      "complete": true
+    }
+  ],
+  "pdockq2_inspired-upstream": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9315936237355279,
+      "mean_dockq_observed": 0.3681193196855967,
+      "ca_rmsd_angstrom": 6.73359529265049,
+      "ca_lddt": 0.7641050710467997,
+      "complete": true
+    }
+  ],
+  "plddt-all": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9068526795117964,
+      "mean_dockq_observed": 0.3102995461989572,
+      "ca_rmsd_angstrom": 12.627584610809922,
+      "ca_lddt": 0.7486246903923869,
+      "complete": true
+    }
+  ],
+  "plddt-high": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9158006729964787,
+      "mean_dockq_observed": 0.3582961280611436,
+      "ca_rmsd_angstrom": 12.44550612297199,
+      "ca_lddt": 0.7616086559770565,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_1.pdb",
+      "tm_score_native": 0.9193246519085826,
+      "mean_dockq_observed": 0.35949954980999577,
+      "ca_rmsd_angstrom": 11.233258787740418,
+      "ca_lddt": 0.7623386781384435,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_2.pdb",
+      "tm_score_native": 0.8113245917465223,
+      "mean_dockq_observed": 0.289845151404394,
+      "ca_rmsd_angstrom": 14.170547818921042,
+      "ca_lddt": 0.7496969104419241,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_3.pdb",
+      "tm_score_native": 0.9179701173288953,
+      "mean_dockq_observed": 0.36292020416328,
+      "ca_rmsd_angstrom": 11.644348485663208,
+      "ca_lddt": 0.762280015643332,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_4.pdb",
+      "tm_score_native": 0.9315922066300841,
+      "mean_dockq_observed": 0.3681039225856393,
+      "ca_rmsd_angstrom": 6.731070285418331,
+      "ca_lddt": 0.7640235953591449,
+      "complete": true
+    }
+  ],
+  "plddt-weighted": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9138622964951468,
+      "mean_dockq_observed": 0.33739558012205534,
+      "ca_rmsd_angstrom": 12.450958433832225,
+      "ca_lddt": 0.756309477251988,
+      "complete": true
+    }
+  ],
+  "plddt-upstream-pairs": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9115305454126078,
+      "mean_dockq_observed": 0.3367627120677928,
+      "ca_rmsd_angstrom": 12.627629601183033,
+      "ca_lddt": 0.7548396558466954,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_1.pdb",
+      "tm_score_native": 0.8031911852062371,
+      "mean_dockq_observed": 0.2686959130165812,
+      "ca_rmsd_angstrom": 14.414659893304087,
+      "ca_lddt": 0.7438632512058403,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_2.pdb",
+      "tm_score_native": 0.9139235159440707,
+      "mean_dockq_observed": 0.3396971381812335,
+      "ca_rmsd_angstrom": 11.662358186905522,
+      "ca_lddt": 0.7554914613479338,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_3.pdb",
+      "tm_score_native": 0.7937399050408869,
+      "mean_dockq_observed": 0.25036339339617564,
+      "ca_rmsd_angstrom": 11.556217635729109,
+      "ca_lddt": 0.7331084604354061,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_4.pdb",
+      "tm_score_native": 0.9185813071638659,
+      "mean_dockq_observed": 0.3409118017875241,
+      "ca_rmsd_angstrom": 9.096266318140005,
+      "ca_lddt": 0.7559998696388999,
+      "complete": true
+    }
+  ],
+  "iptm-upstream-pairs": [
+    {
+      "file": "output_clustered_0.pdb",
+      "tm_score_native": 0.9139233319411109,
+      "mean_dockq_observed": 0.33969673434187053,
+      "ca_rmsd_angstrom": 11.662357970991202,
+      "ca_lddt": 0.7554979794029462,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_1.pdb",
+      "tm_score_native": 0.9185812978310339,
+      "mean_dockq_observed": 0.34091184475195635,
+      "ca_rmsd_angstrom": 9.096273788636235,
+      "ca_lddt": 0.7559998696388999,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_2.pdb",
+      "tm_score_native": 0.9277887671605426,
+      "mean_dockq_observed": 0.34642785858913044,
+      "ca_rmsd_angstrom": 6.7816709894284894,
+      "ca_lddt": 0.7573458479989571,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_3.pdb",
+      "tm_score_native": 0.916729015681333,
+      "mean_dockq_observed": 0.3374734633288329,
+      "ca_rmsd_angstrom": 10.365858314517844,
+      "ca_lddt": 0.7551622995698084,
+      "complete": true
+    },
+    {
+      "file": "output_clustered_4.pdb",
+      "tm_score_native": 0.9115301792323839,
+      "mean_dockq_observed": 0.336762213937958,
+      "ca_rmsd_angstrom": 12.62765174312149,
+      "ca_lddt": 0.7548657280667449,
+      "complete": true
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "RRP45": {
+    "name": "RRP45",
+    "accession": "4IFD_1",
+    "gene": "RRP45",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "A"
+    ],
+    "start_res": 1,
+    "sequence": "AKDIEISASESKFILEALRQNYRLDGRSFDQFRDVEITFGKEFGDVSVKMGNTKVHCRISCQIAQPYEDRPFEGLFVISTEISPMAGSQFENGNITGEDEVLCSRIIEKSVRRSGALDVEGLCIVAGSKCWAVRADVHFLDCDGGFIDASCIAVMAGLMHFKKPDITVHGEQIIVHPVNEREPVPLGILHIPICVTFSFFNPQDTEENIKGETNSEISIIDATLKEELLRDGVLTVTLNKNREVVQVSKAGGLPMDALTLMKCCHEAYSIIEKITDQILQLLKEDSEKRNKYAAMLTSENAREI",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "6ee66f9aa45184eeeb55f5e450be16f2b0b9aa27702c2c3aef19c67da8e838a5"
+  },
+  "SKI6": {
+    "name": "SKI6",
+    "accession": "4IFD_2",
+    "gene": "SKI6",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "B"
+    ],
+    "start_res": 1,
+    "sequence": "GHMSRLEIYSPEGLRLDGRRWNELRRFESSINTHPHAADGSSYMEQGNNKIITLVKGPKEPRLKSQMDTSKALLNVSVNITKFSKFERSKSSHKNERRVLEIQTSLVRMFEKNVMLNIYPRTVIDIEIHVLEQDGGIMGSLINGITLALIDAGISMFDYISGISVGLYDTTPLLDTNSLEENAMSTVTLGVVGKSEKLSLLLVEDKIPLDRLENVLAIGIAGAHRVRDLMDEELRKHAQKRVSNASAR",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "e70ab6034bdef9fed1d62eb2ec9f9e8fab49ea95f7f077e57fa1adab943194a9"
+  },
+  "RRP43": {
+    "name": "RRP43",
+    "accession": "4IFD_3",
+    "gene": "RRP43",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "C"
+    ],
+    "start_res": 1,
+    "sequence": "AESTTLETIEIHPITFPPEVLARISPELSLQRHLSLGIRPCLRKYEEFRDVAIENNTLSRYADAGNIDTKNNILGSNVLKSGKTIVITSITGGIIEETSASIKDLDDFGEEELFEVTKEEDIIANYASVYPVVEVERGRVGACTDEEMTISQKLHDSILHSRILPKKALKVKAGVRSANEDGTFSVLYPDELEDDTLNETNLKMKRKWSYVLYAKIVVLSRTGPVFDLCWNSLMYALQSVKLPRAFIDERASDLRMTIRTRGRSATIRETYEIICDQTKSVPLMINAKNIAFASNYGIVELDPECQLQNSDNSEEEEVDIDMDKLNTVLIADLDTEAEETSIHSTISILAAPSGNYKQLTLMGGGAKITPEMIKRSLLLSRVRADDLSTRFNI",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "88a86d03542cf60df478beedf6d9adbb2681dbcf819a1b756dd1999893a518c9"
+  },
+  "RRP46": {
+    "name": "RRP46",
+    "accession": "4IFD_4",
+    "gene": "RRP46",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "D"
+    ],
+    "start_res": 1,
+    "sequence": "GHGNNKEPNTKNRLDSAEKKKKMSVQAEIGILDHVDGSSEFVSQDTKVICSVTGPIEPKARQELPTQLALEIIVRPAKGVATTREKVLEDKLRAVLTPLITRHCYPRQLCQITCQILESGEDEAEFSLRELSCCINAAFLALVDAGIALNSMCASIPIAIIKDTSDIIVDPTAEQLKISLSVHTLALEFVNGGKVVKNVLLLDSNGDFNEDQLFSLLELGEQKCQELVTNIRRIIQDNISPRLVV",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "d95d7a24b040fbad656b9daf1d504fd84513efcad333d09900aa9847431dd544"
+  },
+  "RRP42": {
+    "name": "RRP42",
+    "accession": "4IFD_5",
+    "gene": "RRP42",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "E"
+    ],
+    "start_res": 1,
+    "sequence": "GHMSLSVAEKSYLYDSLASTPSIRPDGRLPHQFRPIEIFTDFLPSSNGSSRIIASDGSECIVSIKSKVVDHHVENELLQVDVDIAGQRDDALVVETITSLLNKVLKSGSGVDSSKLQLTKKYSFKIFVDVLVISSHSHPISLISFAIYSALNSTYLPKLISAFDDLEVEELPTFHDYDMVKLDINPPLVFILAVVGNNMLLDPAANESEVANNGLIISWSNGKITSPIRSVALNDSNVKSFKPHLLKQGLAMVEKYAPDVVRSLENL",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "a3a98220f7417e27c1c02d35c80c59bd5e269d57db2100c96c356d499ee1806d"
+  },
+  "MTR3": {
+    "name": "MTR3",
+    "accession": "4IFD_6",
+    "gene": "MTR3",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "F"
+    ],
+    "start_res": 1,
+    "sequence": "MNVQDRRRLLGPAAAKPMAFSNTTTHVPEKKSTDLTPKGNESEQELSLHTGFIENCNGSALVEARSLGHQTSLISAVYGPRSIRGSFTSQGTISIQLKNGLLEKYNTNELKEVSSFLMGIFNSVVNLSRYPKSGIDIFVYLTYDKDLTNNPQDDDSQSKMTSSQISSLIPHCITSITLALADAGIELVDMAGAGEANGTVVSFIKNGEEIVGFWKDDGDDEDLLECLDRCKEQYNRYRDLMISCLMNQET",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "242e3e6e5e7792f3f3387696bc57c6ecff4ba2de32407cb29e413faa2df76e05"
+  },
+  "RRP40": {
+    "name": "RRP40",
+    "accession": "4IFD_7",
+    "gene": "RRP40",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "G"
+    ],
+    "start_res": 1,
+    "sequence": "GHMSTFIFPGDSFPVDPTTPVKLGPGIYCDPNTQEIRPVNTGVLHVSAKGKSGVQTAYIDYSSKRYIPSVNDFVIGVIIGTFSDSYKVSLQNFSSSVSLSYMAFPNASKKNRPTLQVGDLVYARVCTAEKELEAEIECFDSTTGRDAGFGILEDGMIIDVNLNFARQLLFNNDFPLLKVLAAHTKFEVAIGLNGKIWVKCEELSNTLACYRTIMECCQKNDTAAFKDIAKRQFKEILTVKEE",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "965ad22b9719d7444653cc564cef25f9614502b1917b7f47e531ed71d583c8b8"
+  },
+  "RRP4": {
+    "name": "RRP4",
+    "accession": "4IFD_8",
+    "gene": "RRP4",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "H"
+    ],
+    "start_res": 1,
+    "sequence": "RSMSEVITITKRNGAFQNSSNLSYNNTGISDDENDEEDIYMHDVNSASKSESDSQIVTPGELVTDDPIWMRGHGTYFLDNMTYSSVAGTVSRVNRLLSVIPLKGRYAPETGDHVVGRIAEVGNKRWKVDIGGKQHAVLMLGSVNLPGGILRRKSESDELQMRSFLKEGDLLNAEVQSLFQDGSASLHTRSLKYGKLRNGMFCQVPSSLIVRAKNHTHNLPGNITVVLGVNGYIWLRKTSQMDLARDTPSANNSSSIKSTGPTGAVSLNPSITRLEEESSWQIYSDENDPSISNNIRQAICRYANVIKALAFCEIGITQQRIVSAYEASMVYSNVGELIEKNVMESIGSDILTAEKMRGNGN",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "2c51c576023e7cc2b04560d2ae808cf3e8fc274afc6b5a2c1805e7ac504bc85f"
+  },
+  "CSL4": {
+    "name": "CSL4",
+    "accession": "4IFD_9",
+    "gene": "CSL4",
+    "isoform": "deposited construct",
+    "sequence_version": "assembly1",
+    "chain_names": [
+      "I"
+    ],
+    "start_res": 1,
+    "sequence": "MKHHHHHHPMACNFQFPEIAYPGKLICPQYGTENKDGEDIIFNYVPGPGTKLIQYEHNGRTLEAITATLVGTVRCEEEKKTDQEEEREGTDQSTEEEKSVDASPNDVTRRTVKNILVSVLPGTEKGRKTNKYANNDFANNLPKEGDIVLTRVTRLSLQRANVEILAVEDKPSPIDSGIGSNGSGIVAAGGGSGAATFSVSQASSDLGETFRGIIRSQDVRSTDRDRVKVIECFKPGDIVRAQVLSLGDGTNYYLTTARNDLGVVFARAANGAGGLMYATDWQMMTSPVTGATEKRKCAKPF",
+    "release": "4IFD",
+    "retrieved": "2026-12-01",
+    "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+    "sha256": "028840a0908480a1a42cf76fd0c562a7ba8003cdb7fbdbd43ef91b6dc68c435a"
+  }
+}

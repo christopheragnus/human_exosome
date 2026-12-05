@@ -1,0 +1,326 @@
+{
+  "plddt-upstream": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "statistics": {
+      "tm_score_native": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "mean_dockq_observed": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_rmsd_angstrom": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_lddt": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      }
+    }
+  },
+  "authors_pae-upstream": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "statistics": {
+      "tm_score_native": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "mean_dockq_observed": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_rmsd_angstrom": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_lddt": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      }
+    }
+  },
+  "inter_pae-upstream": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "statistics": {
+      "tm_score_native": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "mean_dockq_observed": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_rmsd_angstrom": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_lddt": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      }
+    }
+  },
+  "plddt-weighted": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "statistics": {
+      "tm_score_native": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "mean_dockq_observed": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_rmsd_angstrom": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "ca_lddt": {
+        "attempted_seeds": 3,
+        "assembled_seeds": 0,
+        "top_rank_by_seed": {
+          "n": 0
+        },
+        "ranks_within_seed": [
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": 0
+          }
+        ]
+      }
+    }
+  }
+}

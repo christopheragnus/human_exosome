@@ -1,0 +1,1048 @@
+{
+  "baseline_parent_revision": "09668ffaf3b61be0ca30cbe9ae70622fb5bc5d7e",
+  "provenance_note": "This fresh baseline ran from the implementation working tree before its first commit. Sensor metadata was extended during the batch. Driver versions below were read separately on the same host.",
+  "kernel": "7.0.0-38-generic",
+  "driver_packages": [
+    "intel-opencl-icd\t26.35.39758.17-1~24.04~ppa1",
+    "libze-intel-gpu1\t26.35.39758.17-1~24.04~ppa1",
+    "libze1:amd64\t1.32.0-1~24.04~ppa1"
+  ],
+  "devices": [
+    "0000:03:00.0",
+    "0000:08:00.0"
+  ],
+  "batch": {
+    "batch_seconds": 2148.5725116319954,
+    "assembly_seconds": 27.117544926994015,
+    "jobs": 47,
+    "dispatch_to_last_validation_seconds": 2148.5367126464844,
+    "top_tm": 0.9148725359215788,
+    "top_dockq": 0.4652056157742143,
+    "complete": true,
+    "cumulative_compile_seconds": 585.124725818634
+  },
+  "compared_with_phase3": {
+    "passed": false,
+    "reference_tm": 0.914625095120983,
+    "reference_mean_dockq": 0.4655395950325529,
+    "per_job": {
+      "CSL4_MTR3": {
+        "passed": true,
+        "mean_plddt_delta": 0.0011777301927224926,
+        "pae_mae": 0.018143877041024537,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -6.71927159993091e-05,
+        "dockq_loss": -4.5582725370085786e-05
+      },
+      "CSL4_RRP4": {
+        "passed": true,
+        "mean_plddt_delta": 0.03024590163934704,
+        "pae_mae": 0.0835669594866971,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.001590230624148703,
+        "dockq_loss": 0.00030706944264637277
+      },
+      "CSL4_RRP40": {
+        "passed": true,
+        "mean_plddt_delta": 0.9517021276595656,
+        "pae_mae": 0.27974812132186505,
+        "ptm_delta": 0.010000000000000009,
+        "iptm_delta": 0.01999999999999999,
+        "tm_loss": 0.00239504814476299,
+        "dockq_loss": -0.001953908049162706
+      },
+      "CSL4_RRP41": {
+        "passed": true,
+        "mean_plddt_delta": 0.028818181818166977,
+        "pae_mae": 0.017043904958677684,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 1.92680583966931e-05
+      },
+      "CSL4_RRP42": {
+        "passed": false,
+        "mean_plddt_delta": 1.1022633744856023,
+        "pae_mae": 0.6404468322918256,
+        "ptm_delta": 0.010000000000000009,
+        "iptm_delta": 0.03,
+        "tm_loss": -0.00043708442744216924
+      },
+      "CSL4_RRP43": {
+        "passed": true,
+        "mean_plddt_delta": 0.9713163481953302,
+        "pae_mae": 0.16618893712163219,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -0.002044264905797011,
+        "dockq_loss": -0.001460040717739721
+      },
+      "CSL4_RRP45": {
+        "passed": true,
+        "mean_plddt_delta": 0.2797791798107099,
+        "pae_mae": 0.372467334733155,
+        "ptm_delta": 0.010000000000000009,
+        "iptm_delta": 0.010000000000000009,
+        "tm_loss": 0.0007376629014349545
+      },
+      "CSL4_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.1551162790697589,
+        "pae_mae": 0.12593320713899403,
+        "ptm_delta": 0.010000000000000009,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.00020161398225837512,
+        "dockq_loss": 0.0003260287416684011
+      },
+      "MTR3_RRP4": {
+        "passed": true,
+        "mean_plddt_delta": 0.02203539823008782,
+        "pae_mae": 0.014447991228757145,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.00013287857810140302,
+        "dockq_loss": 2.8615232172561622e-05
+      },
+      "MTR3_RRP40": {
+        "passed": false,
+        "mean_plddt_delta": 1.2100548446069581,
+        "pae_mae": 0.8216946682753525,
+        "ptm_delta": 0.020000000000000018,
+        "iptm_delta": 0.07,
+        "tm_loss": 0.0005336073280807763
+      },
+      "MTR3_RRP41": {
+        "passed": true,
+        "mean_plddt_delta": 0.00392649903290021,
+        "pae_mae": 0.001662919162404738,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -8.892128862125759e-06
+      },
+      "MTR3_RRP42": {
+        "passed": true,
+        "mean_plddt_delta": 0.0015097690941558994,
+        "pae_mae": 0.0004061595928939426,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -3.4642493443870492e-06,
+        "dockq_loss": 9.050332682725148e-06
+      },
+      "MTR3_RRP43": {
+        "passed": true,
+        "mean_plddt_delta": 0.014470802919703374,
+        "pae_mae": 0.0083310245617774,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -2.6016110913351653e-06,
+        "dockq_loss": 8.237989042592098e-06
+      },
+      "MTR3_RRP45": {
+        "passed": true,
+        "mean_plddt_delta": 0.0008298171589302683,
+        "pae_mae": 0.006625857283871491,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 5.407699732451476e-07
+      },
+      "MTR3_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.03449704142013843,
+        "pae_mae": 0.02147866749141214,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -1.817161245809551e-05
+      },
+      "RRP40_RRP41": {
+        "passed": true,
+        "mean_plddt_delta": 0.19611538461539624,
+        "pae_mae": 0.19684711538461536,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.0004536242121874756
+      },
+      "RRP40_RRP42": {
+        "passed": false,
+        "mean_plddt_delta": 1.059169611307425,
+        "pae_mae": 0.8173450473847845,
+        "ptm_delta": 0.010000000000000009,
+        "iptm_delta": 0.04999999999999999,
+        "tm_loss": -0.0005989260307827093
+      },
+      "RRP40_RRP43": {
+        "passed": false,
+        "mean_plddt_delta": 0.4974410163339513,
+        "pae_mae": 2.211437412920247,
+        "ptm_delta": 0.05999999999999994,
+        "iptm_delta": 0.14,
+        "tm_loss": 0.0035458880138019566
+      },
+      "RRP40_RRP45": {
+        "passed": false,
+        "mean_plddt_delta": 0.2421148459383886,
+        "pae_mae": 0.8624168490925783,
+        "ptm_delta": 0.020000000000000018,
+        "iptm_delta": 0.010000000000000009,
+        "tm_loss": 0.03553848689620542,
+        "dockq_loss": 0.057585579141109344
+      },
+      "RRP40_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.6087647058823507,
+        "pae_mae": 0.2155003460207612,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -0.004953521911611913,
+        "dockq_loss": -0.007049672117879546
+      },
+      "RRP41_RRP42": {
+        "passed": true,
+        "mean_plddt_delta": 0.009309701492540512,
+        "pae_mae": 0.005700740699487635,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 1.1787575823762886e-05,
+        "dockq_loss": -2.8434839766555697e-05
+      },
+      "RRP41_RRP43": {
+        "passed": true,
+        "mean_plddt_delta": 0.012917466410740985,
+        "pae_mae": 0.01093898858315435,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 1.3902982285429744e-05
+      },
+      "RRP41_RRP45": {
+        "passed": true,
+        "mean_plddt_delta": 0.009488304093551392,
+        "pae_mae": 0.011739295851715058,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 1.8134834747329798e-05,
+        "dockq_loss": 0.0002262369636270023
+      },
+      "RRP41_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.0014374999999802185,
+        "pae_mae": 0.0006800781249999999,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 5.235670846870377e-06
+      },
+      "RRP42_RRP43": {
+        "passed": true,
+        "mean_plddt_delta": 0.0,
+        "pae_mae": 0.0,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.0
+      },
+      "RRP42_RRP45": {
+        "passed": true,
+        "mean_plddt_delta": 0.22417808219178426,
+        "pae_mae": 0.14359834865828486,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -7.114765971205639e-05
+      },
+      "RRP42_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.021083650190135472,
+        "pae_mae": 0.050491947259610516,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.002428199956087229
+      },
+      "RRP43_RRP45": {
+        "passed": true,
+        "mean_plddt_delta": 0.005342657342652046,
+        "pae_mae": 0.006128886498117268,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -2.5006775151714677e-06,
+        "dockq_loss": -1.4352346772014343e-06
+      },
+      "RRP43_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.0006653620352352618,
+        "pae_mae": 0.001813680247854442,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -1.0736905405206443e-05,
+        "dockq_loss": -7.650501224010231e-05
+      },
+      "RRP45_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.021335311572684645,
+        "pae_mae": 0.011873618681154193,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.010000000000000009,
+        "tm_loss": 3.2641144570688674e-05,
+        "dockq_loss": -8.300327838350885e-05
+      },
+      "RRP4_RRP40": {
+        "passed": true,
+        "mean_plddt_delta": 0.2524823943661971,
+        "pae_mae": 0.4032143919857171,
+        "ptm_delta": 0.010000000000000009,
+        "iptm_delta": 0.010000000000000009,
+        "tm_loss": 0.006125691242012954
+      },
+      "RRP4_RRP41": {
+        "passed": true,
+        "mean_plddt_delta": 0.011802973977694364,
+        "pae_mae": 0.0408674562264203,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 9.921603511209298e-06,
+        "dockq_loss": -0.00010191968098327564
+      },
+      "RRP4_RRP42": {
+        "passed": true,
+        "mean_plddt_delta": 0.0007020547945444378,
+        "pae_mae": 0.012092412976168138,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -2.893284479199565e-05,
+        "dockq_loss": -6.750308738967536e-05
+      },
+      "RRP4_RRP43": {
+        "passed": false,
+        "mean_plddt_delta": 1.1423374340949124,
+        "pae_mae": 0.827693669095413,
+        "ptm_delta": 0.010000000000000009,
+        "iptm_delta": 0.01999999999999999,
+        "tm_loss": -0.003330471492231979
+      },
+      "RRP4_RRP45": {
+        "passed": true,
+        "mean_plddt_delta": 0.0,
+        "pae_mae": 0.0,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.0
+      },
+      "RRP4_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.0886931818181722,
+        "pae_mae": 0.11634458935950415,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -7.964900727353008e-06
+      },
+      "CSL4_MTR3_RRP40": {
+        "passed": false,
+        "mean_plddt_delta": 6.782843665768201,
+        "pae_mae": 0.8255433337450323,
+        "ptm_delta": 0.03999999999999998,
+        "iptm_delta": 0.010000000000000009,
+        "tm_loss": 0.03395295542565374,
+        "dockq_loss": 0.06562251386661197
+      },
+      "CSL4_MTR3_RRP40_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.0024974411463745128,
+        "pae_mae": 0.03433500710821776,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -0.0006752661697052575,
+        "dockq_loss": -0.002275843667162103
+      },
+      "CSL4_RRP40_RRP45": {
+        "passed": false,
+        "mean_plddt_delta": 4.285577557755772,
+        "pae_mae": 1.5026562513237025,
+        "ptm_delta": 0.030000000000000027,
+        "iptm_delta": 0.06,
+        "tm_loss": -0.0015181776509084477,
+        "dockq_loss": 0.011084437968750971
+      },
+      "CSL4_RRP41_RRP43_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.0,
+        "pae_mae": 0.0,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.0,
+        "dockq_loss": 3.69665623667359e-08
+      },
+      "MTR3_RRP42_RRP43": {
+        "passed": true,
+        "mean_plddt_delta": 0.0072228843861807945,
+        "pae_mae": 0.0036837088252801107,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -1.3482582566060053e-05,
+        "dockq_loss": 0.0015758869585493773
+      },
+      "MTR3_RRP4_RRP42": {
+        "passed": true,
+        "mean_plddt_delta": 0.0022546728972088204,
+        "pae_mae": 0.006038341230675171,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -5.981025944479246e-05,
+        "dockq_loss": 0.0009350730162163146
+      },
+      "RRP41_RRP42_RRP45": {
+        "passed": true,
+        "mean_plddt_delta": 0.0,
+        "pae_mae": 0.0,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.0,
+        "dockq_loss": 0.0
+      },
+      "RRP41_RRP43_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.0,
+        "pae_mae": 0.0,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 0.0,
+        "dockq_loss": 0.0
+      },
+      "RRP41_RRP45_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.005527747551681728,
+        "pae_mae": 0.0030008489617683017,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 1.5082476529260092e-05,
+        "dockq_loss": -0.00013429621281402238
+      },
+      "RRP43_RRP45_RRP46": {
+        "passed": true,
+        "mean_plddt_delta": 0.006200000000006867,
+        "pae_mae": 0.0037537396121883676,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": 1.4419731904080635e-06,
+        "dockq_loss": 0.0009380379100172309
+      },
+      "RRP4_RRP41_RRP42": {
+        "passed": true,
+        "mean_plddt_delta": 0.0009288299155372215,
+        "pae_mae": 0.002349292315214022,
+        "ptm_delta": 0.0,
+        "iptm_delta": 0.0,
+        "tm_loss": -1.527557755454101e-05,
+        "dockq_loss": 1.1355502388510352e-05
+      }
+    }
+  },
+  "jobs": [
+    {
+      "name": "CSL4_MTR3_RRP40",
+      "gpu": "0",
+      "length": 742,
+      "status": "completed",
+      "elapsed": 110.5564056589792,
+      "compile_seconds": 12.135828018188477,
+      "peak_vram_bytes": 9339793408,
+      "rss": 2597568512,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_MTR3_RRP40_RRP46",
+      "gpu": "1",
+      "length": 977,
+      "status": "completed",
+      "elapsed": 236.0264252880006,
+      "compile_seconds": 13.371981143951416,
+      "peak_vram_bytes": 9480724480,
+      "rss": 4355248128,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP40_RRP45",
+      "gpu": "0",
+      "length": 909,
+      "status": "completed",
+      "elapsed": 190.09553611901356,
+      "compile_seconds": 12.647969722747803,
+      "peak_vram_bytes": 9450442752,
+      "rss": 3663835136,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP41_RRP43_RRP46",
+      "gpu": "1",
+      "length": 951,
+      "status": "completed",
+      "elapsed": 225.92869521898683,
+      "compile_seconds": 13.601230144500732,
+      "peak_vram_bytes": 9469804544,
+      "rss": 4207935488,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "MTR3_RRP42_RRP43",
+      "gpu": "0",
+      "length": 839,
+      "status": "completed",
+      "elapsed": 128.85956869099755,
+      "compile_seconds": 13.337742328643799,
+      "peak_vram_bytes": 9396477952,
+      "rss": 3584344064,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "MTR3_RRP4_RRP42",
+      "gpu": "0",
+      "length": 856,
+      "status": "completed",
+      "elapsed": 160.24054648599122,
+      "compile_seconds": 10.116446018218994,
+      "peak_vram_bytes": 9315598336,
+      "rss": 3527340032,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP41_RRP42_RRP45",
+      "gpu": "1",
+      "length": 975,
+      "status": "completed",
+      "elapsed": 236.81173012699583,
+      "compile_seconds": 13.88796615600586,
+      "peak_vram_bytes": 9485131776,
+      "rss": 4309958656,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP41_RRP43_RRP46",
+      "gpu": "0",
+      "length": 756,
+      "status": "completed",
+      "elapsed": 97.47620164099499,
+      "compile_seconds": 10.588387966156006,
+      "peak_vram_bytes": 9259991040,
+      "rss": 2856759296,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "RRP41_RRP45_RRP46",
+      "gpu": "0",
+      "length": 919,
+      "status": "completed",
+      "elapsed": 206.67886184999952,
+      "compile_seconds": 12.871573448181152,
+      "peak_vram_bytes": 9458049024,
+      "rss": 3590606848,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP43_RRP45_RRP46",
+      "gpu": "1",
+      "length": 950,
+      "status": "completed",
+      "elapsed": 220.1722063519992,
+      "compile_seconds": 12.712337493896484,
+      "peak_vram_bytes": 9468043264,
+      "rss": 4258656256,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP4_RRP41_RRP42",
+      "gpu": "0",
+      "length": 829,
+      "status": "completed",
+      "elapsed": 125.03792946500471,
+      "compile_seconds": 12.91798210144043,
+      "peak_vram_bytes": 9394663424,
+      "rss": 3529760768,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "CSL4_MTR3",
+      "gpu": "0",
+      "length": 467,
+      "status": "completed",
+      "elapsed": 44.33867044199724,
+      "compile_seconds": 14.88473892211914,
+      "peak_vram_bytes": 4908113920,
+      "rss": 1819193344,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP4",
+      "gpu": "1",
+      "length": 488,
+      "status": "completed",
+      "elapsed": 43.489803975011455,
+      "compile_seconds": 11.519395351409912,
+      "peak_vram_bytes": 4841132032,
+      "rss": 1768501248,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP40",
+      "gpu": "1",
+      "length": 470,
+      "status": "completed",
+      "elapsed": 42.79864759198972,
+      "compile_seconds": 13.929468154907227,
+      "peak_vram_bytes": 4905824256,
+      "rss": 1794002944,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP41",
+      "gpu": "0",
+      "length": 440,
+      "status": "completed",
+      "elapsed": 36.580314844992245,
+      "compile_seconds": 11.484954357147217,
+      "peak_vram_bytes": 4836864000,
+      "rss": 1629696000,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP42",
+      "gpu": "0",
+      "length": 486,
+      "status": "completed",
+      "elapsed": 44.47885374899488,
+      "compile_seconds": 13.630280017852783,
+      "peak_vram_bytes": 4907261952,
+      "rss": 1822081024,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP43",
+      "gpu": "1",
+      "length": 471,
+      "status": "completed",
+      "elapsed": 44.53177444598987,
+      "compile_seconds": 13.70590591430664,
+      "peak_vram_bytes": 4906201088,
+      "rss": 1883594752,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP45",
+      "gpu": "0",
+      "length": 634,
+      "status": "completed",
+      "elapsed": 76.2625743340177,
+      "compile_seconds": 13.602176666259766,
+      "peak_vram_bytes": 4964380672,
+      "rss": 2334982144,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "CSL4_RRP46",
+      "gpu": "1",
+      "length": 430,
+      "status": "completed",
+      "elapsed": 37.25551148399245,
+      "compile_seconds": 13.147119522094727,
+      "peak_vram_bytes": 4902404096,
+      "rss": 1688035328,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "MTR3_RRP4",
+      "gpu": "1",
+      "length": 565,
+      "status": "completed",
+      "elapsed": 60.538431243010564,
+      "compile_seconds": 12.5483078956604,
+      "peak_vram_bytes": 4936851456,
+      "rss": 2104299520,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "MTR3_RRP40",
+      "gpu": "0",
+      "length": 547,
+      "status": "completed",
+      "elapsed": 58.294347309012664,
+      "compile_seconds": 12.849682807922363,
+      "peak_vram_bytes": 4930408448,
+      "rss": 2067652608,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "MTR3_RRP41",
+      "gpu": "1",
+      "length": 517,
+      "status": "completed",
+      "elapsed": 49.04207189599401,
+      "compile_seconds": 12.49979543685913,
+      "peak_vram_bytes": 4909305856,
+      "rss": 1957457920,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "MTR3_RRP42",
+      "gpu": "0",
+      "length": 563,
+      "status": "completed",
+      "elapsed": 67.08063965599285,
+      "compile_seconds": 13.00583028793335,
+      "peak_vram_bytes": 4937879552,
+      "rss": 2135224320,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "MTR3_RRP43",
+      "gpu": "1",
+      "length": 548,
+      "status": "completed",
+      "elapsed": 59.07461779701407,
+      "compile_seconds": 10.33817434310913,
+      "peak_vram_bytes": 4840267776,
+      "rss": 2049028096,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "MTR3_RRP45",
+      "gpu": "0",
+      "length": 711,
+      "status": "completed",
+      "elapsed": 109.56828762902296,
+      "compile_seconds": 12.759066581726074,
+      "peak_vram_bytes": 9327624192,
+      "rss": 2621882368,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "MTR3_RRP46",
+      "gpu": "1",
+      "length": 507,
+      "status": "completed",
+      "elapsed": 55.019345909007825,
+      "compile_seconds": 13.430614471435547,
+      "peak_vram_bytes": 4910485504,
+      "rss": 1870528512,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP40_RRP41",
+      "gpu": "1",
+      "length": 520,
+      "status": "completed",
+      "elapsed": 45.78357287499239,
+      "compile_seconds": 9.921985626220703,
+      "peak_vram_bytes": 4838244352,
+      "rss": 1865744384,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP40_RRP42",
+      "gpu": "0",
+      "length": 566,
+      "status": "completed",
+      "elapsed": 59.55005799600622,
+      "compile_seconds": 12.420521259307861,
+      "peak_vram_bytes": 4928770048,
+      "rss": 1824251904,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP40_RRP43",
+      "gpu": "1",
+      "length": 551,
+      "status": "completed",
+      "elapsed": 58.96211383098853,
+      "compile_seconds": 13.49125623703003,
+      "peak_vram_bytes": 4927164416,
+      "rss": 1955819520,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP40_RRP45",
+      "gpu": "0",
+      "length": 714,
+      "status": "completed",
+      "elapsed": 102.94670562801184,
+      "compile_seconds": 13.613829135894775,
+      "peak_vram_bytes": 9319936000,
+      "rss": 2659475456,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP40_RRP46",
+      "gpu": "1",
+      "length": 510,
+      "status": "completed",
+      "elapsed": 48.57255244298722,
+      "compile_seconds": 14.309031009674072,
+      "peak_vram_bytes": 4908822528,
+      "rss": 1898422272,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP41_RRP42",
+      "gpu": "1",
+      "length": 536,
+      "status": "completed",
+      "elapsed": 47.22072067199042,
+      "compile_seconds": 9.763202667236328,
+      "peak_vram_bytes": 4837650432,
+      "rss": 1821016064,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "RRP41_RRP43",
+      "gpu": "1",
+      "length": 521,
+      "status": "completed",
+      "elapsed": 58.95380608100095,
+      "compile_seconds": 13.563643455505371,
+      "peak_vram_bytes": 4907921408,
+      "rss": 1980309504,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP41_RRP45",
+      "gpu": "0",
+      "length": 684,
+      "status": "completed",
+      "elapsed": 95.71363002297585,
+      "compile_seconds": 10.121187210083008,
+      "peak_vram_bytes": 4920397824,
+      "rss": 2473373696,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP41_RRP46",
+      "gpu": "1",
+      "length": 480,
+      "status": "completed",
+      "elapsed": 39.9031929000048,
+      "compile_seconds": 10.622870922088623,
+      "peak_vram_bytes": 4838645760,
+      "rss": 1787031552,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "RRP42_RRP43",
+      "gpu": "1",
+      "length": 567,
+      "status": "completed",
+      "elapsed": 69.08975472699967,
+      "compile_seconds": 13.00960922241211,
+      "peak_vram_bytes": 4941565952,
+      "rss": 2124070912,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP42_RRP45",
+      "gpu": "0",
+      "length": 730,
+      "status": "completed",
+      "elapsed": 114.55383258900838,
+      "compile_seconds": 12.914602756500244,
+      "peak_vram_bytes": 9336053760,
+      "rss": 2989948928,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP42_RRP46",
+      "gpu": "1",
+      "length": 526,
+      "status": "completed",
+      "elapsed": 56.3947576880164,
+      "compile_seconds": 12.07804536819458,
+      "peak_vram_bytes": 4904484864,
+      "rss": 2013216768,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP43_RRP45",
+      "gpu": "0",
+      "length": 715,
+      "status": "completed",
+      "elapsed": 111.5956920379831,
+      "compile_seconds": 13.456956386566162,
+      "peak_vram_bytes": 9332690944,
+      "rss": 2779836416,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP43_RRP46",
+      "gpu": "1",
+      "length": 511,
+      "status": "completed",
+      "elapsed": 48.78418880200479,
+      "compile_seconds": 14.01743459701538,
+      "peak_vram_bytes": 4910612480,
+      "rss": 1751609344,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "RRP45_RRP46",
+      "gpu": "1",
+      "length": 674,
+      "status": "completed",
+      "elapsed": 95.98820127901854,
+      "compile_seconds": 12.275945663452148,
+      "peak_vram_bytes": 5004034048,
+      "rss": 2652917760,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP4_RRP40",
+      "gpu": "0",
+      "length": 568,
+      "status": "completed",
+      "elapsed": 53.4960118799936,
+      "compile_seconds": 10.188453674316406,
+      "peak_vram_bytes": 4841984000,
+      "rss": 1868980224,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP4_RRP41",
+      "gpu": "1",
+      "length": 538,
+      "status": "completed",
+      "elapsed": 52.95762133097742,
+      "compile_seconds": 12.48622989654541,
+      "peak_vram_bytes": 4911259648,
+      "rss": 1833914368,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP4_RRP42",
+      "gpu": "0",
+      "length": 584,
+      "status": "completed",
+      "elapsed": 47.55597220300115,
+      "compile_seconds": 10.166118144989014,
+      "peak_vram_bytes": 4853551104,
+      "rss": 1995886592,
+      "actual_recycles": [
+        2
+      ]
+    },
+    {
+      "name": "RRP4_RRP43",
+      "gpu": "1",
+      "length": 569,
+      "status": "completed",
+      "elapsed": 60.80991182298749,
+      "compile_seconds": 13.718111515045166,
+      "peak_vram_bytes": 4930195456,
+      "rss": 2072817664,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP4_RRP45",
+      "gpu": "0",
+      "length": 732,
+      "status": "completed",
+      "elapsed": 104.50646609801333,
+      "compile_seconds": 11.281219482421875,
+      "peak_vram_bytes": 9249722368,
+      "rss": 2743984128,
+      "actual_recycles": [
+        3
+      ]
+    },
+    {
+      "name": "RRP4_RRP46",
+      "gpu": "1",
+      "length": 528,
+      "status": "completed",
+      "elapsed": 47.232237229007296,
+      "compile_seconds": 10.179516315460205,
+      "peak_vram_bytes": 4838760448,
+      "rss": 1875591168,
+      "actual_recycles": [
+        3
+      ]
+    }
+  ]
+}

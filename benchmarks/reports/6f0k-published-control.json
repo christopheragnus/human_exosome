@@ -1,0 +1,187 @@
+{
+  "archive_member": "top1_results/benchmark1/6F0K_TM_score_0.90821.pdb",
+  "metrics": {
+    "model_to_reference_chains": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D",
+      "E": "E",
+      "F": "F",
+      "G": "G"
+    },
+    "global_fit_chain_rmsd": {
+      "A": 3.4375786520213114,
+      "B": 2.5870624086437735,
+      "C": 3.545486187425886,
+      "D": 4.671525698902293,
+      "E": 9.646803758050531,
+      "F": 5.025997575093293,
+      "G": 25.145605244027124
+    },
+    "tm_score_native": 0.9157588912007751,
+    "ca_rmsd_angstrom": 7.568358951598987,
+    "ca_lddt": 0.762312605918394,
+    "ca_contact_precision": 0.21921065145030907,
+    "ca_contact_recall": 0.5608272506082725,
+    "interchain_heavy_atom_clashes": 2063,
+    "interfaces": {
+      "AB": {
+        "DockQ": 0.6158523357344358,
+        "iRMSD": 2.4705908552833726,
+        "LRMSD": 3.0194140316623,
+        "fnat": 0.6902654867256637
+      },
+      "AC": {
+        "DockQ": 0.5486128569381293,
+        "iRMSD": 2.903079952135183,
+        "LRMSD": 4.665803564905808,
+        "fnat": 0.6666666666666666
+      },
+      "AD": {
+        "DockQ": 0.44778747361692156,
+        "iRMSD": 2.438919199185446,
+        "LRMSD": 3.032382281922358,
+        "fnat": 0.18181818181818182
+      },
+      "AE": {
+        "DockQ": 0.32590231945772524,
+        "iRMSD": 8.052645378016482,
+        "LRMSD": 9.880701918954411,
+        "fnat": 0.5188679245283019
+      },
+      "AG": {
+        "DockQ": 0.03436089502956432,
+        "iRMSD": 13.77883576737043,
+        "LRMSD": 26.804613496327455,
+        "fnat": 0.0
+      },
+      "BC": {
+        "DockQ": 0.5127487653944303,
+        "iRMSD": 2.733753571526939,
+        "LRMSD": 6.349824340734252,
+        "fnat": 0.6650246305418719
+      },
+      "BD": {
+        "DockQ": 0.5521202150619564,
+        "iRMSD": 2.145540716810275,
+        "LRMSD": 5.0031761387951015,
+        "fnat": 0.5853658536585366
+      },
+      "BE": {
+        "DockQ": 0.5619852551746708,
+        "iRMSD": 1.7035742369876337,
+        "LRMSD": 9.385940434848216,
+        "fnat": 0.7986577181208053
+      },
+      "BF": {
+        "DockQ": 0.35543194410377116,
+        "iRMSD": 3.8715596167873114,
+        "LRMSD": 8.378364904702945,
+        "fnat": 0.42857142857142855
+      },
+      "BG": {
+        "DockQ": 0.035763937854907744,
+        "iRMSD": 13.85670258229534,
+        "LRMSD": 26.12738289072884,
+        "fnat": 0.0
+      },
+      "CD": {
+        "DockQ": 0.701438521093575,
+        "iRMSD": 1.6405285844031199,
+        "LRMSD": 2.3838856438663862,
+        "fnat": 0.7218934911242604
+      },
+      "CE": {
+        "DockQ": 0.37418000035511095,
+        "iRMSD": 1.8761754102830464,
+        "LRMSD": 12.86066062414993,
+        "fnat": 0.42857142857142855
+      },
+      "CF": {
+        "DockQ": 0.6796532140678959,
+        "iRMSD": 1.6167167479782951,
+        "LRMSD": 2.1645527099734285,
+        "fnat": 0.6372549019607843
+      },
+      "CG": {
+        "DockQ": 0.035422606955214105,
+        "iRMSD": 7.683689543878895,
+        "LRMSD": 31.08815078918632,
+        "fnat": 0.0
+      },
+      "DF": {
+        "DockQ": 0.4803313118595067,
+        "iRMSD": 2.2194749573374835,
+        "LRMSD": 3.8815285435811773,
+        "fnat": 0.3
+      },
+      "DG": {
+        "DockQ": 0.034570204951025855,
+        "iRMSD": 8.384235121978445,
+        "LRMSD": 30.35821089177818,
+        "fnat": 0.0
+      },
+      "EG": {
+        "DockQ": 0.042237808530623304,
+        "iRMSD": 15.885039894549708,
+        "LRMSD": 23.25263121182713,
+        "fnat": 0.0
+      }
+    },
+    "mean_dockq_observed": 0.3728470391870273,
+    "matched_ca": 2504,
+    "completeness": {
+      "A": {
+        "subunit": "ActA",
+        "canonical_length": 211,
+        "model_residues": 211,
+        "native_residues": 207,
+        "matched": 207
+      },
+      "B": {
+        "subunit": "ActB",
+        "canonical_length": 1039,
+        "model_residues": 1039,
+        "native_residues": 961,
+        "matched": 961
+      },
+      "C": {
+        "subunit": "ActC",
+        "canonical_length": 484,
+        "model_residues": 484,
+        "native_residues": 445,
+        "matched": 445
+      },
+      "D": {
+        "subunit": "ActD",
+        "canonical_length": 217,
+        "model_residues": 217,
+        "native_residues": 171,
+        "matched": 171
+      },
+      "E": {
+        "subunit": "ActE",
+        "canonical_length": 209,
+        "model_residues": 209,
+        "native_residues": 182,
+        "matched": 182
+      },
+      "F": {
+        "subunit": "ActF",
+        "canonical_length": 417,
+        "model_residues": 417,
+        "native_residues": 382,
+        "matched": 382
+      },
+      "G": {
+        "subunit": "ActH",
+        "canonical_length": 182,
+        "model_residues": 182,
+        "native_residues": 156,
+        "matched": 156
+      }
+    },
+    "complete": true
+  }
+}

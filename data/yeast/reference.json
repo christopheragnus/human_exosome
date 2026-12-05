@@ -1,0 +1,42 @@
+{
+  "source": "https://files.rcsb.org/download/4IFD-assembly1.cif.gz",
+  "sha256": "3c6a2aed145ac4e3f12614cf659feaaab2d349eacdfea14b5926e1232a6403bf",
+  "chain_map": {
+    "A": {
+      "entity": "1",
+      "label_asym_id": "A"
+    },
+    "B": {
+      "entity": "2",
+      "label_asym_id": "B"
+    },
+    "C": {
+      "entity": "3",
+      "label_asym_id": "C"
+    },
+    "D": {
+      "entity": "4",
+      "label_asym_id": "D"
+    },
+    "E": {
+      "entity": "5",
+      "label_asym_id": "E"
+    },
+    "F": {
+      "entity": "6",
+      "label_asym_id": "F"
+    },
+    "G": {
+      "entity": "7",
+      "label_asym_id": "G"
+    },
+    "H": {
+      "entity": "8",
+      "label_asym_id": "H"
+    },
+    "I": {
+      "entity": "9",
+      "label_asym_id": "I"
+    }
+  }
+}

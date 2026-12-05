@@ -1,0 +1,1753 @@
+{
+  "fresh": {
+    "batch_seconds": 2148.5725116319954,
+    "assembly_seconds": 27.117544926994015,
+    "jobs": 47,
+    "dispatch_to_last_validation_seconds": 2148.5367126464844,
+    "top_tm": 0.9148725359215788,
+    "top_dockq": 0.4652056157742143,
+    "complete": true,
+    "cumulative_compile_seconds": 585.124725818634,
+    "jobs_by_worker": {
+      "2530432": 1,
+      "2487685": 1,
+      "2506759": 1,
+      "2492169": 1,
+      "2559244": 1,
+      "2526735": 1,
+      "2516112": 1,
+      "2480404": 1,
+      "2585877": 1,
+      "2567702": 1,
+      "2465301": 1,
+      "2458905": 1,
+      "2495897": 1,
+      "2585117": 1,
+      "2468387": 1,
+      "2506404": 1,
+      "2570025": 1,
+      "2475049": 1,
+      "2519851": 1,
+      "2479664": 1,
+      "2455857": 1,
+      "2455858": 1,
+      "2476210": 1,
+      "2492217": 1,
+      "2499903": 1,
+      "2515524": 1,
+      "2527687": 1,
+      "2523977": 1,
+      "2461642": 1,
+      "2578635": 1,
+      "2554700": 1,
+      "2598988": 1,
+      "2499407": 1,
+      "2464849": 1,
+      "2462034": 1,
+      "2534865": 1,
+      "2538328": 1,
+      "2538330": 1,
+      "2484573": 1,
+      "2470759": 1,
+      "2487787": 1,
+      "2511727": 1,
+      "2472689": 1,
+      "2546167": 1,
+      "2503545": 1,
+      "2459002": 1,
+      "2530943": 1
+    }
+  },
+  "persistent": {
+    "batch_seconds": 2052.8980886449863,
+    "assembly_seconds": 28.08715262101032,
+    "jobs": 47,
+    "dispatch_to_last_validation_seconds": 2052.8544642925262,
+    "top_tm": 0.8515007628113566,
+    "top_dockq": 0.4159617536874472,
+    "complete": true,
+    "cumulative_compile_seconds": 583.5666403770447,
+    "jobs_by_worker": {
+      "2611704": 25,
+      "2611713": 22
+    }
+  },
+  "comparison": {
+    "baseline": "fresh-batch",
+    "scientific_parity": false,
+    "batch_speedup": 1.0466093675992434,
+    "compile_reduction": 0.002662826185322209
+  },
+  "failed_subcomplexes": {
+    "CSL4_RRP40": {
+      "mean_plddt_delta": 1.4952127659574401,
+      "pae_mae": 0.2812262109551834,
+      "ptm_delta": 0.010000000000000009,
+      "iptm_delta": 0.009999999999999981,
+      "tm_loss": 0.00035215784315745235,
+      "dockq_loss": 0.010080077548788563
+    },
+    "CSL4_RRP42": {
+      "mean_plddt_delta": 0.2785390946502133,
+      "pae_mae": 0.6670341580721096,
+      "ptm_delta": 0.010000000000000009,
+      "iptm_delta": 0.03,
+      "tm_loss": 0.0004010843016321042
+    },
+    "CSL4_RRP43": {
+      "mean_plddt_delta": 1.0594904458598506,
+      "pae_mae": 0.1673993986684157,
+      "ptm_delta": 0.0,
+      "iptm_delta": 0.0,
+      "tm_loss": -0.0011692090537226418,
+      "dockq_loss": -0.003283767170376234
+    },
+    "MTR3_RRP40": {
+      "mean_plddt_delta": 0.3895429616087682,
+      "pae_mae": 1.3366929470704423,
+      "ptm_delta": 0.030000000000000027,
+      "iptm_delta": 0.08000000000000002,
+      "tm_loss": -0.00116603417306671
+    },
+    "RRP40_RRP42": {
+      "mean_plddt_delta": 0.9162720848056551,
+      "pae_mae": 0.5901938780606577,
+      "ptm_delta": 0.010000000000000009,
+      "iptm_delta": 0.03,
+      "tm_loss": 0.001193507888356704
+    },
+    "RRP40_RRP43": {
+      "mean_plddt_delta": 0.5039564428312246,
+      "pae_mae": 0.9113122157041643,
+      "ptm_delta": 0.020000000000000018,
+      "iptm_delta": 0.15999999999999998,
+      "tm_loss": -0.0021894831405662174
+    },
+    "RRP40_RRP45": {
+      "mean_plddt_delta": 0.5372128851540765,
+      "pae_mae": 0.5811881615391252,
+      "ptm_delta": 0.0,
+      "iptm_delta": 0.0,
+      "tm_loss": -0.025834632801944202,
+      "dockq_loss": -0.07715901032285882
+    },
+    "CSL4_MTR3_RRP40": {
+      "mean_plddt_delta": 0.8014016172506722,
+      "pae_mae": 0.21728307699014107,
+      "ptm_delta": 0.010000000000000009,
+      "iptm_delta": 0.009999999999999995,
+      "tm_loss": 0.02081583379044888,
+      "dockq_loss": 0.01441284737746143
+    },
+    "CSL4_RRP40_RRP45": {
+      "mean_plddt_delta": 1.5655115511551116,
+      "pae_mae": 1.0678043304880542,
+      "ptm_delta": 0.030000000000000027,
+      "iptm_delta": 0.03999999999999998,
+      "tm_loss": 0.005993694365439617,
+      "dockq_loss": 0.014752704182586729
+    }
+  },
+  "precision": {
+    "gpu0": {
+      "passed": true,
+      "cases": [
+        {
+          "op": "matmul",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "matmul",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 9.711863094707951e-05,
+          "requested_accumulator": null,
+          "relative_rmse": 9.711863094707951e-05,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "matmul",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xf32>, tensor<64x467xf32>) -> tensor<467x467xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "matmul",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0028702165000140667,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0028702165000140667,
+          "cpu_same_dtype_rmse": 5.111340669827769e-06,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xbf16>, tensor<64x467xbf16>) -> tensor<467x467xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0008128529298119247,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0008128529298119247,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<467x64xf32>, tensor<467x64xf32>) -> tensor<467x467xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0023486639838665724,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0023486639838665724,
+          "cpu_same_dtype_rmse": 5.108456591074173e-08,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<467x64xbf16>, tensor<467x64xbf16>) -> tensor<467x467xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 2.718963543202335e-08,
+          "cpu_same_dtype_rmse": 2.718963543202335e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.023692866787314415,
+          "requested_accumulator": null,
+          "relative_rmse": 0.023692868649959564,
+          "cpu_same_dtype_rmse": 0.0013775854604318738,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 5.8674331171459926e-08,
+          "cpu_same_dtype_rmse": 5.8674331171459926e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00230956356972456,
+          "requested_accumulator": null,
+          "relative_rmse": 0.002309564035385847,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>",
+            "%13 = stablehlo.dot_general %12, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xbf16>",
+            "%15 = stablehlo.dot_general %14, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 3.584502792364219e-07,
+          "cpu_same_dtype_rmse": 3.584502792364219e-07,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xf32>, tensor<64x467xf32>) -> tensor<467x467xf32>",
+            "%15 = stablehlo.dot_general %14, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x467xf32>, tensor<467x64xf32>) -> tensor<467x64xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00351082650013268,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0035108260344713926,
+          "cpu_same_dtype_rmse": 0.003365045180544257,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xbf16>, tensor<64x467xbf16>) -> tensor<467x467xbf16>",
+            "%17 = stablehlo.dot_general %16, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x467xbf16>, tensor<467x64xbf16>) -> tensor<467x64xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            1,
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1x1xf32>, tensor<1x1x1xf32>) -> tensor<1x1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            1,
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.002015594160184264,
+          "requested_accumulator": null,
+          "relative_rmse": 0.002015594160184264,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1x1xbf16>, tensor<1x1x1xbf16>) -> tensor<1x1x1xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            64,
+            64,
+            32
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<64x64x32xf32>, tensor<64x64x32xf32>) -> tensor<32x64x64xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            64,
+            64,
+            32
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0028882077895104885,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0028882077895104885,
+          "cpu_same_dtype_rmse": 6.967268291191431e-07,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<64x64x32xbf16>, tensor<64x64x32xbf16>) -> tensor<32x64x64xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0025721967685967684,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0025721967685967684,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 9.532496392239409e-08,
+          "cpu_same_dtype_rmse": 9.532496392239409e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00242410134524107,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0024240941274911165,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0010718429693952203,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0010718429693952203,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 2.1501602986973012e-07,
+          "cpu_same_dtype_rmse": 2.1501602986973012e-07,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00048142089508473873,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0004816359141841531,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0015313421608880162,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0015313421608880162,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.001642776420339942,
+          "requested_accumulator": null,
+          "relative_rmse": 0.001642776420339942,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0017720054602250457,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0017720054602250457,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0016592205502092838,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0016592205502092838,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.001690139644779265,
+          "requested_accumulator": null,
+          "relative_rmse": 0.001690139644779265,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 7.975467752885379e-08,
+          "cpu_same_dtype_rmse": 7.975467752885379e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.003053362714126706,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0030533606186509132,
+          "cpu_same_dtype_rmse": 0.0032193250954151154,
+          "dot_ir": [],
+          "passed": true
+        }
+      ]
+    },
+    "gpu1": {
+      "passed": true,
+      "cases": [
+        {
+          "op": "matmul",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "matmul",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 9.711863094707951e-05,
+          "requested_accumulator": null,
+          "relative_rmse": 9.711863094707951e-05,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "matmul",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xf32>, tensor<64x467xf32>) -> tensor<467x467xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "matmul",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0028702165000140667,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0028702165000140667,
+          "cpu_same_dtype_rmse": 5.111340669827769e-06,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xbf16>, tensor<64x467xbf16>) -> tensor<467x467xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0008128529298119247,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0008128529298119247,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<467x64xf32>, tensor<467x64xf32>) -> tensor<467x467xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "fp32_accumulate",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0023486639838665724,
+          "requested_accumulator": "float32",
+          "relative_rmse": 0.0023486639838665724,
+          "cpu_same_dtype_rmse": 5.108456591074173e-08,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg0, %arg1, contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<467x64xbf16>, tensor<467x64xbf16>) -> tensor<467x467xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 2.718963543202335e-08,
+          "cpu_same_dtype_rmse": 2.718963543202335e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "softmax_extreme",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.023692866787314415,
+          "requested_accumulator": null,
+          "relative_rmse": 0.023692868649959564,
+          "cpu_same_dtype_rmse": 0.0013775854604318738,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 5.8674331171459926e-08,
+          "cpu_same_dtype_rmse": 5.8674331171459926e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "layer_norm",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00230956356972456,
+          "requested_accumulator": null,
+          "relative_rmse": 0.002309564035385847,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>",
+            "%13 = stablehlo.dot_general %12, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xf32>, tensor<1x1xf32>) -> tensor<1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xbf16>",
+            "%15 = stablehlo.dot_general %14, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<1x1xbf16>, tensor<1x1xbf16>) -> tensor<1x1xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 3.584502792364219e-07,
+          "cpu_same_dtype_rmse": 3.584502792364219e-07,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xf32>, tensor<64x467xf32>) -> tensor<467x467xf32>",
+            "%15 = stablehlo.dot_general %14, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x467xf32>, tensor<467x64xf32>) -> tensor<467x64xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00351082650013268,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0035108260344713926,
+          "cpu_same_dtype_rmse": 0.003365045180544257,
+          "dot_ir": [
+            "%1 = stablehlo.dot_general %arg0, %0, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x64xbf16>, tensor<64x467xbf16>) -> tensor<467x467xbf16>",
+            "%17 = stablehlo.dot_general %16, %arg1, contracting_dims = [1] x [0], precision = [DEFAULT, DEFAULT] : (tensor<467x467xbf16>, tensor<467x64xbf16>) -> tensor<467x64xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            1,
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1x1xf32>, tensor<1x1x1xf32>) -> tensor<1x1x1xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            1,
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.002015594160184264,
+          "requested_accumulator": null,
+          "relative_rmse": 0.002015594160184264,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<1x1x1xbf16>, tensor<1x1x1xbf16>) -> tensor<1x1x1xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            64,
+            64,
+            32
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<64x64x32xf32>, tensor<64x64x32xf32>) -> tensor<32x64x64xf32>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "triangle",
+          "shape": [
+            64,
+            64,
+            32
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0028882077895104885,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0028882077895104885,
+          "cpu_same_dtype_rmse": 6.967268291191431e-07,
+          "dot_ir": [
+            "%0 = stablehlo.dot_general %arg1, %arg0, batching_dims = [2] x [2], contracting_dims = [1] x [1], precision = [DEFAULT, DEFAULT] : (tensor<64x64x32xbf16>, tensor<64x64x32xbf16>) -> tensor<32x64x64xbf16>"
+          ],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0025721967685967684,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0025721967685967684,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 9.532496392239409e-08,
+          "cpu_same_dtype_rmse": 9.532496392239409e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_axis",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00242410134524107,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0024240941274911165,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0010718429693952203,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0010718429693952203,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 2.1501602986973012e-07,
+          "cpu_same_dtype_rmse": 2.1501602986973012e-07,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "reduce_scalar",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.00048142089508473873,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0004816359141841531,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0015313421608880162,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0015313421608880162,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "sort",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.001642776420339942,
+          "requested_accumulator": null,
+          "relative_rmse": 0.001642776420339942,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0017720054602250457,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0017720054602250457,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "convert",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0016592205502092838,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0016592205502092838,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "mask",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.001690139644779265,
+          "requested_accumulator": null,
+          "relative_rmse": 0.001690139644779265,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            1,
+            1
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0,
+          "cpu_same_dtype_rmse": 0.0,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "fp32",
+          "result_dtype": "float32",
+          "intel_fp32_rmse": 0.0,
+          "requested_accumulator": null,
+          "relative_rmse": 7.975467752885379e-08,
+          "cpu_same_dtype_rmse": 7.975467752885379e-08,
+          "dot_ir": [],
+          "passed": true
+        },
+        {
+          "op": "masked_attention",
+          "shape": [
+            467,
+            64
+          ],
+          "operand": "bf16",
+          "result_dtype": "bfloat16",
+          "intel_fp32_rmse": 0.003053362714126706,
+          "requested_accumulator": null,
+          "relative_rmse": 0.0030533606186509132,
+          "cpu_same_dtype_rmse": 0.0032193250954151154,
+          "dot_ir": [],
+          "passed": true
+        }
+      ]
+    }
+  },
+  "disk_cache": {
+    "gpu0": {
+      "statuses": [
+        "completed",
+        "completed"
+      ],
+      "model_cache_hits": [
+        "jit_apply_fn"
+      ],
+      "parity": {
+        "passed": true,
+        "differences": {
+          "mean_plddt_delta": 0.024903640256951576,
+          "pae_mae": 0.02781845943628519,
+          "ptm_delta": 0.0,
+          "iptm_delta": 0.0,
+          "tm_loss": 0.00013053599972479013,
+          "dockq_loss": 0.00023737486997088553
+        },
+        "accuracy": {
+          "complete": true,
+          "tm_score_native": 0.7395224838963946,
+          "mean_dockq_observed": 0.42083211904715245
+        }
+      },
+      "verified": true,
+      "process_0": {
+        "elapsed": 45.84450668899808,
+        "compile_seconds": 15.755166053771973
+      },
+      "process_1": {
+        "elapsed": 37.95365550098359,
+        "compile_seconds": 0.41083526611328125
+      }
+    },
+    "gpu1": {
+      "statuses": [
+        "completed",
+        "completed"
+      ],
+      "model_cache_hits": [
+        "jit_apply_fn"
+      ],
+      "parity": {
+        "passed": true,
+        "differences": {
+          "mean_plddt_delta": 0.0010492505353454362,
+          "pae_mae": 0.008468698558845243,
+          "ptm_delta": 0.0,
+          "iptm_delta": 0.0,
+          "tm_loss": -5.207996399281267e-05,
+          "dockq_loss": -0.00011939695223156521
+        },
+        "accuracy": {
+          "complete": true,
+          "tm_score_native": 0.7396716298586254,
+          "mean_dockq_observed": 0.4211170997544056
+        }
+      },
+      "verified": true,
+      "process_0": {
+        "elapsed": 45.838161389983725,
+        "compile_seconds": 16.0405330657959
+      },
+      "process_1": {
+        "elapsed": 37.90617389601539,
+        "compile_seconds": 0.391876220703125
+      }
+    }
+  }
+}
